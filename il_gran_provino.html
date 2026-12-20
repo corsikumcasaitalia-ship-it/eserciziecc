@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,15 +11,47 @@
             background-color: #f4f7f6;
             color: #333;
             margin: 0;
-            padding: 10px; /* Mobilde kenar boşluğunu azalttık */
+            padding: 10px;
         }
         .container {
             max-width: 1000px;
             margin: 0 auto;
             display: flex;
-            flex-wrap: wrap; /* Sığmazsa alt satıra geç */
+            flex-wrap: wrap;
             gap: 20px;
             justify-content: center;
+        }
+
+        /* DİL GEÇİŞİ */
+        html[data-lang=en] .l-tr,
+        html:not([data-lang=en]) .l-en { display: none; }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #d32f2f;
+            color: white;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .lang-switch button {
+            border: 1.5px solid rgba(255,255,255,0.6);
+            background: transparent;
+            color: white;
+            border-radius: 999px;
+            min-width: 38px;
+            padding: 3px 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background .15s, color .15s;
+        }
+        .lang-switch button[aria-pressed=true] {
+            background: white;
+            color: #d32f2f;
         }
 
         /* BAŞLIK ALANI */
@@ -36,30 +68,30 @@
         h1 {
             color: #d32f2f;
             margin: 10px 0 5px 0;
-            font-size: 2.2em; /* Biraz küçülttük */
+            font-size: 2.2em;
         }
         .subtitle {
             font-style: italic;
             color: #666;
             font-size: 1em;
         }
-        
-        /* KUTULAR (FORM VE ÖNİZLEME) ORTAK AYARLAR */
+
+        /* KUTULAR */
         .form-box, .preview-box {
-            flex: 1 1 400px; /* Genişleyebilir ama en az 400px yer kaplasın (PC'de) */
-            width: 100%; /* Mobilde %100 genişlik */
-            box-sizing: border-box; /* Padding taşmasını engelle */
+            flex: 1 1 400px;
+            width: 100%;
+            box-sizing: border-box;
             border-radius: 12px;
         }
 
-        /* ----- SOL TARAF (FORM) ----- */
+        /* SOL TARAF (FORM) */
         .form-box {
             background: white;
             padding: 25px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border-top: 6px solid #009246; /* İtalyan yeşili */
+            border-top: 6px solid #009246;
         }
-        
+
         .form-group {
             margin-bottom: 15px;
         }
@@ -72,19 +104,19 @@
         }
         input[type="text"], input[type="number"], select {
             width: 100%;
-            padding: 12px; /* Mobilde parmakla dokunmak kolay olsun diye büyüttük */
+            padding: 12px;
             border: 2px solid #eee;
             border-radius: 8px;
             box-sizing: border-box;
-            font-size: 16px; /* Mobilde zoom yapmayı engeller */
+            font-size: 16px;
             transition: border-color 0.3s;
         }
         input:focus, select:focus {
             border-color: #009246;
             outline: none;
         }
-        
-        /* FOTOĞRAF YÜKLEME ALANI */
+
+        /* FOTOĞRAF YÜKLEME */
         .photo-upload-group {
             background-color: #e8f5e9;
             padding: 15px;
@@ -93,7 +125,7 @@
             text-align: center;
         }
 
-        /* ----- SAĞ TARAF (ÖNİZLEME) ----- */
+        /* SAĞ TARAF (ÖNİZLEME) */
         .preview-box {
             background: #fffef0;
             padding: 25px;
@@ -101,7 +133,6 @@
             border: 3px double #d32f2f;
             height: fit-content;
             text-align: center;
-            /* Sticky (Yapışkan) özelliği sadece büyük ekranlar için aşağıda ayarlandı */
         }
 
         /* PROFİL RESMİ */
@@ -130,7 +161,7 @@
 
         .btn-copy {
             width: 100%;
-            padding: 15px; /* Buton mobilde kolay basılsın */
+            padding: 15px;
             margin-top: 20px;
             background-color: #d32f2f;
             color: white;
@@ -140,44 +171,24 @@
             font-weight: bold;
             cursor: pointer;
             transition: background-color 0.2s;
-            -webkit-appearance: none; /* iPhone buton stili düzeltmesi */
+            -webkit-appearance: none;
         }
         .btn-copy:hover {
             background-color: #b71c1c;
         }
 
-        /* --- MOBİL İÇİN ÖZEL AYARLAR (MEDIA QUERY) --- */
+        /* MOBİL */
         @media screen and (max-width: 768px) {
-            .container {
-                flex-direction: column; /* Alt alta sırala */
-            }
-            
-            .form-box, .preview-box {
-                flex: none; /* Esnekliği kapat */
-                width: 100%; /* Tam genişlik */
-                margin-bottom: 20px;
-            }
-
-            .preview-box {
-                order: 2; /* Önizleme kutusu her zaman altta olsun */
-                position: static; /* Mobilde yapışkan özelliği kapat */
-            }
-
-            h1 {
-                font-size: 1.8em; /* Başlığı küçült */
-            }
-            
-            .preview-text {
-                font-size: 1em; /* Yazıyı biraz küçült */
-            }
+            .container { flex-direction: column; }
+            .form-box, .preview-box { flex: none; width: 100%; margin-bottom: 20px; }
+            .preview-box { order: 2; position: static; }
+            h1 { font-size: 1.8em; }
+            .preview-text { font-size: 1em; }
         }
 
-        /* --- MASAÜSTÜ İÇİN ÖZEL AYARLAR --- */
+        /* MASAÜSTÜ */
         @media screen and (min-width: 769px) {
-            .preview-box {
-                position: sticky;
-                top: 20px; /* Sadece PC'de ekranı takip etsin */
-            }
+            .preview-box { position: sticky; top: 20px; }
         }
 
     </style>
@@ -189,47 +200,63 @@
         <div class="header-container">
             <img src="https://cdn-icons-png.flaticon.com/512/3665/3665969.png" alt="Cinema Clapperboard" class="header-image" onerror="this.style.display='none'">
             <h1>🇮🇹 Il Grande Provino</h1>
-            <p class="subtitle">Completa la scheda per il casting. (Casting formunu doldurun.)</p>
+            <p class="subtitle">
+                Completa la scheda per il casting.
+                <span class="l-tr">(Casting formunu doldurun.)</span>
+                <span class="l-en">(Fill in the casting form.)</span>
+            </p>
+            <div class="lang-switch" role="group" aria-label="Açıklama dili">
+                <span>Açıklamalar:</span>
+                <button id="lg-tr" onclick="setLang('tr')" aria-pressed="true">TR</button>
+                <button id="lg-en" onclick="setLang('en')" aria-pressed="false">EN</button>
+            </div>
         </div>
 
         <div class="form-box">
-            <h3>I Tuoi Dati (Bilgilerin)</h3>
-            
+            <h3>
+                I Tuoi Dati
+                <span class="l-tr">(Bilgilerin)</span>
+                <span class="l-en">(Your Information)</span>
+            </h3>
+
             <div class="form-group photo-upload-group">
                 <label for="fotoInput">📸 Carica la tua foto:</label>
                 <input type="file" id="fotoInput" accept="image/*" onchange="caricaFoto(event)">
-                <small style="display:block; margin-top:5px; color:#666;">(Telefondan resim seç)</small>
+                <small style="display:block; margin-top:5px; color:#666;">
+                    <span class="l-tr">(Telefondan resim seç)</span>
+                    <span class="l-en">(Choose a photo from your phone)</span>
+                </small>
             </div>
 
             <div class="form-group">
-                <label>Mi chiamo (Adın):</label>
+                <label>Mi chiamo <span class="l-tr">(Adın)</span><span class="l-en">(Your Name)</span>:</label>
                 <input type="text" id="nome" placeholder="Es: Maria" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Sono (Milliyet):</label>
+                <label>Sono <span class="l-tr">(Milliyet)</span><span class="l-en">(Nationality)</span>:</label>
                 <input type="text" id="nazionalita" placeholder="Es: turca / italiano" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Di (Memleket/Şehir):</label>
+                <label>Di <span class="l-tr">(Memleket/Şehir)</span><span class="l-en">(Hometown/City)</span>:</label>
                 <input type="text" id="origine" placeholder="Es: Istanbul" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Ma abito e lavoro/studio a (Yaşadığın yer):</label>
+                <label>Ma abito e lavoro/studio a <span class="l-tr">(Yaşadığın yer)</span><span class="l-en">(Where you live/work)</span>:</label>
                 <input type="text" id="residenza" placeholder="Es: Roma / in Italia" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Ho ... anni (Yaş):</label>
+                <label>Ho ... anni <span class="l-tr">(Yaş)</span><span class="l-en">(Age)</span>:</label>
                 <input type="number" id="eta" placeholder="Es: 25" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Sono (Medeni Durum):</label>
+                <label>Sono <span class="l-tr">(Medeni Durum)</span><span class="l-en">(Marital Status)</span>:</label>
                 <select id="stato" onchange="aggiornaTesto()">
-                    <option value="...">Seçiniz</option>
+                    <option value="..." data-tr="Seçiniz" data-en="Choose">Seçiniz</option>
                     <option value="single">single</option>
                     <option value="sposato">sposato</option>
                     <option value="sposata">sposata</option>
@@ -239,71 +266,71 @@
             </div>
 
             <div class="form-group">
-                <label>Lavoro (Faccio/Sono...):</label>
+                <label>Lavoro — Faccio / Sono <span class="l-tr">(Meslek)</span><span class="l-en">(Occupation)</span>:</label>
                 <input type="text" id="lavoro" placeholder="Es: l'insegnante / il medico" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Parlo (Diller):</label>
+                <label>Parlo <span class="l-tr">(Diller)</span><span class="l-en">(Languages)</span>:</label>
                 <input type="text" id="lingue" placeholder="Es: turco, inglese" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Sono una persona (Karakter):</label>
+                <label>Sono una persona <span class="l-tr">(Karakter)</span><span class="l-en">(Personality)</span>:</label>
                 <input type="text" id="carattere" placeholder="Es: socievole, allegra" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Mi piace (Tekil):</label>
+                <label>Mi piace <span class="l-tr">(Tekil – Sevdiğim)</span><span class="l-en">(Singular – I like)</span>:</label>
                 <input type="text" id="piace" placeholder="Es: la pizza" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Mi piacciono (Çoğul):</label>
+                <label>Mi piacciono <span class="l-tr">(Çoğul – Sevdiklerim)</span><span class="l-en">(Plural – I like)</span>:</label>
                 <input type="text" id="piacciono" placeholder="Es: gli animali" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Non mi piace/piacciono:</label>
+                <label>Non mi piace/piacciono <span class="l-tr">(Sevmediklerim)</span><span class="l-en">(I don't like)</span>:</label>
                 <input type="text" id="nonpiace" placeholder="Es: il traffico" oninput="aggiornaTesto()">
             </div>
-            
+
             <div class="form-group">
-                <label>Preferisco:</label>
+                <label>Preferisco <span class="l-tr">(Tercihim)</span><span class="l-en">(I prefer)</span>:</label>
                 <input type="text" id="preferisco" placeholder="Es: stare a casa" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Nel tempo libero:</label>
+                <label>Nel tempo libero <span class="l-tr">(Boş zamanımda)</span><span class="l-en">(In my free time)</span>:</label>
                 <input type="text" id="tempolibero" placeholder="Es: leggo libri" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Il mio colore preferito è:</label>
+                <label>Il mio colore preferito è <span class="l-tr">(En sevdiğim renk)</span><span class="l-en">(Favourite colour)</span>:</label>
                 <input type="text" id="colore" placeholder="Es: il blu" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Attore/Attrice preferito/a:</label>
+                <label>Attore/Attrice preferito/a <span class="l-tr">(Favori oyuncum)</span><span class="l-en">(Favourite actor/actress)</span>:</label>
                 <input type="text" id="attore" placeholder="Es: Brad Pitt" oninput="aggiornaTesto()">
             </div>
 
             <div class="form-group">
-                <label>Nel film:</label>
+                <label>Nel film <span class="l-tr">(Filmde)</span><span class="l-en">(In the film)</span>:</label>
                 <input type="text" id="film" placeholder="Es: Troy" oninput="aggiornaTesto()">
             </div>
         </div>
 
         <div class="preview-box">
             <h3 style="margin-top:0;">🎬 Scheda del Provino</h3>
-            
+
             <img id="anteprimaFoto" class="profile-pic" src="https://via.placeholder.com/150?text=Foto" alt="Tua Foto">
-            
+
             <div id="testoFinale" class="preview-text">
                 Buongiorno a tutti,<br><br>
-                mi chiamo <span class="highlight">...</span>, 
-                sono <span class="highlight">...</span>, 
-                di <span class="highlight">...</span>, 
+                mi chiamo <span class="highlight">...</span>,
+                sono <span class="highlight">...</span>,
+                di <span class="highlight">...</span>,
                 ma abito e lavoro/studio a <span class="highlight">...</span>.
                 <br><br>
                 Ho <span class="highlight">...</span> anni e sono <span class="highlight">...</span>.
@@ -333,44 +360,52 @@
     </div>
 
     <script>
+        function setLang(l) {
+            document.documentElement.dataset.lang = l;
+            document.getElementById('lg-tr').setAttribute('aria-pressed', String(l === 'tr'));
+            document.getElementById('lg-en').setAttribute('aria-pressed', String(l === 'en'));
+            // Select placeholder metnini güncelle
+            const opt = document.querySelector('#stato option[value="..."]');
+            if (opt) opt.text = l === 'tr' ? 'Seçiniz' : 'Choose';
+        }
+
         function caricaFoto(event) {
             const input = event.target;
             const reader = new FileReader();
             reader.onload = function(){
-                const dataURL = reader.result;
-                document.getElementById('anteprimaFoto').src = dataURL;
+                document.getElementById('anteprimaFoto').src = reader.result;
             };
-            if(input.files && input.files[0]){
-                 reader.readAsDataURL(input.files[0]);
+            if (input.files && input.files[0]) {
+                reader.readAsDataURL(input.files[0]);
             }
         }
 
         function aggiornaTesto() {
             const veri = {
-                nome: document.getElementById('nome').value || "...",
-                nazionalita: document.getElementById('nazionalita').value || "...",
-                origine: document.getElementById('origine').value || "...",
-                residenza: document.getElementById('residenza').value || "...",
-                eta: document.getElementById('eta').value || "...",
-                stato: document.getElementById('stato').value === "..." ? "..." : document.getElementById('stato').value,
-                lavoro: document.getElementById('lavoro').value || "...",
-                lingue: document.getElementById('lingue').value || "...",
-                carattere: document.getElementById('carattere').value || "...",
-                piace: document.getElementById('piace').value || "...",
-                piacciono: document.getElementById('piacciono').value || "...",
-                nonpiace: document.getElementById('nonpiace').value || "...",
+                nome:       document.getElementById('nome').value || "...",
+                nazionalita:document.getElementById('nazionalita').value || "...",
+                origine:    document.getElementById('origine').value || "...",
+                residenza:  document.getElementById('residenza').value || "...",
+                eta:        document.getElementById('eta').value || "...",
+                stato:      document.getElementById('stato').value === "..." ? "..." : document.getElementById('stato').value,
+                lavoro:     document.getElementById('lavoro').value || "...",
+                lingue:     document.getElementById('lingue').value || "...",
+                carattere:  document.getElementById('carattere').value || "...",
+                piace:      document.getElementById('piace').value || "...",
+                piacciono:  document.getElementById('piacciono').value || "...",
+                nonpiace:   document.getElementById('nonpiace').value || "...",
                 preferisco: document.getElementById('preferisco').value || "...",
-                tempolibero: document.getElementById('tempolibero').value || "...",
-                colore: document.getElementById('colore').value || "...",
-                attore: document.getElementById('attore').value || "...",
-                film: document.getElementById('film').value || "..."
+                tempolibero:document.getElementById('tempolibero').value || "...",
+                colore:     document.getElementById('colore').value || "...",
+                attore:     document.getElementById('attore').value || "...",
+                film:       document.getElementById('film').value || "..."
             };
 
-            const metin = `
+            document.getElementById('testoFinale').innerHTML = `
                 Buongiorno a tutti,<br><br>
-                mi chiamo <span class="highlight">${veri.nome}</span>, 
-                sono <span class="highlight">${veri.nazionalita}</span>, 
-                di <span class="highlight">${veri.origine}</span>, 
+                mi chiamo <span class="highlight">${veri.nome}</span>,
+                sono <span class="highlight">${veri.nazionalita}</span>,
+                di <span class="highlight">${veri.origine}</span>,
                 ma abito e lavoro/studio a <span class="highlight">${veri.residenza}</span>.
                 <br><br>
                 Ho <span class="highlight">${veri.eta}</span> anni e sono <span class="highlight">${veri.stato}</span>.
@@ -395,15 +430,13 @@
                 <br><br>
                 <strong>Grazie a tutti e arrivederci!</strong>
             `;
-
-            document.getElementById('testoFinale').innerHTML = metin;
         }
 
         function copiaTesto() {
             const range = document.createRange();
             range.selectNode(document.getElementById("testoFinale"));
-            window.getSelection().removeAllRanges(); 
-            window.getSelection().addRange(range); 
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
             document.execCommand("copy");
             window.getSelection().removeAllRanges();
             alert("Testo copiato!");
