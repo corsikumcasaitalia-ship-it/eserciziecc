@@ -11,12 +11,21 @@
 
         /* --- ÜST PANEL --- */
         .hud {
-            position: fixed; top: 0; left: 0; width: 100%; min-height: 80px; 
-            background: #0d1621; border-bottom: 3px solid #d4af37; 
+            position: fixed; top: 0; left: 0; width: 100%; min-height: 80px;
+            background: #0d1621; border-bottom: 3px solid #d4af37;
             color: #fff; z-index: 1000;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             box-shadow: 0 5px 20px rgba(0,0,0,0.6); padding: 5px; box-sizing: border-box;
         }
+        .back-home {
+            position: fixed; top: 10px; right: 14px; z-index: 2000;
+            background: rgba(13,22,33,0.85); color: #d4af37;
+            border: 1.5px solid #d4af37; border-radius: 999px;
+            padding: 6px 14px; font-size: 0.78rem; font-weight: 700;
+            text-decoration: none; letter-spacing: 0.03em;
+            transition: background 0.2s;
+        }
+        .back-home:hover { background: #d4af37; color: #0d1621; }
         .mission { color: #d4af37; font-family: 'Playfair Display', serif; font-size: 1.3rem; margin: 5px 0; text-align: center; max-width: 80%; }
         .sub-mission { font-size: 0.8rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
 
@@ -109,6 +118,7 @@
         <div class="hand-hint">SCROLL</div>
     </div>
 
+    <a href="index.html" class="back-home">← Ana Menü</a>
     <div class="hud">
         <div class="sub-mission">Missione (Görev)</div>
         <div class="mission" id="missionText">Yükleniyor...</div>
