@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italiano A1 alıştırmaları</title>
+<meta name="claude:search" content="Interactive Italian exercise site for level A1. Instructions and interface are in Italian; grammar explanations switch between Turkish and English. Three layers: grammar topics in order, CEFR levels A1.1 and A1.2 with can-do goals and level tests, and task-based units. Each topic page shows the explanation with its exercises right below: multiple choice, gap fill, sentence building, matching, find the mistake and listening, plus a growing review pool. White pages, a tomato-red header and small hand-drawn Italian illustrations.">
+<script src="config.js"></script>
+<script>
+(function(){var t=sessionStorage.getItem('auth_token'),e=parseInt(sessionStorage.getItem('auth_expires')||'0',10);if(!(t==='ok'&&Date.now()<e))window.location.replace('login.html');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110e);--ink:light-dark(#1f1a17,#f2ece4);--mut:light-dark(#6b625b,#b3a99f);--line:light-dark(#ebe4dc,#2f2823);--card:light-dark(#fff,#1e1814);--soft:light-dark(#f7f3ee,#201a15);--r:light-dark(#c8382a,#ff7461);--rd:light-dark(#a92e21,#ff9584);--g:light-dark(#2d7a4f,#74c996);--y:#f2c230;--plate:light-dark(#fdeeb5,#e6cf86);--ok:light-dark(#2d7a4f,#74c996);--no:light-dark(#c8382a,#ff7461);--okbg:light-dark(#e6f3ea,#1d3527);--nobg:light-dark(#fbe7e4,#3d211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-lang=en] .l-tr,:root:not([data-lang=en]) .l-en{display:none}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Bodoni Moda",Didot,Georgia,serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:light-dark(#c8382a,#a32d21);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:16px 12px}
+header h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+header h1 a{text-decoration:none}
+header p{margin:6px 0 10px;opacity:.92;font-size:15px}
+header .art{width:84px;height:84px}
+.lang{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.lang button{border:1px solid #ffffff90;background:transparent;color:#fff;border-radius:999px;min-width:44px;min-height:36px;font-weight:700}
+.lang button[aria-pressed=true]{background:#fff;color:#a32d21}
+.flag{height:5px;background:linear-gradient(90deg,#2d7a4f 0 33.3%,#fff 33.3% 66.6%,#c8382a 66.6%)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding-block:8px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--mut)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav .rip{margin-inline-start:auto;border:2px solid var(--y);color:var(--ink)}
+nav .rip b{background:var(--y);color:#1f1a17;border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-size:14px}
+@media(max-width:560px){nav a{padding:10px 10px;font-size:15px}}
+</style>
+<header>
+<div class="wrap">
+<div>
+<h1><a href="#grammatica">Italiano A1</a></h1>
+<p>Grammatica, livelli e compiti · esercizi con spiegazioni</p>
+<div class="lang" role="group" aria-label="Spiegazioni"><span>Spiegazioni:</span><button id="lg-tr" data-lang="tr" aria-pressed="true">TR</button><button id="lg-en" data-lang="en" aria-pressed="false">EN</button></div>
+</div>
+<div id="hdart"></div>
+</div>
+<div class="flag"></div>
+</header>
+<nav aria-label="Sezioni">
+<div class="wrap">
+<a href="index.html" style="color:var(--r);font-weight:700">← Ana Menü</a>
+<a href="#grammatica" id="t-grammatica">Grammatica</a>
+<a href="#livelli" id="t-livelli">Livelli</a>
+<a href="#compiti" id="t-compiti">Compiti</a>
+<a href="#ripasso" id="t-ripasso" class="rip">Ripasso<b id="poolb">0</b></a>
+</div>
+</nav>
+<main id="app" class="wrap" aria-live="polite"></main>
+<style>
+main{padding-block:8px 48px;min-height:60vh}
+.lead{color:var(--mut);max-width:68ch;margin:10px 0 0}
+.gl-line{font-size:14px;color:var(--mut);margin-top:4px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);padding-block:14px 0}
+.stats b{color:var(--ink)}
+.grp{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;margin:34px 0 12px}
+.grp .art{width:72px;height:72px}
+.grp h2{font-size:clamp(24px,4vw,32px)}
+.grp small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.lc{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:64px}
+.lc:hover{border-color:var(--ink)}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:15px}
+.lc.full .num{background:var(--g);color:#fff}.lc.part .num{background:var(--y);color:#1f1a17}
+.lc b{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:18px;line-height:1.15}
+.lc small{color:var(--mut);font-size:14px}
+.lp{font-size:13px;color:var(--mut);white-space:nowrap}
+.star{color:var(--r);font-weight:700}
+.uc{grid-template-columns:64px minmax(0,1fr) auto}.uc .art{width:64px;height:64px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);font-weight:600;text-decoration:none;padding-top:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center;margin-top:4px}
+.hero .art{width:112px;height:112px}
+.hero h2{font-size:clamp(30px,5.5vw,46px)}
+.kick{font-size:14px;color:var(--mut);margin-bottom:8px;font-weight:600}
+.sec{font-size:24px;margin:30px 0 4px}
+.theory{border-top:3px solid var(--ink);margin-top:20px;padding-top:4px;max-width:760px}
+.theory p{margin:12px 0}
+.theory i{font-style:italic;color:var(--rd)}
+.theory s{color:var(--mut)}
+.theory .star{font-weight:400;color:var(--ink);background:var(--nobg);border-radius:10px;padding:10px 12px}
+.tb{border-collapse:collapse;margin:12px 0;font-size:15px;width:100%}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:start;vertical-align:top}
+.tb th{font-size:13px;color:var(--mut);font-weight:600}
+.scroll .tb{width:auto;min-width:100%}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;max-width:760px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--r);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;text-decoration:none}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.chip.on{border-color:var(--g);color:var(--g);font-weight:700}
+.box{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:18px;max-width:760px}
+.box h3{font-size:22px;margin-bottom:6px}
+.box ol{margin:8px 0;padding-inline-start:22px}
+.box li{margin:4px 0}
+.espr{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.espr li{display:grid;gap:2px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.espr b{font-family:"Bodoni Moda",Georgia,serif;font-size:18px;font-weight:600}
+.espr span{color:var(--mut);font-size:15px}
+textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.5 Figtree,system-ui,sans-serif;background:var(--card);color:var(--ink);margin-top:10px}
+.model{margin-top:10px;border-left:4px solid var(--g);padding:6px 0 6px 12px;font-style:italic}
+.lvl{border-top:3px solid var(--ink);margin-top:28px;padding-top:14px}
+.lvl h2{font-size:clamp(40px,8vw,60px);color:var(--r)}
+.lvl .sub{font-size:18px;font-weight:600;margin:6px 0 2px;font-family:"Bodoni Moda",Georgia,serif}
+.bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:999px}
+.can{display:grid;gap:8px;margin-top:12px}
+.cd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;min-height:60px}
+.cd .art{width:48px;height:48px}.cd.ok{border-color:var(--g)}.cd small{display:block;color:var(--mut);font-size:13px}
+.tick{font-weight:800;color:var(--g)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.empty{text-align:center;padding:30px 0}.empty .art{width:120px;height:120px}
+</style>
+<style>
+.sheet{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-top:16px;max-width:760px;overflow:hidden}
+.sheet>header{background:var(--soft);padding:12px 16px;color:var(--ink)}
+.sh-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sh-n{font-size:13px;font-weight:700;color:var(--r)}
+.sh-t{font-size:21px;margin-top:2px}
+.score{font-weight:700;font-size:15px;white-space:nowrap}
+.cons{margin:6px 0 0;font-size:16px;font-weight:600}
+.gl{border:1px solid var(--line);background:var(--card);border-radius:999px;min-width:32px;min-height:32px;font-size:14px;font-weight:700;margin-inline-start:6px;vertical-align:middle}
+.gloss{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.its{list-style:none;margin:0;padding:0;counter-reset:it}
+.it{padding:14px 16px;border-top:1px solid var(--line);counter-increment:it}
+.it:first-child{border-top:0}
+.ic{font-size:13px;color:var(--mut);margin:0 0 6px}
+.q{font-size:clamp(18px,4vw,21px);line-height:1.45;margin:0 0 10px;font-family:"Bodoni Moda",Georgia,serif;font-weight:600;white-space:pre-line}
+.q::before{content:counter(it) ". ";color:var(--mut);font-family:Figtree,system-ui,sans-serif;font-size:15px;font-weight:700}
+.q.src{font-family:Figtree,system-ui,sans-serif}
+.bl{display:inline-block;min-width:3em;border-bottom:3px solid var(--r);margin:0 3px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt,.tile,.wd,.mt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;min-height:44px;text-align:start;font-size:16px}
+.opt:hover:enabled,.tile:hover:enabled,.wd:hover:enabled,.mt:hover:enabled{border-color:var(--ink)}
+.ok-b{border-color:var(--ok)!important;background:var(--okbg)!important}
+.no-b{border-color:var(--no)!important;background:var(--nobg)!important}
+.opt:disabled,.wd:disabled,.tile:disabled,.mt:disabled{cursor:default;color:var(--ink)}
+.fi{font:inherit;font-size:19px;border:0;border-bottom:3px solid var(--r);background:transparent;color:var(--ink);width:8em;padding:2px 4px;margin:0 3px;border-radius:0}
+.fi.ok-b,.fi.no-b{border-radius:6px}
+.ans{min-height:52px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px;margin-bottom:10px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tile.used{visibility:hidden}
+.sent{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sent .p{color:var(--mut)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mt.sel{border-color:var(--y);background:light-dark(#fff6d6,#3a3220)}
+.mt.done{opacity:.6}
+.fx:empty{display:none}
+.fx{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:15px}
+.fx.ok{background:var(--okbg)}.fx.no{background:var(--nobg)}
+.fx b{margin-inline-end:6px}
+.fx .x{display:block;margin-top:4px;color:var(--mut)}
+.spk{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.spk svg{width:20px;height:20px}
+.lnk{border:0;background:transparent;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 6px}
+.said{font-family:"Bodoni Moda",Georgia,serif;font-size:19px;margin:8px 0}
+.sheet>footer{border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:10px}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.acc button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
+.res{font-weight:700}
+.res .art{width:56px;height:56px;vertical-align:middle;margin-inline-end:8px}
+.spk.mini{padding:0;width:36px;height:36px;min-height:36px;justify-content:center;border-width:1.5px;vertical-align:middle;margin-inline-start:4px}
+.spk.mini svg{width:17px;height:17px}
+.spk.on{background:var(--y);color:#1f1a17;border-color:var(--y)}
+.espr b .spk{font-family:Figtree,system-ui,sans-serif}
+.model .spk{margin-bottom:6px;font-style:normal}
+.model p{margin:0}
+.tg{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;background:var(--card);font-weight:600;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--r)}
+.ws{max-width:820px;border-top:3px solid var(--ink);margin-top:10px;padding-top:14px}
+.ws h2{font-size:30px}
+.ws-name{color:var(--mut);margin:10px 0 16px}
+.ws:not(.k) .key{display:none}.ws:not(.t) .ws-th{display:none}
+.ws-th{margin-bottom:10px}
+.ws-ex{margin:22px 0;break-inside:avoid}
+.ws-ex h4{font-family:"Bodoni Moda",Georgia,serif;font-size:20px;margin:0 0 4px}
+.ws-c{margin:0 0 8px;font-weight:600}
+.ws-g{color:var(--mut);font-weight:400;font-size:14px}
+.ws-it{margin:0;padding-inline-start:26px}.ws-it li{margin:8px 0;line-height:1.6}
+.ws-bl{display:inline-block;width:6em;border-bottom:1.5px solid currentColor;margin:0 4px;vertical-align:baseline}
+.ws-o{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--ink);font-size:15px;margin-top:2px}
+.ws-o .sl{color:var(--mut)}
+.ws-note{color:var(--mut);font-style:italic}
+.ws-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ws-m ol{margin:0;padding-inline-start:26px}.ws-m li{margin:6px 0}
+.key{background:var(--okbg);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:12pt}header,nav,footer.site,.noprint{display:none!important}main{padding:0}.ws{border:0;max-width:none}.key{background:none;border:1px solid #999}a{text-decoration:none}}
+footer.site{background:var(--g);color:#fff}
+footer.site .wrap{padding-block:22px;font-size:14px;display:grid;gap:8px}
+footer.site button{border:1px solid #ffffff80;background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;justify-self:start}
+</style>
+<footer class="site">
+<div class="wrap">
+<div>Italiano A1 · esercizi originali di grammatica, livelli e compiti.</div>
+<div>I progressi restano solo in questo browser.</div>
+<button id="reset">Azzera i progressi</button>
+</div>
+</footer>
+<script>
+/* Özgün çizimler: her biri 120x120 limon tabağı üzerinde */
+const O='#2a211c';
+const st=(w=2.5)=>`stroke="${O}" stroke-width="${w}"`;
+let ARTN=0;
+const shadow=(cx=60,cy=104,rx=40)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="5" fill="#000" opacity=".13"/>`;
+function cat(x,body,belly,bow){
+  return `<path d="M${x+12} 98 q20 -2 15 -26" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/>
+  <path d="M${x+12} 98 q20 -2 15 -26" fill="none" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="${x}" cy="84" rx="16" ry="16" fill="${body}" ${st()}/>
+  <ellipse cx="${x}" cy="88" rx="8" ry="9" fill="${belly}"/>
+  <polygon points="${x-12},52 ${x-10},36 ${x-1},46" fill="${body}" ${st()} stroke-linejoin="round"/>
+  <polygon points="${x+12},52 ${x+10},36 ${x+1},46" fill="${body}" ${st()} stroke-linejoin="round"/>
+  <circle cx="${x}" cy="57" r="13" fill="${body}" ${st()}/>
+  <polygon points="${x-9},46 ${x-8.5},40 ${x-4},45" fill="#f4a3a3"/><polygon points="${x+9},46 ${x+8.5},40 ${x+4},45" fill="#f4a3a3"/>
+  <circle cx="${x-4.5}" cy="55" r="1.9" fill="${O}"/><circle cx="${x+4.5}" cy="55" r="1.9" fill="${O}"/>
+  <path d="M${x-2} 59 h4 l-2 2.4z" fill="#e2777a"/>
+  <path d="M${x-5} 61 l-9 -1 M${x-5} 62.5 l-9 2 M${x+5} 61 l9 -1 M${x+5} 62.5 l9 2" stroke="${O}" stroke-width="1"/>
+  ${bow==='f'?`<path d="M${x+5} 42 l-6 -5 v10z M${x+5} 42 l6 -5 v10z" fill="#d6402f" ${st(1.8)} stroke-linejoin="round"/><circle cx="${x+5}" cy="42" r="2.4" fill="#d6402f" ${st(1.5)}/>`
+   :`<path d="M${x} 71 l-7 -4 v8z M${x} 71 l7 -4 v8z" fill="#2f8a57" ${st(1.8)} stroke-linejoin="round"/>`}`;
+}
+const ART={
+abc(){
+  const b=(x,y,s,c,ct,cs,t,tc)=>`<polygon points="${x},${y} ${x+9},${y-9} ${x+s+9},${y-9} ${x+s},${y}" fill="${ct}" ${st(2)}/>
+  <polygon points="${x+s},${y} ${x+s+9},${y-9} ${x+s+9},${y+s-9} ${x+s},${y+s}" fill="${cs}" ${st(2)}/>
+  <rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c}" ${st(2)}/>
+  <text x="${x+s/2}" y="${y+s*.74}" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="25" text-anchor="middle" fill="${tc}">${t}</text>`;
+  return shadow(62,101,46)+b(16,64,34,'#d6402f','#ec6a55','#a92e21','A','#fff')+b(60,64,34,'#2f8a57','#4fae76','#226a42','B','#fff')+b(38,30,34,'#f2c230','#f8da6a','#c99a12','C',O);
+},
+ciao(){
+  return `<path d="M26 22 H82 A14 14 0 0 1 96 36 V48 A14 14 0 0 1 82 62 H46 L32 75 L34 62 H26 A14 14 0 0 1 12 48 V36 A14 14 0 0 1 26 22 Z" fill="#d6402f" ${st()} stroke-linejoin="round"/>
+  <path d="M22 32 q-4 4 -4 10" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+  <text x="54" y="50" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="22" text-anchor="middle" fill="#fff">Ciao!</text>
+  <path d="M46 70 H96 A12 12 0 0 1 108 82 V88 A12 12 0 0 1 96 100 H92 L97 111 L80 100 H46 A12 12 0 0 1 34 88 V82 A12 12 0 0 1 46 70 Z" fill="#2f8a57" ${st()} stroke-linejoin="round"/>
+  <text x="71" y="90" font-family="Figtree,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#fff">Piacere!</text>`;
+},
+chef(){
+  return shadow(60,104,34)+`<g transform="rotate(28 96 74)"><rect x="93" y="54" width="6" height="44" rx="3" fill="#c98a4b" ${st(2)}/><ellipse cx="96" cy="48" rx="9" ry="12" fill="#dca06a" ${st(2)}/></g>
+  <circle cx="42" cy="52" r="16" fill="#fff" ${st()}/><circle cx="78" cy="52" r="16" fill="#fff" ${st()}/><circle cx="60" cy="40" r="20" fill="#fff" ${st()}/>
+  <rect x="34" y="50" width="52" height="18" fill="#fff"/>
+  <path d="M66 26 q8 4 9 14" stroke="#e6ded2" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="36" y="64" width="48" height="34" rx="4" fill="#fff" ${st()}/>
+  <rect x="72" y="66" width="10" height="30" fill="#ece5da"/>
+  <path d="M48 68 V86 M60 68 V86 M72 68 V86" stroke="#d8d0c4" stroke-width="2"/>
+  <rect x="36" y="86" width="48" height="10" fill="#d6402f" ${st(2)}/>`;
+},
+family(){
+  const id='fc'+(ARTN++);
+  return shadow(60,104,40)+`<rect x="14" y="18" width="92" height="80" rx="7" fill="#c98a4b" ${st()}/>
+  <rect x="18" y="22" width="84" height="5" rx="2" fill="#dca06a"/>
+  <clipPath id="${id}"><rect x="24" y="28" width="72" height="60" rx="3"/></clipPath>
+  <g clip-path="url(#${id})"><rect x="24" y="28" width="72" height="60" fill="#cfe8f2"/><rect x="24" y="76" width="72" height="14" fill="#9fd08a"/>
+  <path d="M30 90 q0 -21 14 -21 q14 0 14 21z" fill="#2f8a57" ${st(2)}/><circle cx="44" cy="58" r="9.5" fill="#f1c7a0" ${st(2)}/><path d="M34.5 56 q1 -11 9.5 -11 q9 0 9.5 10 q-5 -5 -19 1z" fill="#4a3226"/>
+  <path d="M62 90 q0 -23 14 -23 q14 0 14 23z" fill="#d6402f" ${st(2)}/><path d="M65 64 q-2 -15 11 -15 q13 0 11 15 q0 6 -2 8 l-18 0 q-2 -2 -2 -8z" fill="#7a4a2b"/><circle cx="76" cy="57" r="9" fill="#f1c7a0" ${st(2)}/><path d="M67 55 q2 -9 9 -9 q8 0 9 9 q-6 -5 -18 0z" fill="#7a4a2b"/>
+  <path d="M51 90 q0 -13 8 -13 q8 0 8 13z" fill="#f2c230" ${st(2)}/><circle cx="59" cy="71" r="6.5" fill="#f1c7a0" ${st(2)}/>
+  <circle cx="41" cy="58" r="1.2" fill="${O}"/><circle cx="47" cy="58" r="1.2" fill="${O}"/><circle cx="73" cy="57" r="1.2" fill="${O}"/><circle cx="79" cy="57" r="1.2" fill="${O}"/><circle cx="57" cy="71" r="1" fill="${O}"/><circle cx="61" cy="71" r="1" fill="${O}"/>
+  <path d="M41 62 q3 2 6 0 M73 61 q3 2 6 0" stroke="${O}" stroke-width="1.2" fill="none"/></g>
+  <rect x="24" y="28" width="72" height="60" rx="3" fill="none" ${st(2)}/>`;
+},
+house(){
+  return shadow(60,100,44)+`<rect x="76" y="22" width="9" height="18" fill="#c4532d" ${st(2)}/>
+  <rect x="24" y="48" width="72" height="50" fill="#f3c77a"/><rect x="78" y="48" width="18" height="50" fill="#e2ad5c"/><rect x="24" y="48" width="72" height="50" fill="none" ${st()}/>
+  <polygon points="16,51 60,19 104,51" fill="#c4532d" ${st()} stroke-linejoin="round"/>
+  <path d="M30 43 H90 M42 34 H78" stroke="#a8432a" stroke-width="2"/>
+  <rect x="34" y="57" width="15" height="16" fill="#cfe8f2" ${st(2)}/><path d="M41.5 57 V73" stroke="${O}" stroke-width="1.5"/>
+  <rect x="27" y="57" width="7" height="16" fill="#2f8a57" ${st(2)}/><rect x="49" y="57" width="7" height="16" fill="#2f8a57" ${st(2)}/>
+  <path d="M28.5 61 h4 M28.5 65 h4 M28.5 69 h4 M50.5 61 h4 M50.5 65 h4 M50.5 69 h4" stroke="#226a42" stroke-width="1.2"/>
+  <path d="M31 72 q4 -5 8 -1 q3 -5 7 -1 q3 -4 6 1" fill="#4fae76"/><circle cx="35" cy="71" r="2.6" fill="#d6402f"/><circle cx="42" cy="70" r="2.6" fill="#d6402f"/><circle cx="49" cy="71" r="2.6" fill="#d6402f"/>
+  <rect x="30" y="74" width="23" height="5" fill="#c4532d" ${st(1.5)}/>
+  <path d="M64 98 V77 a8 8 0 0 1 16 0 V98 Z" fill="#7a4a2b" ${st(2)}/><circle cx="76" cy="88" r="1.5" fill="#f2c230"/>`;
+},
+clock(){
+  let t='';for(let i=0;i<12;i++){const a=i*Math.PI/6,x1=60+Math.sin(a)*22,y1=64-Math.cos(a)*22,x2=60+Math.sin(a)*(i%3?19.5:17.5),y2=64-Math.cos(a)*(i%3?19.5:17.5);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${O}" stroke-width="${i%3?1.5:2.5}"/>`}
+  return shadow(60,104,30)+`<path d="M40 92 L33 103 M80 92 L87 103" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="35" cy="33" r="12" fill="#f2c230" ${st()}/><circle cx="85" cy="33" r="12" fill="#f2c230" ${st()}/>
+  <path d="M60 30 V20 M54 20 h12" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="64" r="34" fill="#d6402f" ${st()}/>
+  <path d="M33 52 a30 30 0 0 1 15 -17" stroke="#fff" stroke-width="3.5" fill="none" opacity=".5" stroke-linecap="round"/>
+  <circle cx="60" cy="64" r="25" fill="#fff" ${st(2)}/>${t}
+  <path d="M60 64 L60 49 M60 64 L72 70" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="64" r="3" fill="#d6402f" ${st(1.5)}/>`;
+},
+ticket(){
+  return shadow(64,104,42)+`<g transform="rotate(-14 46 58)"><rect x="10" y="40" width="68" height="36" rx="5" fill="#f2c230" ${st()}/>
+  <line x1="60" y1="43" x2="60" y2="73" stroke="${O}" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="35" y="62" font-family="Figtree,sans-serif" font-weight="800" font-size="11" letter-spacing=".5" text-anchor="middle" fill="${O}">CINEMA</text>
+  <path d="M69 52 l2 4.5 5 .5 -3.8 3.3 1.2 4.8 -4.4 -2.6 -4.4 2.6 1.2 -4.8 -3.8 -3.3 5 -.5z" fill="#d6402f" ${st(1.2)} stroke-linejoin="round"/></g>
+  <circle cx="72" cy="56" r="8" fill="#fff6dc" ${st(2)}/><circle cx="84" cy="50" r="9" fill="#fff6dc" ${st(2)}/><circle cx="96" cy="55" r="8" fill="#fff6dc" ${st(2)}/><circle cx="103" cy="61" r="6" fill="#fff6dc" ${st(2)}/><circle cx="88" cy="60" r="7" fill="#fff6dc" ${st(2)}/>
+  <circle cx="82" cy="47" r="2.5" fill="#f8da6a"/><circle cx="95" cy="52" r="2.2" fill="#f8da6a"/>
+  <polygon points="66,62 106,62 99,104 73,104" fill="#fff" ${st()} stroke-linejoin="round"/>
+  <polygon points="73,62 80,62 81,104 76,104" fill="#d6402f"/><polygon points="88,62 95,62 92,104 87,104" fill="#d6402f"/>
+  <polygon points="66,62 106,62 99,104 73,104" fill="none" ${st()} stroke-linejoin="round"/>`;
+},
+moka(){
+  const id='mk'+(ARTN++);
+  return shadow(58,104,44)+`<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#8e989f"/></linearGradient>
+  <path d="M80 40 q18 3 12 25 l-7 -2 q4 -15 -6 -17z" fill="#2a2a2a" ${st(2)}/>
+  <polygon points="44,37 34,34 46,46" fill="url(#${id})" ${st(2)} stroke-linejoin="round"/>
+  <polygon points="44,100 82,100 76,70 50,70" fill="url(#${id})" ${st()} stroke-linejoin="round"/>
+  <rect x="49" y="64" width="28" height="7" fill="#6b747a" ${st(2)}/>
+  <polygon points="50,64 76,64 82,36 44,36" fill="url(#${id})" ${st()} stroke-linejoin="round"/>
+  <polygon points="44,36 82,36 75,28 51,28" fill="url(#${id})" ${st(2)} stroke-linejoin="round"/>
+  <rect x="58" y="21" width="10" height="7" rx="2.5" fill="#2a2a2a" ${st(2)}/>
+  <path d="M63 38 V62 M63 72 V98" stroke="#fff" stroke-width="2" opacity=".7"/>
+  <ellipse cx="24" cy="103" rx="15" ry="4" fill="#fff" ${st(2)}/>
+  <path d="M33 90 q8 0 6 5 q-2 4 -7 2" fill="none" ${st(2)}/>
+  <path d="M14 88 h20 v5 a10 9 0 0 1 -20 0z" fill="#fff" ${st(2)}/><ellipse cx="24" cy="88" rx="10" ry="2.4" fill="#5a3a22"/>
+  <path d="M21 82 q-4 -5 0 -9 q4 -5 0 -10 M28 81 q-3 -4 0 -7" stroke="#8a7f75" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+},
+basket(){
+  return shadow(60,106,40)+`<g transform="rotate(-24 60 44)"><rect x="52" y="6" width="17" height="62" rx="8.5" fill="#e0a458" ${st(2)}/><path d="M56 19 l9 -4 M56 31 l9 -4 M56 43 l9 -4" stroke="#a86b2a" stroke-width="2.2" stroke-linecap="round"/></g>
+  <path d="M82 50 q4 -26 18 -32 q-3 16 -10 33z" fill="#2f8a57" ${st(2)} stroke-linejoin="round"/>
+  <circle cx="44" cy="47" r="11" fill="#d6402f" ${st(2)}/><path d="M44 36 l-4 -3 3 1 1 -4 1 4 3 -1 -4 3z" fill="#2f8a57" ${st(1.2)}/><path d="M38 43 q2 -3 5 -3" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>
+  <ellipse cx="70" cy="48" rx="12" ry="8.5" fill="#f2c230" ${st(2)}/><path d="M82 47 l4 1 -4 2" fill="#f2c230" ${st(1.5)}/>
+  <polygon points="26,52 94,52 100,106 20,106" fill="#c9a06b" ${st()} stroke-linejoin="round"/>
+  <polygon points="80,60 93,60 100,106 85,106" fill="#b78d58"/>
+  <polygon points="26,52 94,52 93,60 27,60" fill="#b78d58" ${st(2)} stroke-linejoin="round"/>
+  <polygon points="26,52 94,52 100,106 20,106" fill="none" ${st()} stroke-linejoin="round"/>
+  <text x="58" y="86" font-family="Figtree,sans-serif" font-weight="800" font-size="9" letter-spacing="1" text-anchor="middle" fill="#7a5530">MERCATO</text>`;
+},
+vespa(){
+  return shadow(60,105,50)+`<circle cx="33" cy="92" r="12" fill="${O}"/><circle cx="33" cy="92" r="5" fill="#b9c0c5"/>
+  <circle cx="94" cy="92" r="12" fill="${O}"/><circle cx="94" cy="92" r="5" fill="#b9c0c5"/>
+  <path d="M90 47 L88 29" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M13 88 Q11 66 33 62 L60 60 Q67 62 67 73 L67 88 Z" fill="#d6402f" ${st()} stroke-linejoin="round"/>
+  <path d="M19 76 Q22 67 35 66" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>
+  <path d="M24 62 Q40 51 61 57 L61 62 Z" fill="#4a3226" ${st(2)} stroke-linejoin="round"/>
+  <rect x="63" y="82" width="22" height="6" fill="#a92e21" ${st(2)}/>
+  <path d="M80 88 L84 51 Q86 43 94 45 L92 53 L88 88 Z" fill="#d6402f" ${st()} stroke-linejoin="round"/>
+  <path d="M81 89 Q94 73 107 86 L104 89 Q94 80 86 91 Z" fill="#d6402f" ${st(2)} stroke-linejoin="round"/>
+  <path d="M77 30 L99 27" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M80 29 L78 21" stroke="${O}" stroke-width="2"/><circle cx="78" cy="19" r="3.2" fill="#b9c0c5" ${st(1.5)}/>
+  <circle cx="92" cy="36" r="5.5" fill="#f2c230" ${st(2)}/>`;
+},
+weather(){
+  let r='';for(let i=0;i<8;i++){const a=i*Math.PI/4;r+=`<line x1="${(40+Math.cos(a)*25).toFixed(1)}" y1="${(42+Math.sin(a)*25).toFixed(1)}" x2="${(40+Math.cos(a)*33).toFixed(1)}" y2="${(42+Math.sin(a)*33).toFixed(1)}" stroke="#f2c230" stroke-width="4.5" stroke-linecap="round"/>`}
+  return r+`<circle cx="40" cy="42" r="18" fill="#f2c230" ${st()}/>
+  <path d="M46 88 H96 A13 13 0 0 0 95 62 A20 20 0 0 0 57 57 A16 16 0 0 0 46 88 Z" fill="#fff" ${st()} stroke-linejoin="round"/>
+  <path d="M52 84 H92" stroke="#dfe3e7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M58 95 q5 7 0 11 q-5 -4 0 -11z M76 97 q5 7 0 11 q-5 -4 0 -11z M92 95 q5 7 0 11 q-5 -4 0 -11z" fill="#3d8fd6" ${st(1.5)} stroke-linejoin="round"/>`;
+},
+suitcase(){
+  return shadow(60,104,44)+`<path d="M47 36 V27 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v9" fill="none" stroke="${O}" stroke-width="5"/>
+  <rect x="18" y="34" width="84" height="62" rx="10" fill="#2f8a57"/>
+  <path d="M86 34 H92 A10 10 0 0 1 102 44 V86 A10 10 0 0 1 92 96 H86 Z" fill="#226a42"/>
+  <rect x="32" y="34" width="8" height="62" fill="#7a4a2b"/><rect x="80" y="34" width="8" height="62" fill="#5e3820"/>
+  <rect x="18" y="34" width="84" height="62" rx="10" fill="none" ${st()}/>
+  <circle cx="60" cy="54" r="12" fill="#f2c230" ${st(2)}/><text x="60" y="57.5" font-family="Figtree,sans-serif" font-weight="800" font-size="6.5" text-anchor="middle" fill="${O}">ROMA</text>
+  <g transform="rotate(-9 60 79)"><rect x="45" y="72" width="30" height="14" rx="3" fill="#fff" ${st(2)}/><text x="60" y="82.5" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="9" text-anchor="middle" fill="#d6402f">Ciao!</text></g>
+  <circle cx="29" cy="98" r="4" fill="${O}"/><circle cx="91" cy="98" r="4" fill="${O}"/>`;
+},
+cats(){
+  return shadow(60,101,46)+cat(36,'#e8913a','#f7d1a6','m')+cat(84,'#9aa4ab','#dfe3e6','f')+
+  `<text x="36" y="116" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="15" text-anchor="middle" fill="${O}">il</text><text x="84" y="116" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="15" text-anchor="middle" fill="${O}">la</text>`;
+},
+catbox(){
+  return shadow(62,103,40)+`<polygon points="24,70 12,58 30,52 36,62" fill="#d9b27b" ${st(2)} stroke-linejoin="round"/>
+  <polygon points="24,70 36,62 98,62 86,70" fill="#8f6b3c" ${st(2)} stroke-linejoin="round"/>
+  <polygon points="86,70 98,62 98,94 86,102" fill="#a9824f" ${st(2)} stroke-linejoin="round"/>
+  <polygon points="98,62 108,52 106,72 98,76" fill="#d9b27b" ${st(2)} stroke-linejoin="round"/>
+  <rect x="24" y="70" width="62" height="32" fill="#c9a06b" ${st()}/>
+  <path d="M24 80 H86" stroke="#e6c48f" stroke-width="5"/>
+  <g transform="translate(58 68) scale(.74) translate(-60 -100)">${cat(60,'#e8913a','#f7d1a6','m')}</g>
+  <text x="14" y="28" font-family="Bodoni Moda,Georgia,serif" font-style="italic" font-weight="800" font-size="15" fill="${O}">sopra</text>
+  <path d="M30 32 q4 10 18 12" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round"/><path d="M44 40 l5 4 -6 2" fill="none" stroke="${O}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+},
+envelope(){
+  return shadow(60,104,42)+`<rect x="20" y="52" width="80" height="48" rx="4" fill="#e9e0d2" ${st()}/>
+  <g transform="rotate(-4 60 46)"><rect x="30" y="22" width="60" height="50" rx="2" fill="#fff" ${st(2)}/>
+  <text x="38" y="38" font-family="Bodoni Moda,Georgia,serif" font-style="italic" font-weight="600" font-size="10" fill="${O}">Cara Anna,</text>
+  <path d="M38 46 H82 M38 53 H78 M38 60 H70" stroke="#cfc6b9" stroke-width="2" stroke-linecap="round"/></g>
+  <polygon points="20,62 60,84 100,62 100,100 20,100" fill="#f6f1e8" ${st()} stroke-linejoin="round"/>
+  <path d="M20 100 L52 78 M100 100 L68 78" stroke="${O}" stroke-width="1.6"/>
+  <path d="M60 92 c-9 -6 -11 -12 -6 -15 c3 -2 6 0 6 2 c0 -2 3 -4 6 -2 c5 3 3 9 -6 15z" fill="#d6402f" ${st(1.8)} stroke-linejoin="round"/>`;
+},
+gelato(){
+  const id='gc'+(ARTN++);
+  return shadow(60,110,22)+`<polygon points="40,62 80,62 60,108" fill="#e0a458" ${st()} stroke-linejoin="round"/>
+  <clipPath id="${id}"><polygon points="40,62 80,62 60,108"/></clipPath>
+  <g clip-path="url(#${id})" stroke="#b97a35" stroke-width="2"><path d="M36 66 L72 108 M46 62 L82 104 M58 60 L90 96 M30 76 L60 110"/><path d="M84 66 L48 108 M74 62 L38 104 M62 60 L30 96 M90 76 L60 110"/></g>
+  <polygon points="40,62 80,62 60,108" fill="none" ${st()} stroke-linejoin="round"/>
+  <circle cx="51" cy="51" r="16" fill="#a8d08d" ${st()}/><circle cx="69" cy="45" r="17" fill="#f4a3b5" ${st()}/>
+  <path d="M38 58 H82 v5 q-3 6 -6 0 q-3 8 -6 0 q-3 6 -6 0 q-3 8 -6 0 q-3 6 -6 0 q-3 8 -6 0 q-3 6 -6 0 v-5z" fill="#fff8ec" ${st(2)} stroke-linejoin="round"/>
+  <path d="M64 36 q3 -4 8 -3 M44 46 q2 -4 6 -4" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7" stroke-linecap="round"/>
+  <path d="M72 24 q2 -9 9 -11" stroke="${O}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="72" cy="28" r="6" fill="#d6402f" ${st(2)}/>`;
+},
+speaker(){return ''}
+};
+const art=(n,label='')=>`<svg class="art" viewBox="0 0 120 120" role="img" aria-label="${label}"><circle cx="60" cy="60" r="58" fill="var(--plate)"/><g stroke-linecap="round">${ART[n]()}</g></svg>`;
+const SPK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+/* Ses: metinden dosya adı (FNV-1a) */
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+const espTxt=s=>s.replace(/\s\/\s/g,', ').replace(/…/g,'').replace(/\s+/g,' ').trim();
+const dlgTxt=p=>{if(p.includes('___'))return '';return p.split('\n').filter(l=>/^–\s/.test(l)).map(l=>l.replace(/^–\s*/,'').replace(/\([^)]*\)/g,'')).join(' ').replace(/\s+/g,' ').trim()};
+const modelTxt=s=>s.split('\n').filter(l=>l.trim()!=='…').map(l=>l.replace(/^–\s*/,'').replace(/…/g,'')).join(' ').replace(/\s+/g,' ').trim();
+const AUD=new Set(["5pi3xw", "1f4s3f4", "1v0vsjo", "zvlhho", "6li1l0", "hh04jh", "1qk03jl", "1dwu92r", "smn74e", "14k7k0v", "p9aumu", "nwa6u9", "s5e5kv", "1arqqjk", "1n0hbj8", "nnhg5c", "196yh49", "6e82ya", "h9wg20", "wotjsc", "f2vpnj", "8085an", "tq76j3", "zqd32k", "1lk9nsm", "1jpc5ox", "8tzj8e", "qa4k9l", "3z0brs", "ewmoyp", "3suyp7", "rh3koe", "1kt72st", "eggyy", "1d1psp0", "1czx1rv", "1jtjqmq", "qwps6i", "1i0dbck", "1oobc4", "1kvp15r", "1n21f", "1v8713p", "7jy5ha", "die8wq", "8zhwh4", "vq0y8n", "1xtd6ek", "13zbdyw", "1cii3f", "10xvmb3", "1hppxmh", "b07f5h", "1f6xxa8", "1oyfeoo", "1l35i8", "184wman", "1nnumfd", "1pwexab", "1r9be4q", "tkrqds", "1scgs0r", "1mthg1m", "1wg1ul2", "qktsyy", "f9at76", "161lxbd", "12d9htu", "vqk3z8", "1lkh0lj", "1cxt9p0", "1ql0chw", "gliv6", "1h2w872", "1sm73y8", "wjliiy", "1plpg28", "jklfyq", "yu97w8", "17i7ey", "1hg0ue7", "1l8cc07", "1wrr9ca", "1hge7yc", "4ckyuk", "1gyzvuk", "ehc22s", "1sskank", "1hov8g6", "1p7ovyv", "qs7wc7", "1j8ww8q", "bzu6ab", "1g9gqjc", "1f4t6ck", "1r92nt4", "f9elje", "1gmqnny", "p0nu1g", "197j9uu", "fuouz9", "1dei8lz", "1mda8z8", "16az2x7", "1myjg71", "1noz124", "1qp5ltp", "1mqh44n", "17k96n8", "7a3q2c", "1vgt1qw", "pkrhd4", "co0tpm", "10p53oz", "iaad5w", "lz07va", "1uodn8g", "1v7gize", "1pkqxyn", "vh1y3q", "fi7jqo", "hjaqle", "k3nuwc", "zt34vm", "1acfxc", "1163zq2", "4af0zu", "1id7jgi", "1wvlg49", "5grg4e", "exhuvo", "un1g5n", "k3g193", "1aatol5", "1hgfhdo", "1rs4i89", "tl1w5m", "1n8d5zj", "1cb47m", "1yv3hx", "1b7omrz", "pdnwsg", "1tsle24", "14eqs9c", "1sj04i6", "189qm6m", "oui9nr", "1ocypvw"]);
+/* Yönergeler: İtalyanca + isteğe bağlı TR / EN açıklama */
+const C={
+scegli:["Scegli la risposta giusta.","Doğru cevabı seç.","Choose the correct answer."],
+completa:["Completa con la forma giusta.","Boşluğu doğru biçimle doldur.","Fill in the gap with the correct form."],
+coniuga:["Coniuga il verbo tra parentesi.","Parantezdeki fiili çek.","Conjugate the verb in brackets."],
+traduci:["Traduci: tocca le parole nell'ordine giusto.","Çevir: kelimelere doğru sırayla dokun.","Translate: tap the words in the right order."],
+abbina:["Abbina le coppie: tocca una parola a sinistra e poi quella giusta a destra.","Çiftleri eşleştir: soldan bir kelimeye, sonra sağdaki eşine dokun.","Match the pairs: tap a word on the left, then its partner on the right."],
+errore:["Trova l'errore: tocca la parola sbagliata.","Hatayı bul: yanlış kelimeye dokun.","Find the mistake: tap the wrong word."],
+ascolta:["Ascolta e scegli.","Dinle ve seç.","Listen and choose."],
+dialogo:["Scegli la risposta giusta.","Konuşmaya uyan cevabı seç.","Choose the right reply."],
+dici:["Che cosa dici? Scegli.","Bu durumda ne dersin? Seç.","What do you say? Choose."]
+};
+const L1=[
+{id:"g1",n:1,grp:"A",lvl:"A1.1",u:"u0",star:1,t:"Alfabeto e pronuncia",s:{tr:"Alfabe ve telaffuz",en:"Alphabet and pronunciation"},
+th:{tr:`<p>İtalyan alfabesinde 21 harf var. <b>j, k, w, x, y</b> yalnızca yabancı kelimelerde geçer (<i>jeans, kiwi</i>).</p>
+<div class="scroll"><table class="tb"><tr><th>Yazılış</th><th>Ses</th><th>Örnek</th></tr>
+<tr><td>ca, co, cu, chi, che</td><td>k</td><td>casa, chiave</td></tr><tr><td>ce, ci</td><td>ç</td><td>cena, ciao</td></tr>
+<tr><td>ga, go, gu, ghi, ghe</td><td>g</td><td>gatto, spaghetti</td></tr><tr><td>ge, gi</td><td>c</td><td>gelato, giorno</td></tr>
+<tr><td>sce, sci</td><td>ş</td><td>pesce, uscita</td></tr><tr><td>gn</td><td>ny</td><td>bagno, gnocchi</td></tr><tr><td>gli</td><td>ly</td><td>figlio, famiglia</td></tr></table></div>
+<p>Çift ünsüz daha uzun okunur ve anlamı değiştirir: <i>pala / palla, caro / carro</i>.</p>
+<p class="star">★ Sık yapılan hata: Vurgu son sesli harfteyse aksan yazılır: <i>città, più, perché, così, giovedì</i>. <b>è</b> (-dir) ile <b>e</b> (ve) ayrı kelimelerdir: <i>Marco è italiano e Anna è turca.</i></p>`,
+en:`<p>The Italian alphabet has 21 letters. <b>j, k, w, x, y</b> appear only in foreign words (<i>jeans, kiwi</i>).</p>
+<div class="scroll"><table class="tb"><tr><th>Spelling</th><th>Sound</th><th>Example</th></tr>
+<tr><td>ca, co, cu, chi, che</td><td>k (cat)</td><td>casa, chiave</td></tr><tr><td>ce, ci</td><td>ch (church)</td><td>cena, ciao</td></tr>
+<tr><td>ga, go, gu, ghi, ghe</td><td>g (go)</td><td>gatto, spaghetti</td></tr><tr><td>ge, gi</td><td>j (jet)</td><td>gelato, giorno</td></tr>
+<tr><td>sce, sci</td><td>sh (ship)</td><td>pesce, uscita</td></tr><tr><td>gn</td><td>ny (canyon)</td><td>bagno, gnocchi</td></tr><tr><td>gli</td><td>lli (million)</td><td>figlio, famiglia</td></tr></table></div>
+<p>Double consonants are held longer and change the meaning: <i>pala / palla, caro / carro</i>.</p>
+<p class="star">★ Common mistake: when the stress falls on the last vowel, write the accent: <i>città, più, perché, così, giovedì</i>. <b>è</b> (is) and <b>e</b> (and) are different words: <i>Marco è italiano e Anna è turca.</i></p>`},
+ex:[
+{type:"mc",t:"I suoni",c:["Scegli la parola con lo stesso suono.","Aynı sesi taşıyan kelimeyi seç.","Choose the word with the same sound."],it:[
+["Lo stesso suono di «ciao»:","cena|casa|chiesa"],["Lo stesso suono di «casa»:","chiave|cielo|cena"],["Lo stesso suono di «gelato»:","giorno|gola|ghiaccio"],
+["Lo stesso suono di «sci»:","pesce|pesca|scuola","{sce, sci = ş; sca, sco, scu = sk.~sce, sci = sh; sca, sco, scu = sk.}"],["C'è il suono di «bagno»:","ogni|nonno|bene"],["C'è il suono di «figlio»:","famiglia|filo|fine"]]},
+{type:"fill",t:"★ Gli accenti",c:["Scrivi la parola, con l'accento se serve. Usa i tasti à è é ì ò ù.","Kelimeyi gerekiyorsa aksanıyla yaz. à è é ì ò ù tuşlarını kullan.","Write the word, with an accent if needed. Use the à è é ì ò ù keys."],it:[
+["Lui ___ italiano. (e / è)","è","{è = -dir (essere).~è = is (essere).}"],["Marco ___ Anna sono amici. (e / è)","e","{e = ve.~e = and.}"],["Non vengo ___ sono stanca. (perche)","perché","{perché akut aksanla (´) yazılır.~perché takes an acute accent (´).}"],
+["Ci vediamo ___ . (giovedi)","giovedì"],["Roma è una bella ___ . (citta)","città"],["Lavoro ___ di te. (piu)","più"],["Va bene ___ ? (cosi)","così"]]},
+{type:"match",t:"I nomi delle lettere",c:"abbina",it:[["H","acca"],["Z","zeta"],["Q","cu"],["G","gi"],["R","erre"],["V","vu"],["C","ci"]]}]},
+
+{id:"g2",n:2,grp:"B",lvl:"A1.1",u:"u2",t:"Nomi: maschile e femminile",s:{tr:"İsimlerde eril ve dişil",en:"Nouns: masculine and feminine"},
+th:{tr:`<p>İtalyancada her ismin bir cinsiyeti vardır.</p>
+<table class="tb"><tr><th>Son</th><th>Genelde</th><th>Örnek</th></tr><tr><td>-o</td><td>eril</td><td>libro, ragazzo</td></tr><tr><td>-a</td><td>dişil</td><td>casa, ragazza</td></tr><tr><td>-e</td><td>ikisi de olabilir</td><td>pane (e.), notte (d.)</td></tr></table>
+<p>-e ile bitenlerin cinsiyetini kelimeyle birlikte öğren. Sık istisnalar: <i>mano, foto, radio</i> dişil; <i>problema, programma</i> eril.</p>
+<p>Kişi ve meslek isimleri: <i>cameriere → cameriera, studente → studentessa, attore → attrice</i>. <i>dentista, giornalista</i> iki cinsiyette aynıdır.</p>`,
+en:`<p>Every Italian noun has a gender.</p>
+<table class="tb"><tr><th>Ending</th><th>Usually</th><th>Example</th></tr><tr><td>-o</td><td>masculine</td><td>libro, ragazzo</td></tr><tr><td>-a</td><td>feminine</td><td>casa, ragazza</td></tr><tr><td>-e</td><td>either</td><td>pane (m.), notte (f.)</td></tr></table>
+<p>Learn the gender of -e nouns together with the word. Common exceptions: <i>mano, foto, radio</i> are feminine; <i>problema, programma</i> are masculine.</p>
+<p>People and jobs: <i>cameriere → cameriera, studente → studentessa, attore → attrice</i>. <i>dentista, giornalista</i> are the same for both genders.</p>`},
+ex:[
+{type:"mc",t:"Maschile o femminile?",c:["Maschile o femminile? Scegli.","Eril mi, dişil mi? Seç.","Masculine or feminine? Choose."],it:[
+["libro","maschile|femminile"],["casa","femminile|maschile"],["notte","femminile|maschile","{-e ile biten isimler ikisi de olabilir.~Nouns in -e can be either.}"],["pane","maschile|femminile"],
+["problema","maschile|femminile","{-a ile bitse de eril.~Masculine, even though it ends in -a.}"],["mano","femminile|maschile","{-o ile bitse de dişil.~Feminine, even though it ends in -o.}"],["chiave","femminile|maschile"],["giornale","maschile|femminile"]]},
+{type:"fill",t:"Il femminile",c:["Scrivi il femminile.","Dişil biçimini yaz.","Write the feminine form."],it:[
+["cameriere → ___","cameriera"],["amico → ___","amica"],["studente → ___","studentessa"],["attore → ___","attrice"],["signore → ___","signora"],["dentista → ___","dentista","{-ista ile bitenler değişmez.~Nouns in -ista do not change.}"]]},
+{type:"mc",t:"Quale parola?",c:"scegli",it:[
+["Quale parola è femminile?","notte|pane|libro"],["Quale parola è maschile?","giornale|chiave|mano"],["Quale parola è femminile?","foto|problema|cane"],["Quale parola è maschile?","programma|radio|mano"],["Quale parola è femminile?","attrice|attore|studente"],["Quale parola è maschile?","fiore|notte|lezione"]]}]},
+
+{id:"g3",n:3,grp:"B",lvl:"A1.1",u:"u2",t:"Nomi: singolare e plurale",s:{tr:"İsimlerde tekil ve çoğul",en:"Nouns: singular and plural"},
+th:{tr:`<table class="tb"><tr><th>Tekil</th><th>Çoğul</th><th>Örnek</th></tr><tr><td>-o</td><td>-i</td><td>libro → libri</td></tr><tr><td>-a</td><td>-e</td><td>casa → case</td></tr><tr><td>-e</td><td>-i</td><td>chiave → chiavi</td></tr></table>
+<p><b>Değişmeyenler:</b> vurgulu sesliyle bitenler (<i>caffè, città, università</i>), yabancı kelimeler (<i>bar, film, sport</i>), kısalmış kelimeler (<i>foto, cinema</i>).</p>
+<p>-ca / -ga → <b>-che / -ghe</b>: <i>amica → amiche</i>. -co çoğu zaman <b>-chi</b> (<i>gioco → giochi</i>), bazen <b>-ci</b> olur (<i>amico → amici</i>). -a ile biten eril isimler -i alır: <i>problema → problemi</i>.</p>`,
+en:`<table class="tb"><tr><th>Singular</th><th>Plural</th><th>Example</th></tr><tr><td>-o</td><td>-i</td><td>libro → libri</td></tr><tr><td>-a</td><td>-e</td><td>casa → case</td></tr><tr><td>-e</td><td>-i</td><td>chiave → chiavi</td></tr></table>
+<p><b>Invariable nouns:</b> words ending in a stressed vowel (<i>caffè, città, università</i>), foreign words (<i>bar, film, sport</i>), shortened words (<i>foto, cinema</i>).</p>
+<p>-ca / -ga → <b>-che / -ghe</b>: <i>amica → amiche</i>. -co usually becomes <b>-chi</b> (<i>gioco → giochi</i>), sometimes <b>-ci</b> (<i>amico → amici</i>). Masculine nouns in -a take -i: <i>problema → problemi</i>.</p>`},
+ex:[
+{type:"fill",t:"Il plurale",c:["Scrivi il plurale.","Çoğulunu yaz.","Write the plural."],it:[
+["libro → ___","libri"],["ragazza → ___","ragazze"],["chiave → ___","chiavi"],["studente → ___","studenti"],["caffè → ___","caffè","{Vurgulu sesliyle biten isim değişmez.~Nouns ending in a stressed vowel do not change.}"],["città → ___","città"],["amica → ___","amiche"],["film → ___","film","{Yabancı kelimeler değişmez.~Foreign words do not change.}"]]},
+{type:"mc",t:"Il plurale giusto",c:"scegli",it:[
+["Marco ha due ___ . (fratello)","fratelli|fratelle|fratellos"],["In Italia ci sono molte ___ antiche. (città)","città|cittè|cittàs"],["Vorrei due ___ , per favore. (caffè)","caffè|caffi|caffès"],
+["Le mie ___ sono simpatiche. (amica)","amiche|amice|amichi"],["In classe ci sono venti ___ . (studente)","studenti|studente|studentie"],["Ho tre ___ in tasca. (chiave)","chiavi|chiave|chiavie"]]},
+{type:"match",t:"Singolare e plurale",c:"abbina",it:[["amico","amici"],["amica","amiche"],["gioco","giochi"],["università","università"],["problema","problemi"],["lezione","lezioni"]]}]},
+
+{id:"g4",n:4,grp:"B",lvl:"A1.1",u:"u2",star:1,t:"Aggettivi: concordanza",s:{tr:"Sıfat uyumu",en:"Adjective agreement"},
+th:{tr:`<p>Sıfat, nitelediği ismin cinsiyetine ve sayısına uyar. Genelde ismin <b>arkasından</b> gelir.</p>
+<div class="scroll"><table class="tb"><tr><th></th><th>Tekil</th><th>Çoğul</th></tr><tr><td>-o sıfat, eril</td><td>ragazzo alto</td><td>ragazzi alti</td></tr><tr><td>-o sıfat, dişil</td><td>ragazza alta</td><td>ragazze alte</td></tr><tr><td>-e sıfat, iki cins</td><td>libro / casa grande</td><td>libri / case grandi</td></tr></table></div>
+<p class="star">★ Sık yapılan hata: Çoğulda sıfat tekil bırakılıyor: <s>lezioni interessante</s> → <i>lezioni interessanti</i>.</p>
+<p>Birkaç sık sıfat isimden önce de gelebilir: <i>bello, buono, grande, piccolo</i>.</p>`,
+en:`<p>An adjective agrees in gender and number with its noun. It usually comes <b>after</b> the noun.</p>
+<div class="scroll"><table class="tb"><tr><th></th><th>Singular</th><th>Plural</th></tr><tr><td>-o adjective, masc.</td><td>ragazzo alto</td><td>ragazzi alti</td></tr><tr><td>-o adjective, fem.</td><td>ragazza alta</td><td>ragazze alte</td></tr><tr><td>-e adjective, both</td><td>libro / casa grande</td><td>libri / case grandi</td></tr></table></div>
+<p class="star">★ Common mistake: leaving the adjective singular with a plural noun: <s>lezioni interessante</s> → <i>lezioni interessanti</i>.</p>
+<p>A few common adjectives can also go before the noun: <i>bello, buono, grande, piccolo</i>.</p>`},
+ex:[
+{type:"mc",t:"La concordanza",c:"scegli",it:[
+["casa ___ (piccolo)","piccola|piccolo|piccole"],["ragazzi ___ (simpatico)","simpatici|simpatico|simpatiche"],["lezioni ___ (interessante)","interessanti|interessante|interessanta","{★ -e sıfatların çoğulu -i.~★ The plural of -e adjectives is -i.}"],
+["scarpe ___ (nero)","nere|neri|nera"],["libro ___ (vecchio)","vecchio|vecchia|vecchi"],["due città ___ (grande)","grandi|grande|grandes","{città değişmez ama burada çoğul.~città does not change, but here it is plural.}"],["vestito ___ (verde)","verde|verda|verdo"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{kırmızı araba~a red car}","macchina rossa","rosso"],["{sevimli kızlar~nice girls}","ragazze simpatiche","simpatici"],["{büyük ve güzel ev~a big and beautiful house}","casa grande e bella","è"],["{eski kitaplar~old books}","libri vecchi","vecchie"],["{yeşil elbise~a green dress}","vestito verde","verda"]]},
+{type:"fill",t:"L'aggettivo giusto",c:"completa",it:[
+["ragazze ___ (alto)","alte"],["libri ___ (rosso)","rossi"],["casa ___ (grande)","grande"],["lezioni ___ (facile)","facili"],["gatto ___ (nero)","nero"],["scarpe ___ (verde)","verdi"],["amici ___ (simpatico)","simpatici"]]}]},
+
+{id:"g5",n:5,grp:"B",lvl:"A1.1",u:"u3",t:"Articolo determinativo",s:{tr:"Belirli tanımlık",en:"The definite article"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th></th><th>Tekil</th><th>Çoğul</th><th>Ne zaman</th></tr>
+<tr><td>Eril</td><td>il</td><td>i</td><td>çoğu ünsüz: il libro, i libri</td></tr><tr><td>Eril</td><td>lo</td><td>gli</td><td>s+ünsüz, z, gn, ps, y: lo studente, gli zaini</td></tr>
+<tr><td>Eril</td><td>l'</td><td>gli</td><td>sesli: l'amico, gli amici</td></tr><tr><td>Dişil</td><td>la</td><td>le</td><td>ünsüz: la casa, le case</td></tr><tr><td>Dişil</td><td>l'</td><td>le</td><td>sesli: l'amica, le amiche</td></tr></table></div>
+<p>Belirli, bilinen ya da genel şeyler için kullanılır: <i>Il caffè italiano è forte.</i></p>`,
+en:`<div class="scroll"><table class="tb"><tr><th></th><th>Singular</th><th>Plural</th><th>When</th></tr>
+<tr><td>Masc.</td><td>il</td><td>i</td><td>most consonants: il libro, i libri</td></tr><tr><td>Masc.</td><td>lo</td><td>gli</td><td>s+consonant, z, gn, ps, y: lo studente, gli zaini</td></tr>
+<tr><td>Masc.</td><td>l'</td><td>gli</td><td>vowel: l'amico, gli amici</td></tr><tr><td>Fem.</td><td>la</td><td>le</td><td>consonant: la casa, le case</td></tr><tr><td>Fem.</td><td>l'</td><td>le</td><td>vowel: l'amica, le amiche</td></tr></table></div>
+<p>Used for specific, known or general things: <i>Il caffè italiano è forte.</i></p>`},
+ex:[
+{type:"mc",t:"il, lo, l', la",c:"scegli",it:[
+["___ zaino","lo|il|l'|la","{z ile başlayan eril: lo.~Masculine starting with z: lo.}"],["___ amica","l'|la|lo|il"],["___ pane","il|lo|l'|la"],["___ studente","lo|il|l'|la","{s + ünsüz: lo.~s + consonant: lo.}"],
+["___ notte","la|il|lo|l'"],["___ albero","l'|il|lo|la"],["___ psicologo","lo|il|l'|la"],["___ chiave","la|il|lo|l'"]]},
+{type:"fill",t:"L'articolo plurale",c:["Scrivi l'articolo plurale.","Çoğul tanımlığı yaz.","Write the plural article."],it:[
+["il libro → ___ libri","i"],["lo zaino → ___ zaini","gli"],["l'amico → ___ amici","gli"],["la casa → ___ case","le"],["l'amica → ___ amiche","le"],["lo studente → ___ studenti","gli"],["il caffè → ___ caffè","i"]]},
+{type:"err",t:"Trova l'errore",c:"errore",it:[
+["*il* studente italiano","lo"],["*lo* libro rosso","il"],["*la* amica di Marco","l'"],["*i* amici simpatici","gli"],["*gli* case grandi","le"],["*le* zaini nuovi","gli"]]}]},
+
+{id:"g6",n:6,grp:"B",lvl:"A1.1",u:"u3",star:1,t:"Articolo indeterminativo",s:{tr:"Belirsiz tanımlık",en:"The indefinite article"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th></th><th>Tanımlık</th><th>Örnek</th></tr><tr><td>Eril, çoğu</td><td>un</td><td>un libro, un amico</td></tr><tr><td>Eril s+ünsüz, z, gn, ps</td><td>uno</td><td>uno studente, uno zaino</td></tr><tr><td>Dişil, ünsüz</td><td>una</td><td>una casa</td></tr><tr><td>Dişil, sesli</td><td>un'</td><td>un'amica</td></tr></table></div>
+<p class="star">★ Sık yapılan hata: Erilde apostrof yok: <i>un amico</i>. Dişilde var: <i>un'amica</i>.</p>
+<p>Belirsiz tanımlığın çoğulu yoktur. "Birkaç" anlamı için <i>dei, delle</i> kullanılır (Argomento 24).</p>`,
+en:`<div class="scroll"><table class="tb"><tr><th></th><th>Article</th><th>Example</th></tr><tr><td>Masc., most</td><td>un</td><td>un libro, un amico</td></tr><tr><td>Masc. s+consonant, z, gn, ps</td><td>uno</td><td>uno studente, uno zaino</td></tr><tr><td>Fem., consonant</td><td>una</td><td>una casa</td></tr><tr><td>Fem., vowel</td><td>un'</td><td>un'amica</td></tr></table></div>
+<p class="star">★ Common mistake: no apostrophe in the masculine: <i>un amico</i>. The feminine has one: <i>un'amica</i>.</p>
+<p>The indefinite article has no plural. For "some" use <i>dei, delle</i> (Argomento 24).</p>`},
+ex:[
+{type:"mc",t:"un, uno, una, un'",c:"scegli",it:[
+["___ zaino","uno|un|una|un'"],["___ amico","un|un'|uno|una","{★ Erilde apostrof yok.~★ No apostrophe in the masculine.}"],["___ amica","un'|un|una|uno"],["___ ragazza","una|un'|un|uno"],
+["___ studente","uno|un|una|un'"],["___ albergo","un|un'|uno|una"],["___ isola","un'|un|una|uno"],["___ gelato","un|uno|una|un'"]]},
+{type:"err",t:"Trova l'errore",c:"errore",it:[
+["*un'* amico simpatico","un","{Eril isimde apostrof yok.~No apostrophe with a masculine noun.}"],["*una* zaino nuovo","uno"],["*uno* casa grande","una"],["*un* isola bella","un'","{Dişil + sesli: un'.~Feminine + vowel: un'.}"],["*un* studente bravo","uno"]]},
+{type:"fill",t:"L'articolo giusto",c:["Scrivi l'articolo: un, uno, una o un'.","Tanımlığı yaz: un, uno, una ya da un'.","Write the article: un, uno, una or un'."],it:[
+["___ psicologo","uno"],["___ idea","un'"],["___ ufficio","un"],["___ zio","uno"],["___ università","un'"],["___ sport","uno"],["___ bambina","una"],["___ orologio","un"]]}]},
+
+{id:"g7",n:7,grp:"C",lvl:"A1.1",u:"u1",t:"Pronomi soggetto",s:{tr:"Özne zamirleri ve Lei",en:"Subject pronouns and Lei"},
+th:{tr:`<table class="tb"><tr><th>Tekil</th><th></th><th>Çoğul</th><th></th></tr><tr><td>io</td><td>ben</td><td>noi</td><td>biz</td></tr><tr><td>tu</td><td>sen</td><td>voi</td><td>siz</td></tr><tr><td>lui / lei</td><td>o (erkek / kadın)</td><td>loro</td><td>onlar</td></tr></table>
+<p><b>Lei</b> (büyük L) tek kişiye resmi "siz" demektir. Fiil 3. tekil şahısla çekilir: <i>Lei è italiano?</i></p>
+<p>Fiil çekimi kişiyi gösterdiği için özne zamiri çoğu zaman düşer: <i>(Io) sono Elif.</i> Vurgu ya da karşıtlık için kullanılır: <i>Io sono turca, lui è italiano.</i></p>`,
+en:`<table class="tb"><tr><th>Singular</th><th></th><th>Plural</th><th></th></tr><tr><td>io</td><td>I</td><td>noi</td><td>we</td></tr><tr><td>tu</td><td>you (informal)</td><td>voi</td><td>you (plural)</td></tr><tr><td>lui / lei</td><td>he / she</td><td>loro</td><td>they</td></tr></table>
+<p><b>Lei</b> (capital L) is the formal "you" for one person. The verb takes the third person singular: <i>Lei è italiano?</i></p>
+<p>The verb ending already shows the person, so the subject pronoun is usually dropped: <i>(Io) sono Elif.</i> Use it for emphasis or contrast: <i>Io sono turca, lui è italiano.</i></p>`},
+ex:[
+{type:"mc",t:"Quale pronome?",c:"scegli",it:[
+["Marco → ___","lui|lei|loro"],["Anna e io → ___","noi|voi|loro"],["tu e Paolo → ___","voi|noi|loro"],["Giulia → ___","lei|lui|Lei"],["i ragazzi → ___","loro|voi|lui"],["Parli con il direttore → ___","Lei|voi|tu"]]},
+{type:"match",t:"I pronomi",c:"abbina",it:[["io","{ben~I}"],["tu","{sen~you (informal)}"],["lui","{o (erkek)~he}"],["lei","{o (kadın)~she}"],["noi","{biz~we}"],["voi","{siz~you (plural)}"],["loro","{onlar~they}"]]},
+{type:"mc",t:"Tu o Lei?",c:["Tu o Lei? Scegli.","tu mu, Lei mi? Seç.","Tu or Lei? Choose."],it:[
+["Parli con un bambino:","tu|Lei"],["Parli con il direttore della banca:","Lei|tu"],["Parli con un'amica:","tu|Lei"],["Parli con una signora che non conosci:","Lei|tu"],["Parli con tua sorella:","tu|Lei"],["Parli con il cameriere al ristorante:","Lei|tu"]]}]},
+
+{id:"g8",n:8,grp:"C",lvl:"A1.1",u:"u1",star:1,t:"Essere al presente",s:{tr:"essere (olmak) fiili",en:"The verb essere (to be)"},
+th:{tr:`<table class="tb"><tr><th colspan="2">essere</th></tr><tr><td>io sono</td><td>noi siamo</td></tr><tr><td>tu sei</td><td>voi siete</td></tr><tr><td>lui / lei / Lei è</td><td>loro sono</td></tr></table>
+<p>Kullanım: milliyet ve köken (<i>Sono turca. Sono di Izmir.</i>), meslek (<i>È medico</i>, tanımlıksız), nitelik (<i>Siamo stanchi.</i>), yer (<i>Sono a casa.</i>).</p>
+<p class="star">★ Sık yapılan hata: <b>è</b> aksanlıdır, <b>e</b> "ve" demektir.</p>`,
+en:`<table class="tb"><tr><th colspan="2">essere</th></tr><tr><td>io sono</td><td>noi siamo</td></tr><tr><td>tu sei</td><td>voi siete</td></tr><tr><td>lui / lei / Lei è</td><td>loro sono</td></tr></table>
+<p>Use it for nationality and origin (<i>Sono turca. Sono di Izmir.</i>), job (<i>È medico</i>, no article), qualities (<i>Siamo stanchi.</i>), place (<i>Sono a casa.</i>).</p>
+<p class="star">★ Common mistake: <b>è</b> (is) has an accent; <b>e</b> means "and".</p>`},
+ex:[
+{type:"fill",t:"Il verbo essere",c:["Completa con il verbo essere.","essere fiilinin doğru biçimini yaz.","Fill in with the verb essere."],it:[
+["Io ___ turca.","sono"],["Tu ___ di Milano?","sei"],["Marco ___ medico.","è"],["Noi ___ stanchi.","siamo"],["Voi ___ studenti?","siete"],["Anna e Luca ___ amici.","sono"],["Lei ___ la signora Rossi?","è"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Ben İzmirliyim.~I'm from Izmir.}","Sono di Izmir.","sei"],["{Biz Türk'üz.~We are Turkish.}","Siamo turchi.","sono"],["{Marco yorgun.~Marco is tired.}","Marco è stanco.","e"],["{Siz öğrenci misiniz?~Are you students?}","Siete studenti?","siamo"],["{Onlar evde.~They are at home.}","Sono a casa.","è"]]},
+{type:"mc",t:"Sono, sei, è…",c:"scegli",it:[
+["– Di dove siete?\n– ___ di Bari.","Siamo|Sono|Siete"],["– Sei stanca?\n– No, non ___ stanca.","sono|sei|è"],["– Signora, Lei ___ italiana?","è|sei|siete"],["Io e Marco ___ a casa.","siamo|sono|siete"],["– Dov'è Anna?\n– ___ in ufficio.","È|Sei|Sono"],["Gli studenti ___ bravi.","sono|siamo|è"]]}]},
+
+{id:"g9",n:9,grp:"C",lvl:"A1.1",u:"u2",star:1,t:"Avere al presente",s:{tr:"avere (sahip olmak) fiili",en:"The verb avere (to have)"},
+th:{tr:`<table class="tb"><tr><th colspan="2">avere</th></tr><tr><td>io ho</td><td>noi abbiamo</td></tr><tr><td>tu hai</td><td>voi avete</td></tr><tr><td>lui / lei / Lei ha</td><td>loro hanno</td></tr></table>
+<p><b>h</b> okunmaz: <i>ho</i> "o" diye okunur.</p>
+<p>Sahiplik: <i>Ho una sorella.</i> Kalıplar: <i>avere fame</i> (acıkmak), <i>sete</i> (susamak), <i>freddo / caldo</i> (üşümek / sıcaklamak), <i>sonno</i> (uykusu gelmek), <i>fretta</i> (acelesi olmak).</p>
+<p class="star">★ Sık yapılan hata: Yaş <b>avere</b> ile söylenir: <i>Ho vent'anni.</i> (<s>Sono vent'anni</s>)</p>`,
+en:`<table class="tb"><tr><th colspan="2">avere</th></tr><tr><td>io ho</td><td>noi abbiamo</td></tr><tr><td>tu hai</td><td>voi avete</td></tr><tr><td>lui / lei / Lei ha</td><td>loro hanno</td></tr></table>
+<p>The <b>h</b> is silent: <i>ho</i> sounds like "o".</p>
+<p>Possession: <i>Ho una sorella.</i> Set phrases: <i>avere fame</i> (to be hungry), <i>sete</i> (thirsty), <i>freddo / caldo</i> (cold / hot), <i>sonno</i> (sleepy), <i>fretta</i> (in a hurry).</p>
+<p class="star">★ Common mistake: age is expressed with <b>avere</b>: <i>Ho vent'anni.</i> (<s>Sono vent'anni</s>)</p>`},
+ex:[
+{type:"fill",t:"Il verbo avere",c:["Completa con il verbo avere.","avere fiilinin doğru biçimini yaz.","Fill in with the verb avere."],it:[
+["Io ___ venticinque anni.","ho"],["Quanti anni ___ tu?","hai"],["Paolo ___ una sorella.","ha"],["Noi ___ fame.","abbiamo"],["Voi ___ un cane?","avete"],["Loro ___ fretta.","hanno"]]},
+{type:"err",t:"★ Essere o avere?",c:"errore",it:[
+["Io *sono* trent'anni.","ho","{Yaş avere ile söylenir.~Age takes avere.}"],["Marco *è* fame.","ha"],["Noi *siamo* una casa al mare.","abbiamo"],["Tu *sei* sete?","hai"],["Loro *hanno* stanchi.","sono","{Nitelik essere ile söylenir.~Qualities take essere.}"]]},
+{type:"match",t:"Espressioni con avere",c:"abbina",it:[["avere fame","{acıkmak~to be hungry}"],["avere sete","{susamak~to be thirsty}"],["avere freddo","{üşümek~to be cold}"],["avere caldo","{sıcaklamak~to be hot}"],["avere sonno","{uykusu gelmek~to be sleepy}"],["avere fretta","{acelesi olmak~to be in a hurry}"]]}]},
+
+{id:"g10",n:10,grp:"C",lvl:"A1.1",u:"u4",t:"C'è / ci sono",s:{tr:"Var / nerede",en:"There is / there are; where is"},
+th:{tr:`<p><b>c'è</b> + tekil, <b>ci sono</b> + çoğul: bir şeyin var olduğunu söyler.</p>
+<p><i>In centro c'è un museo. In casa ci sono due bagni. Non c'è latte.</i></p>
+<p>Belirli bir şeyin yerini sormak için <b>Dov'è</b> + tekil, <b>Dove sono</b> + çoğul kullanılır: <i>Dov'è la stazione? – È a destra.</i></p>`,
+en:`<p><b>c'è</b> + singular, <b>ci sono</b> + plural: they say that something exists.</p>
+<p><i>In centro c'è un museo. In casa ci sono due bagni. Non c'è latte.</i></p>
+<p>To ask where a specific thing is, use <b>Dov'è</b> + singular, <b>Dove sono</b> + plural: <i>Dov'è la stazione? – È a destra.</i></p>`},
+ex:[
+{type:"mc",t:"C'è o ci sono?",c:"scegli",it:[
+["Nella mia città ___ un museo.","c'è|ci sono"],["In cucina ___ quattro sedie.","ci sono|c'è"],["___ il bagno?","Dov'è|Dove sono"],["___ le chiavi?","Dove sono|Dov'è"],["Scusi, ___ una farmacia qui vicino?","c'è|ci sono"],["Non ___ problemi.","ci sono|c'è"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Evde iki banyo var.~There are two bathrooms in the house.}","In casa ci sono due bagni.","c'è"],["{Banyo nerede?~Where is the bathroom?}","Dov'è il bagno?","sono"],["{Burada bir bar var.~There's a bar here.}","Qui c'è un bar.","sono"],["{Anahtarlar nerede?~Where are the keys?}","Dove sono le chiavi?","è"]]},
+{type:"fill",t:"C'è o ci sono?",c:["Completa con c'è o ci sono.","c'è ya da ci sono ile tamamla.","Fill in with c'è or ci sono."],it:[
+["In classe ___ venti studenti.","ci sono"],["In frigo non ___ latte.","c'è"],["Qui vicino ___ un parco.","c'è"],["In camera ___ due letti.","ci sono"],["A Roma ___ molti musei.","ci sono"],["___ un problema?","c'è"]]}]},
+
+{id:"g11",n:11,grp:"C",lvl:"A1.1",u:"u1",star:1,t:"Negazione e interrogativi",s:{tr:"Olumsuz cümle ve soru sözcükleri",en:"Negation and question words"},
+th:{tr:`<p><b>Olumsuz:</b> fiilden önce <b>non</b>: <i>Non sono italiano.</i></p>
+<p><b>Soru:</b> sözcük sırası değişmez, tonlama yükselir: <i>Sei italiano?</i></p>
+<div class="scroll"><table class="tb"><tr><td>chi</td><td>kim</td><td>come</td><td>nasıl</td></tr><tr><td>che cosa / cosa</td><td>ne</td><td>dove</td><td>nerede, nereye</td></tr><tr><td>quando</td><td>ne zaman</td><td>quanto / a / i / e</td><td>ne kadar, kaç</td></tr><tr><td>quale / qual</td><td>hangi</td><td>perché</td><td>neden; çünkü</td></tr></table></div>
+<p class="star">★ Sık yapılan hata: <i>perché</i> akut aksanla yazılır (<s>perchè</s>). <i>Qual è</i> apostrofsuzdur (<s>qual'è</s>).</p>`,
+en:`<p><b>Negative:</b> put <b>non</b> before the verb: <i>Non sono italiano.</i></p>
+<p><b>Questions:</b> the word order stays the same; the intonation rises: <i>Sei italiano?</i></p>
+<div class="scroll"><table class="tb"><tr><td>chi</td><td>who</td><td>come</td><td>how</td></tr><tr><td>che cosa / cosa</td><td>what</td><td>dove</td><td>where</td></tr><tr><td>quando</td><td>when</td><td>quanto / a / i / e</td><td>how much, how many</td></tr><tr><td>quale / qual</td><td>which</td><td>perché</td><td>why; because</td></tr></table></div>
+<p class="star">★ Common mistake: <i>perché</i> takes an acute accent (<s>perchè</s>). <i>Qual è</i> has no apostrophe (<s>qual'è</s>).</p>`},
+ex:[
+{type:"mc",t:"Le parole delle domande",c:["Guarda la risposta e completa la domanda.","Cevaba bakarak soruyu tamamla.","Look at the answer and complete the question."],it:[
+["___ ti chiami? – Mi chiamo Elif.","Come|Dove|Chi"],["___ abiti? – A Izmir.","Dove|Quando|Come"],["___ anni hai? – Trenta.","Quanti|Quanto|Quale"],["___ è quel ragazzo? – È Marco.","Chi|Che cosa|Come"],
+["___ studi l'italiano? – Perché amo l'Italia.","Perché|Quando|Dove"],["___ arrivi? – Domani.","Quando|Dove|Chi"],["___ fai stasera? – Niente.","Che cosa|Chi|Quale"],["___ è il tuo numero di telefono?","Qual|Qual'|Quanto","{★ Qual è apostrofsuz yazılır.~★ Qual è is written without an apostrophe.}"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Ben İtalyan değilim.~I'm not Italian.}","Non sono italiano.","no"],["{Marco evde değil.~Marco isn't at home.}","Marco non è a casa.","no"],["{Kaç yaşındasın?~How old are you?}","Quanti anni hai?","sei"],["{Nerelisin?~Where are you from?}","Di dove sei?","hai"],["{Neden yorgunsun?~Why are you tired?}","Perché sei stanco?","ha"]]},
+{type:"err",t:"★ Trova l'errore",c:"errore",it:[
+["*Qual'è* il tuo nome?","Qual è"],["*Perchè* studi l'italiano?","Perché"],["Io *no* sono italiano.","non"],["*Come* anni hai?","Quanti"],["*Dove* ti chiami?","Come"],["*Chi* fai stasera?","Che cosa"]]}]},
+
+{id:"g12",n:12,grp:"D",lvl:"A1.1",u:"u2",t:"Presente: verbi in -are",s:{tr:"Şimdiki zaman, -are fiilleri",en:"Present tense: -are verbs"},
+th:{tr:`<table class="tb"><tr><th colspan="2">parlare</th></tr><tr><td>io parlo</td><td>noi parliamo</td></tr><tr><td>tu parli</td><td>voi parlate</td></tr><tr><td>lui / lei parla</td><td>loro parlano</td></tr></table>
+<p>Aynı kalıp: <i>abitare, lavorare, studiare, ascoltare, mangiare, giocare, cercare, pagare</i>.</p>
+<p>-care / -gare fiillerinde sert ses korunur, <b>h</b> eklenir: <i>cerchi, paghiamo</i>. -iare fiillerinde tek i kalır: <i>studi, mangi</i>.</p>
+<p>Vurgu <i>parlano</i>'da baştadır: <b>par</b>lano.</p>`,
+en:`<table class="tb"><tr><th colspan="2">parlare</th></tr><tr><td>io parlo</td><td>noi parliamo</td></tr><tr><td>tu parli</td><td>voi parlate</td></tr><tr><td>lui / lei parla</td><td>loro parlano</td></tr></table>
+<p>Same pattern: <i>abitare, lavorare, studiare, ascoltare, mangiare, giocare, cercare, pagare</i>.</p>
+<p>In -care / -gare verbs the hard sound stays, so add <b>h</b>: <i>cerchi, paghiamo</i>. In -iare verbs keep only one i: <i>studi, mangi</i>.</p>
+<p>In <i>parlano</i> the stress is on the first syllable: <b>par</b>lano.</p>`},
+ex:[
+{type:"fill",t:"I verbi in -are",c:"coniuga",it:[
+["Io ___ italiano. (parlare)","parlo"],["Tu ___ a Roma? (abitare)","abiti"],["Lei ___ in banca. (lavorare)","lavora"],["Noi ___ insieme. (studiare)","studiamo"],["Voi ___ la radio? (ascoltare)","ascoltate"],["Loro ___ la pizza. (mangiare)","mangiano"],["Tu ___ casa? (cercare)","cerchi","{Sert k sesi için h eklenir.~Add h to keep the hard k sound.}"],["Tu ___ con la carta? (pagare)","paghi"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Bankada çalışıyorum.~I work in a bank.}","Lavoro in banca.","lavora"],["{Onlar İtalyanca konuşuyor.~They speak Italian.}","Loro parlano italiano.","parla"],["{İzmir'de oturuyoruz.~We live in Izmir.}","Abitiamo a Izmir.","in"],["{Müzik dinliyor musun?~Do you listen to music?}","Ascolti musica?","ascolta"],["{Ne zaman yemek yiyorsunuz?~When do you (all) eat?}","Quando mangiate?","mangiamo"]]},
+{type:"mc",t:"La forma giusta",c:"scegli",it:[
+["Noi ___ . (parlare)","parliamo|parlamo|parliano"],["Loro ___ . (lavorare)","lavorano|lavoranno|lavorono"],["Tu ___ . (studiare)","studi|studii|studia"],["Voi ___ . (giocare)","giocate|giochate|giocano"],["Io ___ . (cercare)","cerco|cercho|cerca"],["Lei ___ . (pagare)","paga|pagha|paghe"]]}]}
+];
+const L2=[
+{id:"g13",n:13,grp:"D",lvl:"A1.1",u:"u5",t:"Presente: -ere, -ire, -isc-",s:{tr:"Şimdiki zaman, -ere ve -ire fiilleri",en:"Present tense: -ere and -ire verbs"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th>prendere</th><th>dormire</th><th>capire (-isc-)</th></tr><tr><td>prendo</td><td>dormo</td><td>capisco</td></tr><tr><td>prendi</td><td>dormi</td><td>capisci</td></tr><tr><td>prende</td><td>dorme</td><td>capisce</td></tr><tr><td>prendiamo</td><td>dormiamo</td><td>capiamo</td></tr><tr><td>prendete</td><td>dormite</td><td>capite</td></tr><tr><td>prendono</td><td>dormono</td><td>capiscono</td></tr></table></div>
+<p>-isc- alan sık fiiller: <i>capire, finire, preferire, pulire</i>. <i>capisco</i> [sk], <i>capisci</i> [ş] diye okunur.</p>`,
+en:`<div class="scroll"><table class="tb"><tr><th>prendere</th><th>dormire</th><th>capire (-isc-)</th></tr><tr><td>prendo</td><td>dormo</td><td>capisco</td></tr><tr><td>prendi</td><td>dormi</td><td>capisci</td></tr><tr><td>prende</td><td>dorme</td><td>capisce</td></tr><tr><td>prendiamo</td><td>dormiamo</td><td>capiamo</td></tr><tr><td>prendete</td><td>dormite</td><td>capite</td></tr><tr><td>prendono</td><td>dormono</td><td>capiscono</td></tr></table></div>
+<p>Common -isc- verbs: <i>capire, finire, preferire, pulire</i>. <i>capisco</i> is pronounced [sk], <i>capisci</i> [sh].</p>`},
+ex:[
+{type:"fill",t:"I verbi in -ere e -ire",c:"coniuga",it:[
+["Io ___ un caffè. (prendere)","prendo"],["Tu ___ molto? (leggere)","leggi"],["Il bambino ___ poco. (dormire)","dorme"],["Noi ___ la finestra. (aprire)","apriamo"],["Voi ___ una mail? (scrivere)","scrivete"],["Loro ___ domani. (partire)","partono"],["Scusi, non ___ . (capire, io)","capisco"],["A che ora ___ la lezione? (finire)","finisce"],["Tu ___ il tè o il caffè? (preferire)","preferisci"]]},
+{type:"mc",t:"La forma giusta",c:"scegli",it:[
+["Loro ___ l'italiano. (capire)","capiscono|capono|capiscano"],["Noi ___ alle cinque. (finire)","finiamo|finiscamo|finiscono"],["Voi ___ il film? (vedere)","vedete|vedite|vedono"],["Marco ___ a Napoli. (vivere)","vive|viva|vivi"],["Tu ___ la casa il sabato? (pulire)","pulisci|puli|pulisce"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Bir kitap okuyorum.~I'm reading a book.}","Leggo un libro.","legge"],["{Saat kaçta yola çıkıyorsun?~What time are you leaving?}","A che ora parti?","parte"],["{Anlamıyorum.~I don't understand.}","Non capisco.","capisce"],["{Onlar çok uyuyor.~They sleep a lot.}","Dormono molto.","dormiamo"],["{Pencereyi açıyoruz.~We are opening the window.}","Apriamo la finestra.","aprite"]]}]},
+
+{id:"g14",n:14,grp:"D",lvl:"A1.1",u:"u6",t:"Presente: verbi irregolari",s:{tr:"Düzensiz fiiller",en:"Irregular verbs"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th>fare</th><th>andare</th><th>venire</th><th>stare</th></tr>
+<tr><td>faccio</td><td>vado</td><td>vengo</td><td>sto</td></tr><tr><td>fai</td><td>vai</td><td>vieni</td><td>stai</td></tr><tr><td>fa</td><td>va</td><td>viene</td><td>sta</td></tr><tr><td>facciamo</td><td>andiamo</td><td>veniamo</td><td>stiamo</td></tr><tr><td>fate</td><td>andate</td><td>venite</td><td>state</td></tr><tr><td>fanno</td><td>vanno</td><td>vengono</td><td>stanno</td></tr></table></div>
+<p>Diğerleri (io / noi / loro): <i>uscire</i> esco / usciamo / escono · <i>bere</i> bevo / beviamo / bevono · <i>dire</i> dico / diciamo / dicono · <i>sapere</i> so / sappiamo / sanno · <i>dare</i> do / diamo / danno.</p>`,
+en:`<div class="scroll"><table class="tb"><tr><th>fare</th><th>andare</th><th>venire</th><th>stare</th></tr>
+<tr><td>faccio</td><td>vado</td><td>vengo</td><td>sto</td></tr><tr><td>fai</td><td>vai</td><td>vieni</td><td>stai</td></tr><tr><td>fa</td><td>va</td><td>viene</td><td>sta</td></tr><tr><td>facciamo</td><td>andiamo</td><td>veniamo</td><td>stiamo</td></tr><tr><td>fate</td><td>andate</td><td>venite</td><td>state</td></tr><tr><td>fanno</td><td>vanno</td><td>vengono</td><td>stanno</td></tr></table></div>
+<p>Others (io / noi / loro): <i>uscire</i> esco / usciamo / escono · <i>bere</i> bevo / beviamo / bevono · <i>dire</i> dico / diciamo / dicono · <i>sapere</i> so / sappiamo / sanno · <i>dare</i> do / diamo / danno.</p>`},
+ex:[
+{type:"fill",t:"I verbi irregolari",c:"coniuga",it:[
+["Io ___ colazione alle otto. (fare)","faccio"],["Stasera noi ___ al cinema. (andare)","andiamo"],["Tu ___ con me? (venire)","vieni"],["Come ___ Lei? (stare)","sta"],["Il sabato loro ___ con gli amici. (uscire)","escono"],["Io ___ solo acqua. (bere)","bevo"],["Voi ___ dov'è la stazione? (sapere)","sapete"],["Che cosa ___ tu? (dire)","dici"]]},
+{type:"match",t:"Infinito e io",c:"abbina",it:[["andare","vado"],["fare","faccio"],["venire","vengo"],["uscire","esco"],["stare","sto"],["bere","bevo"]]},
+{type:"err",t:"Trova l'errore",c:"errore",it:[
+["Loro *andano* al cinema.","vanno"],["Tu *veni* con noi?","vieni"],["Io *bero* un caffè.","bevo"],["Voi *dicete* la verità?","dite"],["Lui *sape* tutto.","sa"],["Loro *stano* bene.","stanno"]]}]},
+
+{id:"g15",n:15,grp:"D",lvl:"A1.1",u:"u7",star:1,t:"Verbi modali e vorrei",s:{tr:"potere, volere, dovere",en:"potere, volere, dovere"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th>potere</th><th>volere</th><th>dovere</th></tr><tr><td>posso</td><td>voglio</td><td>devo</td></tr><tr><td>puoi</td><td>vuoi</td><td>devi</td></tr><tr><td>può</td><td>vuole</td><td>deve</td></tr><tr><td>possiamo</td><td>vogliamo</td><td>dobbiamo</td></tr><tr><td>potete</td><td>volete</td><td>dovete</td></tr><tr><td>possono</td><td>vogliono</td><td>devono</td></tr></table></div>
+<p>Ardından mastar gelir: <i>Posso entrare? Devo lavorare. Voglio dormire.</i></p>
+<p>Kibar istek için <b>vorrei</b> (isterdim): <i>Vorrei un caffè.</i></p>
+<p class="star">★ Sık yapılan hata: <i>vogliamo</i> (biz istiyoruz) ile <s>vogliano</s> karışıyor.</p>`,
+en:`<div class="scroll"><table class="tb"><tr><th>potere</th><th>volere</th><th>dovere</th></tr><tr><td>posso</td><td>voglio</td><td>devo</td></tr><tr><td>puoi</td><td>vuoi</td><td>devi</td></tr><tr><td>può</td><td>vuole</td><td>deve</td></tr><tr><td>possiamo</td><td>vogliamo</td><td>dobbiamo</td></tr><tr><td>potete</td><td>volete</td><td>dovete</td></tr><tr><td>possono</td><td>vogliono</td><td>devono</td></tr></table></div>
+<p>An infinitive follows: <i>Posso entrare? Devo lavorare. Voglio dormire.</i></p>
+<p>For polite requests use <b>vorrei</b> (I would like): <i>Vorrei un caffè.</i></p>
+<p class="star">★ Common mistake: confusing <i>vogliamo</i> (we want) with <s>vogliano</s>.</p>`},
+ex:[
+{type:"fill",t:"I verbi modali",c:"coniuga",it:[
+["___ aprire la finestra? (potere, io)","Posso"],["Tu ___ un gelato? (volere)","vuoi"],["Domani noi ___ lavorare. (dovere)","dobbiamo"],["Marco non ___ venire. (potere)","può"],["Voi ___ mangiare qui? (volere)","volete"],["Loro ___ studiare. (dovere)","devono"],["Noi ___ andare al mare. (volere)","vogliamo","{★ vogliamo, vogliano değil.~★ vogliamo, not vogliano.}"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Bir kahve istiyorum, lütfen.~I'd like a coffee, please.}","Vorrei un caffè, per favore.","voglio"],["{Girebilir miyim?~May I come in?}","Posso entrare?","puoi"],["{Bugün çalışmam gerekiyor.~Today I have to work.}","Oggi devo lavorare.","deve"],["{Benimle gelmek ister misin?~Do you want to come with me?}","Vuoi venire con me?","vuole"]]},
+{type:"mc",t:"Che cosa dici?",c:"dici",it:[
+["Al bar vuoi un caffè:","Vorrei un caffè, per favore.|Devo un caffè.|Posso un caffè."],["Chiedi il permesso di entrare:","Posso entrare?|Devo entrare?|Voglio entrare!"],["Inviti un amico:","Vuoi venire al cinema con me?|Devi venire al cinema con me.|Vuole venire al cinema con me?"],
+["Al ristorante chiedi il conto con gentilezza:","Possiamo avere il conto, per favore?|Dobbiamo il conto.|Vogliamo conto!"],["Stasera non puoi uscire:","Mi dispiace, non posso.|Mi dispiace, non vuole.|Mi dispiace, non devi."]]}]},
+
+{id:"g16",n:16,grp:"D",lvl:"A1.1",u:"u5",t:"Verbi riflessivi",s:{tr:"Dönüşlü fiiller",en:"Reflexive verbs"},
+th:{tr:`<table class="tb"><tr><th colspan="2">alzarsi</th></tr><tr><td>mi alzo</td><td>ci alziamo</td></tr><tr><td>ti alzi</td><td>vi alzate</td></tr><tr><td>si alza</td><td>si alzano</td></tr></table>
+<p>Zamir fiilden önce gelir. Sık fiiller: <i>svegliarsi, alzarsi, lavarsi, vestirsi, chiamarsi, riposarsi</i>. <i>Mi chiamo Elif</i> de dönüşlüdür.</p>
+<p>Modal fiille iki sıra da doğru: <i>Mi devo alzare / Devo alzarmi.</i></p>`,
+en:`<table class="tb"><tr><th colspan="2">alzarsi</th></tr><tr><td>mi alzo</td><td>ci alziamo</td></tr><tr><td>ti alzi</td><td>vi alzate</td></tr><tr><td>si alza</td><td>si alzano</td></tr></table>
+<p>The pronoun comes before the verb. Common verbs: <i>svegliarsi, alzarsi, lavarsi, vestirsi, chiamarsi, riposarsi</i>. <i>Mi chiamo Elif</i> is reflexive too.</p>
+<p>With a modal verb both orders are correct: <i>Mi devo alzare / Devo alzarmi.</i></p>`},
+ex:[
+{type:"fill",t:"Il pronome riflessivo",c:["Scrivi il pronome riflessivo.","Dönüşlü zamiri yaz.","Write the reflexive pronoun."],it:[
+["Io ___ sveglio alle sette.","mi"],["Tu come ___ chiami?","ti"],["Anna ___ veste in fretta.","si"],["Noi ___ riposiamo la domenica.","ci"],["A che ora ___ alzate voi?","vi"],["I bambini ___ lavano le mani.","si"]]},
+{type:"mc",t:"La forma del verbo",c:"scegli",it:[
+["La mattina io mi ___ . (lavarsi)","lavo|lava|lavi"],["Tu ti ___ elegante. (vestirsi)","vesti|veste|vesto"],["Loro si ___ tardi. (svegliarsi)","svegliano|sveglia|svegliamo"],["Noi ci ___ presto. (alzarsi)","alziamo|alzano|alzate"],["Come si ___ tuo fratello? (chiamarsi)","chiama|chiamano|chiami"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Kaçta kalkıyorsun?~What time do you get up?}","A che ora ti alzi?","si"],["{Pazar günleri dinleniyoruz.~On Sundays we rest.}","La domenica ci riposiamo.","vi"],["{Onun adı Giulia.~Her name is Giulia.}","Si chiama Giulia.","mi"],["{Hızlıca giyiniyorum.~I get dressed quickly.}","Mi vesto in fretta.","ti"],["{Çocuklar ellerini yıkıyor.~The children are washing their hands.}","I bambini si lavano le mani.","ci"]]}]},
+
+{id:"g17",n:17,grp:"D",lvl:"A1.1",u:"u6",t:"Piacere",s:{tr:"Sevmek: mi piace / mi piacciono",en:"Likes: mi piace / mi piacciono"},
+th:{tr:`<p>Türkçedeki "hoşuma gidiyor" gibi düşün: beğenilen şey öznedir, kişi zamirle gösterilir.</p>
+<div class="scroll"><table class="tb"><tr><td><b>mi piace</b> + tekil isim / mastar</td><td>Mi piace la pizza. Mi piace ballare.</td></tr><tr><td><b>mi piacciono</b> + çoğul isim</td><td>Mi piacciono i gatti.</td></tr></table></div>
+<p>Kişiler: <i>mi, ti, gli</i> (ona, erkek), <i>le</i> (ona, kadın), <i>Le</i> (size, resmi), <i>ci, vi, gli</i> (onlara).</p>
+<p>Tepkiler: <i>Anche a me!</i> (ben de) · <i>A me no.</i> (ben sevmem) · <i>Neanche a me.</i> (ben de sevmem) · <i>A me sì.</i> (ben severim)</p>`,
+en:`<p>Think of "it pleases me": the thing you like is the subject, and the person is shown by a pronoun.</p>
+<div class="scroll"><table class="tb"><tr><td><b>mi piace</b> + singular noun / infinitive</td><td>Mi piace la pizza. Mi piace ballare.</td></tr><tr><td><b>mi piacciono</b> + plural noun</td><td>Mi piacciono i gatti.</td></tr></table></div>
+<p>People: <i>mi, ti, gli</i> (to him), <i>le</i> (to her), <i>Le</i> (to you, formal), <i>ci, vi, gli</i> (to them).</p>
+<p>Reactions: <i>Anche a me!</i> (me too) · <i>A me no.</i> (I don't) · <i>Neanche a me.</i> (me neither) · <i>A me sì.</i> (I do)</p>`},
+ex:[
+{type:"mc",t:"Piace o piacciono?",c:"scegli",it:[
+["Mi ___ il cinema.","piace|piacciono"],["Ti ___ gli spaghetti?","piacciono|piace"],["A Marco ___ leggere.","piace|piacciono","{Mastar tekil sayılır.~An infinitive counts as singular.}"],["Non mi ___ i film horror.","piacciono|piace"],["Ci ___ molto l'Italia.","piace|piacciono"],["Le ___ i fiori?","piacciono|piace"]]},
+{type:"mc",t:"Anche a me o neanche a me?",c:["Scegli la reazione giusta.","Doğru tepkiyi seç.","Choose the right reaction."],it:[
+["– Mi piace il caffè.\n– ___ (piace anche a te)","Anche a me!|Neanche a me.|A me sì."],["– Non mi piace il pesce.\n– ___ (non piace neanche a te)","Neanche a me.|Anche a me!|A me no."],["– Mi piace il calcio.\n– ___ (a te non piace)","A me no.|Neanche a me.|Anche a me!"],["– Non mi piace la pioggia.\n– ___ (a te piace)","A me sì.|A me no.|Anche a me!"]]},
+{type:"fill",t:"Piace o piacciono?",c:["Completa con piace o piacciono.","piace ya da piacciono ile tamamla.","Fill in with piace or piacciono."],it:[
+["Mi ___ i libri gialli.","piacciono"],["Ti ___ cucinare?","piace"],["A Luca non ___ il pesce.","piace"],["Ci ___ le città piccole.","piacciono"],["Vi ___ la musica jazz?","piace"],["Gli ___ gli animali.","piacciono"]]}]},
+
+{id:"g18",n:18,grp:"E",lvl:"A1.2",u:"u9",star:1,t:"Preposizioni semplici",s:{tr:"Basit edatlar",en:"Simple prepositions"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><td>di</td><td>-in; köken</td><td>il libro di Marco, sono di Roma</td></tr><tr><td>a</td><td>şehir; -e, -de</td><td>abito a Napoli, vado a casa</td></tr><tr><td>da</td><td>-den; birinin yanına</td><td>vengo da Ankara, vado da Luca</td></tr><tr><td>in</td><td>ülke, bölge, araç</td><td>in Italia, in Toscana, in treno</td></tr><tr><td>con</td><td>ile</td><td>con gli amici</td></tr><tr><td>su</td><td>üzerinde</td><td>su una sedia</td></tr><tr><td>per</td><td>için</td><td>per te</td></tr><tr><td>tra / fra</td><td>arasında; sonra</td><td>tra due giorni</td></tr></table></div>
+<p class="star">★ Sık yapılan hata: şehir <b>a</b>, ülke <b>in</b> alır: <i>Vado a Roma, in Italia.</i> Araçla <b>in</b> (<i>in treno</i>), yürüyerek <b>a piedi</b>.</p>`,
+en:`<div class="scroll"><table class="tb"><tr><td>di</td><td>of; origin</td><td>il libro di Marco, sono di Roma</td></tr><tr><td>a</td><td>cities; to, at</td><td>abito a Napoli, vado a casa</td></tr><tr><td>da</td><td>from; to someone's place</td><td>vengo da Ankara, vado da Luca</td></tr><tr><td>in</td><td>countries, regions, transport</td><td>in Italia, in Toscana, in treno</td></tr><tr><td>con</td><td>with</td><td>con gli amici</td></tr><tr><td>su</td><td>on</td><td>su una sedia</td></tr><tr><td>per</td><td>for</td><td>per te</td></tr><tr><td>tra / fra</td><td>between; in (time)</td><td>tra due giorni</td></tr></table></div>
+<p class="star">★ Common mistake: cities take <b>a</b>, countries take <b>in</b>: <i>Vado a Roma, in Italia.</i> Transport takes <b>in</b> (<i>in treno</i>); on foot is <b>a piedi</b>.</p>`},
+ex:[
+{type:"mc",t:"Quale preposizione?",c:"scegli",it:[
+["Abito ___ Milano.","a|in|di","{★ Şehir: a.~★ City: a.}"],["In estate vado ___ Italia.","in|a|da","{★ Ülke: in.~★ Country: in.}"],["Stasera ceno ___ Marco.","da|a|in","{Birinin evine: da.~To someone's home: da.}"],["Sono ___ Izmir. (origine)","di|da|in","{Köken: essere di.~Origin: essere di.}"],
+["Vado al lavoro ___ treno.","in|con|a"],["Andiamo ___ piedi.","a|in|con"],["Questo regalo è ___ te.","per|a|di"],["Il bar è ___ la banca e la farmacia.","tra|su|per"]]},
+{type:"err",t:"★ Trova l'errore",c:"errore",it:[
+["Vado *in* Roma.","a"],["Abito *a* Turchia.","in"],["Vengo *di* Ankara.","da","{Bir yerden gelmek: venire da.~Coming from a place: venire da.}"],["Vado al mare *con* macchina.","in","{Araçla: in macchina.~By car: in macchina.}"],["Lavoro *a* banca.","in"]]},
+{type:"fill",t:"A, in, di, da",c:["Completa con a, in, di o da.","a, in, di ya da da ile tamamla.","Fill in with a, in, di or da."],it:[
+["Abito ___ Napoli.","a"],["Vado ___ Spagna.","in"],["Questa è la macchina ___ Marco.","di"],["Vengo ___ Ankara.","da"],["Stasera vado ___ Marco.","da"],["Viaggiamo ___ treno.","in"],["Lavoro ___ banca.","in"]]}]},
+
+{id:"g19",n:19,grp:"E",lvl:"A1.2",u:"u9",t:"Preposizioni articolate",s:{tr:"Tanımlıkla birleşen edatlar",en:"Prepositions + article"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th></th><th>il</th><th>lo</th><th>l'</th><th>la</th><th>i</th><th>gli</th><th>le</th></tr><tr><th>di</th><td>del</td><td>dello</td><td>dell'</td><td>della</td><td>dei</td><td>degli</td><td>delle</td></tr><tr><th>a</th><td>al</td><td>allo</td><td>all'</td><td>alla</td><td>ai</td><td>agli</td><td>alle</td></tr><tr><th>da</th><td>dal</td><td>dallo</td><td>dall'</td><td>dalla</td><td>dai</td><td>dagli</td><td>dalle</td></tr><tr><th>in</th><td>nel</td><td>nello</td><td>nell'</td><td>nella</td><td>nei</td><td>negli</td><td>nelle</td></tr><tr><th>su</th><td>sul</td><td>sullo</td><td>sull'</td><td>sulla</td><td>sui</td><td>sugli</td><td>sulle</td></tr></table></div>
+<p>Edat ile belirli tanımlık birleşir: <i>vado al cinema, il libro è sul tavolo, torno dalla stazione</i>. <i>con</i> ve <i>per</i> genelde birleşmez. Saatlerde: <i>alle otto, all'una</i>.</p>`,
+en:`<div class="scroll"><table class="tb"><tr><th></th><th>il</th><th>lo</th><th>l'</th><th>la</th><th>i</th><th>gli</th><th>le</th></tr><tr><th>di</th><td>del</td><td>dello</td><td>dell'</td><td>della</td><td>dei</td><td>degli</td><td>delle</td></tr><tr><th>a</th><td>al</td><td>allo</td><td>all'</td><td>alla</td><td>ai</td><td>agli</td><td>alle</td></tr><tr><th>da</th><td>dal</td><td>dallo</td><td>dall'</td><td>dalla</td><td>dai</td><td>dagli</td><td>dalle</td></tr><tr><th>in</th><td>nel</td><td>nello</td><td>nell'</td><td>nella</td><td>nei</td><td>negli</td><td>nelle</td></tr><tr><th>su</th><td>sul</td><td>sullo</td><td>sull'</td><td>sulla</td><td>sui</td><td>sugli</td><td>sulle</td></tr></table></div>
+<p>The preposition joins the definite article: <i>vado al cinema, il libro è sul tavolo, torno dalla stazione</i>. <i>con</i> and <i>per</i> usually do not join. With times: <i>alle otto, all'una</i>.</p>`},
+ex:[
+{type:"fill",t:"Preposizione + articolo",c:["Unisci la preposizione e l'articolo.","Edatla tanımlığı birleştirip yaz.","Join the preposition and the article."],it:[
+["Vado ___ cinema. (a + il)","al"],["Il libro è ___ tavolo. (su + il)","sul"],["Torno ___ stazione. (da + la)","dalla"],["Le chiavi sono ___ borsa. (in + la)","nella"],["È la macchina ___ professore. (di + il)","del"],["Vado ___ stadio. (a + lo)","allo"],["Telefono ___ amici. (a + gli)","agli"],["Il gatto dorme ___ giardino. (in + il)","nel"]]},
+{type:"mc",t:"La forma giusta",c:"scegli",it:[
+["La lezione comincia ___ otto.","alle|alla|all'"],["Domani vado ___ dentista.","dal|al|nel"],["I biscotti sono ___ armadio.","nell'|nel|nella"],["Metto il latte ___ frigorifero.","nel|al|nello"],["Ecco il numero ___ albergo.","dell'|del|della"],["Parliamo ___ vacanze.","delle|dalle|nelle"]]},
+{type:"match",t:"Preposizione + articolo",c:"abbina",it:[["di + il","del"],["a + la","alla"],["in + lo","nello"],["da + gli","dagli"],["su + le","sulle"],["in + l'","nell'"]]}]},
+
+{id:"g20",n:20,grp:"E",lvl:"A1.2",u:"u4",t:"Preposizioni di luogo",s:{tr:"Yer bildiren ifadeler",en:"Expressions of place"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><td>sopra</td><td>üstünde</td><td>sotto</td><td>altında</td></tr><tr><td>davanti a</td><td>önünde</td><td>dietro</td><td>arkasında</td></tr><tr><td>accanto a / vicino a</td><td>yanında / yakınında</td><td>lontano da</td><td>uzağında</td></tr><tr><td>dentro</td><td>içinde</td><td>fuori</td><td>dışında</td></tr><tr><td>di fronte a</td><td>karşısında</td><td>tra</td><td>arasında</td></tr></table></div>
+<p><i>a</i> ve <i>da</i> tanımlıkla birleşir: <i>accanto al divano, davanti alla scuola, lontano dal centro.</i></p>`,
+en:`<div class="scroll"><table class="tb"><tr><td>sopra</td><td>on, above</td><td>sotto</td><td>under</td></tr><tr><td>davanti a</td><td>in front of</td><td>dietro</td><td>behind</td></tr><tr><td>accanto a / vicino a</td><td>next to / near</td><td>lontano da</td><td>far from</td></tr><tr><td>dentro</td><td>inside</td><td>fuori</td><td>outside</td></tr><tr><td>di fronte a</td><td>opposite</td><td>tra</td><td>between</td></tr></table></div>
+<p><i>a</i> and <i>da</i> join the article: <i>accanto al divano, davanti alla scuola, lontano dal centro.</i></p>`},
+ex:[
+{type:"match",t:"Dove?",c:"abbina",it:[["sopra","{üstünde~on, above}"],["sotto","{altında~under}"],["davanti a","{önünde~in front of}"],["dietro","{arkasında~behind}"],["accanto a","{yanında~next to}"],["di fronte a","{karşısında~opposite}"],["lontano da","{uzağında~far from}"]]},
+{type:"mc",t:"Dov'è il gatto?",c:"scegli",it:[
+["Il gatto è ___ il tavolo. {masanın altında~under the table}","sotto|sopra|dietro"],["La lampada è ___ al divano. {kanepenin yanında~next to the sofa}","accanto|davanti|dentro"],["La macchina è ___ alla casa. {evin önünde~in front of the house}","davanti|dietro|sotto"],["Il giardino è ___ la casa. {evin arkasında~behind the house}","dietro|davanti|sopra"],["La farmacia è ___ alla banca. {bankanın karşısında~opposite the bank}","di fronte|lontano|dentro"],["Il quadro è ___ il letto. {yatağın üstünde~above the bed}","sopra|sotto|tra"]]},
+{type:"mc",t:"Il contrario",c:["Scegli il contrario.","Zıt anlamlısını seç.","Choose the opposite."],it:[
+["sopra ↔ ___","sotto|dietro|dentro"],["davanti ↔ ___","dietro|sopra|vicino"],["vicino ↔ ___","lontano|accanto|fuori"],["dentro ↔ ___","fuori|sotto|tra"],["a destra ↔ ___","a sinistra|dritto|di fronte"]]}]},
+
+{id:"g21",n:21,grp:"F",lvl:"A1.2",u:"u3",star:1,t:"Aggettivi possessivi",s:{tr:"İyelik sıfatları",en:"Possessive adjectives"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th></th><th>eril</th><th>dişil</th><th>eril çoğ.</th><th>dişil çoğ.</th></tr><tr><td>benim</td><td>mio</td><td>mia</td><td>miei</td><td>mie</td></tr><tr><td>senin</td><td>tuo</td><td>tua</td><td>tuoi</td><td>tue</td></tr><tr><td>onun / Sizin</td><td>suo</td><td>sua</td><td>suoi</td><td>sue</td></tr><tr><td>bizim</td><td>nostro</td><td>nostra</td><td>nostri</td><td>nostre</td></tr><tr><td>sizin</td><td>vostro</td><td>vostra</td><td>vostri</td><td>vostre</td></tr><tr><td>onların</td><td colspan="4">loro (değişmez)</td></tr></table></div>
+<p>İyelik sıfatı sahibe değil, <b>nesneye</b> uyar ve tanımlıkla kullanılır: <i>il mio libro, la sua casa</i> (onun evi; sahibi erkek de olsa <i>sua</i>).</p>
+<p class="star">★ Sık yapılan hata: Tekil akrabalık isimlerinde tanımlık kullanılmaz: <i>mia madre, tuo fratello</i>. Çoğulda, <i>loro</i> ile ve <i>famiglia</i> kelimesinde kullanılır: <i>i miei fratelli, il loro padre, la mia famiglia</i>.</p>`,
+en:`<div class="scroll"><table class="tb"><tr><th></th><th>masc.</th><th>fem.</th><th>masc. pl.</th><th>fem. pl.</th></tr><tr><td>my</td><td>mio</td><td>mia</td><td>miei</td><td>mie</td></tr><tr><td>your</td><td>tuo</td><td>tua</td><td>tuoi</td><td>tue</td></tr><tr><td>his, her / your (formal)</td><td>suo</td><td>sua</td><td>suoi</td><td>sue</td></tr><tr><td>our</td><td>nostro</td><td>nostra</td><td>nostri</td><td>nostre</td></tr><tr><td>your (pl.)</td><td>vostro</td><td>vostra</td><td>vostri</td><td>vostre</td></tr><tr><td>their</td><td colspan="4">loro (invariable)</td></tr></table></div>
+<p>The possessive agrees with the <b>thing owned</b>, not the owner, and takes the article: <i>il mio libro, la sua casa</i> (his or her house: <i>sua</i> even if the owner is a man).</p>
+<p class="star">★ Common mistake: no article with singular family nouns: <i>mia madre, tuo fratello</i>. The article returns in the plural, with <i>loro</i> and with the word <i>famiglia</i>: <i>i miei fratelli, il loro padre, la mia famiglia</i>.</p>`},
+ex:[
+{type:"mc",t:"Con o senza articolo?",c:"scegli",it:[
+["___ madre è insegnante.","Mia|La mia|Il mio","{★ Tekil akrabalık: tanımlık yok.~★ Singular family noun: no article.}"],["___ amici sono simpatici.","I miei|Miei|Le mie"],["___ famiglia è grande.","La mia|Mia|Il mio","{famiglia akrabalık adı değil: tanımlık var.~famiglia is not a family member: it takes the article.}"],["Questa è ___ sorella.","mia|la mia|mio"],
+["Come si chiama ___ padre? (tu)","tuo|il tuo|tua"],["___ fratelli abitano a Roma. (io)","I miei|Miei|Mie","{Çoğulda tanımlık var.~The plural takes the article.}"],["Marco e ___ moglie. (lui)","sua|la sua|suo"],["___ genitori sono giovani. (loro)","I loro|Loro|Le loro"]]},
+{type:"err",t:"★ Trova l'errore",c:["Trova l'errore: tocca la parola sbagliata o di troppo.","Hatayı bul: yanlış ya da fazla kelimeye dokun.","Find the mistake: tap the wrong or extra word."],it:[
+["*La* mia madre lavora in ospedale.","","{Tekil akrabalık isminde tanımlık yok: Mia madre…~No article with a singular family noun: Mia madre…}"],["Le *miei* amiche sono simpatiche.","mie"],["*Mia* famiglia è numerosa.","La mia"],["Paolo vive con *suo* nonni.","i suoi"],["Dov'è *tua* zaino?","il tuo"]]},
+{type:"fill",t:"Il possessivo",c:["Completa con il possessivo, con o senza articolo.","İyelik sıfatıyla tamamla; tanımlık gerekiyorsa ekle.","Fill in with the possessive, with or without the article."],it:[
+["___ padre si chiama Ahmet. (mio)","mio"],["___ amiche sono italiane. (mio)","le mie"],["Dov'è ___ borsa? (tuo)","la tua"],["___ fratelli studiano a Milano. (suo)","i suoi"],["Questa è ___ casa. (nostro)","la nostra"],["___ madre è simpatica. (tuo)","tua"]]}]},
+
+{id:"g22",n:22,grp:"F",lvl:"A1.2",u:"u8",t:"Questo e quello",s:{tr:"İşaret sıfatları",en:"Demonstratives"},
+th:{tr:`<p><b>questo</b> (bu, yakın): <i>questo, questa, questi, queste</i>.</p>
+<p><b>quello</b> (şu / o, uzak) belirli tanımlık gibi değişir:</p>
+<div class="scroll"><table class="tb"><tr><th>tanımlık</th><th>quello</th><th>örnek</th></tr><tr><td>il / i</td><td>quel / quei</td><td>quel ragazzo, quei libri</td></tr><tr><td>lo / gli</td><td>quello / quegli</td><td>quello zaino, quegli amici</td></tr><tr><td>l'</td><td>quell'</td><td>quell'albero</td></tr><tr><td>la / le</td><td>quella / quelle</td><td>quella casa, quelle scarpe</td></tr></table></div>
+<p>Tek başına zamir olarak da kullanılır: <i>Quale vuoi? – Quello.</i> (Hangisini istiyorsun? – Şunu.) Burada <i>quale</i> soru sözcüğü, <i>quello</i> cevaptaki işaret zamiridir.</p>`,
+en:`<p><b>questo</b> (this, near): <i>questo, questa, questi, queste</i>.</p>
+<p><b>quello</b> (that, far) changes like the definite article:</p>
+<div class="scroll"><table class="tb"><tr><th>article</th><th>quello</th><th>example</th></tr><tr><td>il / i</td><td>quel / quei</td><td>quel ragazzo, quei libri</td></tr><tr><td>lo / gli</td><td>quello / quegli</td><td>quello zaino, quegli amici</td></tr><tr><td>l'</td><td>quell'</td><td>quell'albero</td></tr><tr><td>la / le</td><td>quella / quelle</td><td>quella casa, quelle scarpe</td></tr></table></div>
+<p>It can also stand alone as a pronoun: <i>Quale vuoi? – Quello.</i> (Which one do you want? – That one.) Here <i>quale</i> is the question word and <i>quello</i> is the demonstrative in the answer.</p>`},
+ex:[
+{type:"mc",t:"Questo o quello?",c:"scegli",it:[
+["___ gelato è buonissimo. (vicino)","Questo|Questa|Questi"],["Mi piacciono ___ scarpe. (vicino)","queste|questi|questa"],["Chi è ___ ragazzo? (lontano)","quel|quello|quella"],["___ zaino è di Luca. (lontano)","Quello|Quel|Quell'"],["Vorrei ___ pantaloni neri. (lontano)","quei|quelli|quegli"],["___ amici sono italiani. (lontano)","Quegli|Quei|Quelli"],["Guarda ___ albero! (lontano)","quell'|quel|quello"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Bu ayakkabılar çok güzel.~These shoes are very nice.}","Queste scarpe sono molto belle.","questi"],["{Şu çocuk kim?~Who is that boy?}","Chi è quel ragazzo?","quello"],["{Bu elbiseyi istiyorum.~I'd like this dress.}","Vorrei questo vestito.","questa"],["{Şu ev çok büyük.~That house is very big.}","Quella casa è molto grande.","quel"]]},
+{type:"fill",t:"Le forme di quello",c:["Completa con quel, quello, quell', quella, quei, quegli o quelle.","quel, quello, quell', quella, quei, quegli ya da quelle ile tamamla.","Fill in with quel, quello, quell', quella, quei, quegli or quelle."],it:[
+["___ ragazza è mia sorella.","quella"],["Ti piace ___ zaino?","quello"],["Guarda ___ uccelli!","quegli"],["Chi sono ___ signori?","quei"],["Vorrei ___ scarpe rosse.","quelle"],["___ albergo è caro.","quell'"]]}]},
+
+{id:"g23",n:23,grp:"F",lvl:"A1.1",u:"u0",star:1,t:"Numeri cardinali e ordinali",s:{tr:"Sayılar ve sıra sayıları",en:"Cardinal and ordinal numbers"},
+th:{tr:`<p>0–20: <i>zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti</i>.</p>
+<p>Onlar: <i>trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento</i>. <i>mille</i> (1000), çoğulu <i>-mila</i>: <i>duemila</i>.</p>
+<p>Birleşirken <i>uno</i> ve <i>otto</i> önünde son sesli düşer: <i>ventuno, ventotto</i>.</p>
+<p class="star">★ Sık yapılan hata: 3 ile bitenler aksan alır: <i>ventitré, trentatré</i>.</p>
+<p>Sıra sayıları sıfat gibi uyar: <i>primo, secondo, terzo, quarto, quinto, sesto, settimo, ottavo, nono, decimo</i>, sonra <b>-esimo</b>: <i>undicesimo</i>. <i>la prima volta, il terzo piano</i>.</p>`,
+en:`<p>0–20: <i>zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti</i>.</p>
+<p>Tens: <i>trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento</i>. <i>mille</i> (1000), plural <i>-mila</i>: <i>duemila</i>.</p>
+<p>Before <i>uno</i> and <i>otto</i> the final vowel drops: <i>ventuno, ventotto</i>.</p>
+<p class="star">★ Common mistake: numbers ending in 3 take an accent: <i>ventitré, trentatré</i>.</p>
+<p>Ordinals agree like adjectives: <i>primo, secondo, terzo, quarto, quinto, sesto, settimo, ottavo, nono, decimo</i>, then <b>-esimo</b>: <i>undicesimo</i>. <i>la prima volta, il terzo piano</i>.</p>`},
+ex:[
+{type:"match",t:"I numeri",c:"abbina",it:[["13","tredici"],["17","diciassette"],["21","ventuno"],["28","ventotto"],["33","trentatré"],["60","sessanta"],["90","novanta"]]},
+{type:"fill",t:"In lettere",c:["Scrivi il numero in lettere.","Sayıyı yazıyla yaz.","Write the number in words."],it:[
+["21 = ___","ventuno"],["38 = ___","trentotto"],["23 = ___","ventitré","{★ 3 ile biten sayılar aksanlı.~★ Numbers ending in 3 take an accent.}"],["70 = ___","settanta"],["15 = ___","quindici"],["È la ___ volta che vengo in Italia. (1ª)","prima"],["Abito al ___ piano. (3º)","terzo"],["Siamo arrivati ___ . (10º)","decimi"]]},
+{type:"listen",t:"Ascolta i numeri",c:"ascolta",it:[
+["trentatré","33|23|13"],["settantasette","77|67|17"],["quattordici","14|40|4"],["cinquantacinque","55|65|15"],["duemila","2000|200|20"],["ottantotto","88|80|18"]]}]},
+
+{id:"g24",n:24,grp:"F",lvl:"A1.2",u:"u8",t:"Partitivo e quantità",s:{tr:"Biraz, birkaç ve miktarlar",en:"Some, any and quantities"},
+th:{tr:`<p><b>di + belirli tanımlık</b> "biraz, birkaç" anlamı verir: <i>Vorrei del pane. Compro dei pomodori. Ho degli amici a Roma.</i></p>
+<p>Miktar belirtilince yalnızca <b>di</b> kullanılır: <i>un chilo di mele, un etto di prosciutto, una bottiglia di vino, un litro di latte, un po' di zucchero</i>.</p>
+<p>Olumsuz cümlede partitivo kullanılmaz: <i>Non ho pane.</i></p>`,
+en:`<p><b>di + definite article</b> means "some": <i>Vorrei del pane. Compro dei pomodori. Ho degli amici a Roma.</i></p>
+<p>After a quantity use only <b>di</b>: <i>un chilo di mele, un etto di prosciutto, una bottiglia di vino, un litro di latte, un po' di zucchero</i>.</p>
+<p>No partitive in negative sentences: <i>Non ho pane.</i></p>`},
+ex:[
+{type:"mc",t:"Di o dei?",c:"scegli",it:[
+["Vorrei un chilo ___ arance.","di|delle|dei","{Miktardan sonra yalnızca di.~After a quantity, only di.}"],["Compro ___ pomodori.","dei|di|delle"],["C'è ___ latte in frigo?","del|di|dello"],["Un etto ___ prosciutto, per favore.","di|del|dello"],["Mangio ___ biscotti.","dei|degli|delle"],["Ho ___ amici a Roma.","degli|dei|delle","{amici sesliyle başlar: gli → degli.~amici starts with a vowel: gli → degli.}"]]},
+{type:"match",t:"Quanto?",c:"abbina",it:[["un pacco di","pasta"],["un etto di","prosciutto"],["una scatoletta di","tonno"],["un mazzo di","fiori"],["una dozzina di","uova"],["un vasetto di","marmellata"]]},
+{type:"fill",t:"Del, della, dei… o di?",c:["Completa con del, dello, della, dei, degli, delle o di.","del, dello, della, dei, degli, delle ya da di ile tamamla.","Fill in with del, dello, della, dei, degli, delle or di."],it:[
+["Vorrei ___ pane, per favore.","del"],["Compro ___ uova.","delle"],["Abbiamo ___ zucchero?","dello"],["Un chilo ___ patate.","di"],["Prendo ___ spaghetti.","degli"],["Mangio ___ frutta.","della"],["Una bottiglia ___ acqua.","di|d'"]]}]}
+];
+const L3=[
+{id:"g25",n:25,grp:"F",lvl:"A1.2",u:"u7",star:1,t:"Molto, tanto, poco, troppo",s:{tr:"Çok, az, fazla",en:"Much, many, little, too much"},
+th:{tr:`<p><b>Sıfat olarak</b> isimle uyar: <i>molti amici, molta acqua, poche persone, tanta gente, troppo zucchero</i>.</p>
+<p><b>Zarf olarak</b> değişmez: <i>È molto bella. Lavoro troppo. Mangio poco.</i></p>
+<p class="star">★ Sık yapılan hata: <s>molto amici</s> → <i>molti amici</i>. İsimden önce uyar; sıfatın ya da fiilin yanında değişmez.</p>`,
+en:`<p><b>As adjectives</b> they agree with the noun: <i>molti amici, molta acqua, poche persone, tanta gente, troppo zucchero</i>.</p>
+<p><b>As adverbs</b> they do not change: <i>È molto bella. Lavoro troppo. Mangio poco.</i></p>
+<p class="star">★ Common mistake: <s>molto amici</s> → <i>molti amici</i>. Before a noun it agrees; next to an adjective or a verb it does not change.</p>`},
+ex:[
+{type:"mc",t:"Cambia o no?",c:"scegli",it:[
+["Ho ___ amici a Izmir.","molti|molto|molte","{★ İsimden önce uyar.~★ Before a noun it agrees.}"],["Anna è ___ simpatica.","molto|molta|molte","{Sıfatın önünde değişmez.~Before an adjective it does not change.}"],["Al mare c'è ___ gente.","tanta|tanto|tanti"],["In centro ci sono ___ parcheggi.","pochi|poco|poche"],["Questi spaghetti sono ___ buoni.","molto|molti|molte"],["Mangiamo ___ verdura.","poca|poco|pochi"],["Lavori ___ !","troppo|troppa|troppi","{Fiilin yanında değişmez.~Next to a verb it does not change.}"]]},
+{type:"fill",t:"Molto, molta, molti, molte",c:["Completa con molto, molta, molti o molte.","molto, molta, molti ya da molte ile tamamla.","Fill in with molto, molta, molti or molte."],it:[
+["Ho ___ fame.","molta"],["In estate ci sono ___ turisti.","molti"],["Questa città è ___ bella.","molto"],["Bevo ___ acqua.","molta"],["Ho ___ amiche italiane.","molte"],["Studi ___ !","molto"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Çok arkadaşım var.~I have many friends.}","Ho molti amici.","molto"],["{Çok yorgunum.~I'm very tired.}","Sono molto stanca.","molta"],["{Az yiyorum.~I eat little.}","Mangio poco.","pochi"],["{Kahvede çok fazla şeker var.~There's too much sugar in the coffee.}","C'è troppo zucchero nel caffè.","troppi"]]}]},
+
+{id:"g26",n:26,grp:"F",lvl:"A1.1",u:"u5",star:1,t:"Frequenza e ora",s:{tr:"Sıklık zarfları, saat, günler",en:"Frequency, time, days"},
+th:{tr:`<p><b>Sıklık:</b> <i>sempre</i> (her zaman) · <i>di solito</i> (genelde) · <i>spesso</i> (sık sık) · <i>qualche volta</i> (bazen) · <i>raramente</i> (nadiren) · <i>non … mai</i> (hiç): <i>Non bevo mai caffè.</i></p>
+<p><b>Saat:</b> <i>Che ora è? / Che ore sono?</i> – <i>È l'una. Sono le due. Sono le tre e un quarto / e mezza / meno dieci. È mezzogiorno.</i> Saatte: <i>alle otto, all'una</i>.</p>
+<p class="star">★ Sık yapılan hata: <i>lunedì, martedì, mercoledì, giovedì, venerdì</i> aksanlı; <i>sabato, domenica</i> aksansız. <i>il lunedì</i> = her pazartesi.</p>`,
+en:`<p><b>Frequency:</b> <i>sempre</i> (always) · <i>di solito</i> (usually) · <i>spesso</i> (often) · <i>qualche volta</i> (sometimes) · <i>raramente</i> (rarely) · <i>non … mai</i> (never): <i>Non bevo mai caffè.</i></p>
+<p><b>Time:</b> <i>Che ora è? / Che ore sono?</i> – <i>È l'una. Sono le due. Sono le tre e un quarto / e mezza / meno dieci. È mezzogiorno.</i> At a time: <i>alle otto, all'una</i>.</p>
+<p class="star">★ Common mistake: <i>lunedì, martedì, mercoledì, giovedì, venerdì</i> have an accent; <i>sabato, domenica</i> do not. <i>il lunedì</i> = every Monday.</p>`},
+ex:[
+{type:"mc",t:"Che ore sono?",c:"scegli",it:[
+["13:00","È l'una.|Sono l'una.|Sono le una."],["8:15","Sono le otto e un quarto.|È le otto e un quarto.|Sono le otto meno un quarto."],["10:30","Sono le dieci e mezza.|Sono le dieci meno mezza.|È le dieci e mezza."],["6:50","Sono le sette meno dieci.|Sono le sei meno dieci.|Sono le sette e dieci."],["12:00 (giorno)","È mezzogiorno.|Sono le mezzogiorno.|È mezzanotte."],["A che ora comincia il film? – ___ nove.","Alle|A|Le"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Hiç sinemaya gitmem.~I never go to the cinema.}","Non vado mai al cinema.","sempre"],["{Genelde saat yedide kalkarım.~I usually get up at seven.}","Di solito mi alzo alle sette.","a"],["{Her zaman kahvaltı yaparım.~I always have breakfast.}","Faccio sempre colazione.","mai"],["{Perşembe günleri spor yaparım.~On Thursdays I do sport.}","Il giovedì faccio sport.","giovedi"],["{Bazen pizza yeriz.~Sometimes we eat pizza.}","Qualche volta mangiamo la pizza.","mai"]]},
+{type:"fill",t:"L'ora e i giorni",c:["Completa l'ora o il giorno.","Saati ya da günü tamamla.","Complete the time or the day."],it:[
+["(9:00) Sono le ___ .","nove"],["(1:00) È l' ___ .","una"],["(4:30) Sono le quattro e ___ .","mezza"],["(7:45) Sono le otto meno un ___ .","quarto"],["(lun.) Il ___ vado in palestra.","lunedì"],["(ven.) Ci vediamo ___ .","venerdì","{★ venerdì aksanlı.~★ venerdì has an accent.}"]]}]},
+
+{id:"g27",n:27,grp:"G",lvl:"A1.2",u:"u8",t:"Pronomi diretti",s:{tr:"Nesne zamirleri (onu, onları)",en:"Direct object pronouns"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><td>mi</td><td>beni</td><td>ci</td><td>bizi</td></tr><tr><td>ti</td><td>seni</td><td>vi</td><td>sizi</td></tr><tr><td>lo / la</td><td>onu (eril / dişil); La: Sizi</td><td>li / le</td><td>onları (eril / dişil)</td></tr></table></div>
+<p>Çekimli fiilden önce gelir: <i>Il caffè? Lo bevo amaro.</i> Mastarla kullanılınca sona eklenebilir: <i>Voglio comprarlo / Lo voglio comprare.</i></p>`,
+en:`<div class="scroll"><table class="tb"><tr><td>mi</td><td>me</td><td>ci</td><td>us</td></tr><tr><td>ti</td><td>you</td><td>vi</td><td>you (pl.)</td></tr><tr><td>lo / la</td><td>him, it / her, it; La: you (formal)</td><td>li / le</td><td>them (masc. / fem.)</td></tr></table></div>
+<p>They go before a conjugated verb: <i>Il caffè? Lo bevo amaro.</i> With an infinitive they can attach to the end: <i>Voglio comprarlo / Lo voglio comprare.</i></p>`},
+ex:[
+{type:"mc",t:"Lo, la, li, le",c:"scegli",it:[
+["– Compri il pane?\n– Sì, ___ compro.","lo|la|li"],["– Vedi Maria stasera?\n– Sì, ___ vedo.","la|lo|le"],["– Mangi gli spaghetti?\n– Sì, ___ mangio.","li|le|lo"],["– Prendi le chiavi?\n– Sì, ___ prendo.","le|li|la"],["– Mi chiami domani?\n– Sì, ___ chiamo.","ti|mi|lo"],["– Conosci Marco e Luca?\n– No, non ___ conosco.","li|le|lo"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Onu (kahveyi) şekersiz içiyorum.~I drink it (coffee) without sugar.}","Lo bevo senza zucchero.","la"],["{Seni yarın ararım.~I'll call you tomorrow.}","Ti chiamo domani.","mi"],["{Onları (ayakkabıları) alıyorum.~I'm buying them (the shoes).}","Le compro.","li"],["{Evet, onu (Anna'yı) tanıyorum.~Yes, I know her (Anna).}","Sì, la conosco.","lo"]]},
+{type:"err",t:"Trova l'errore",c:"errore",it:[
+["– Compri la pizza? – Sì, *lo* compro.","la"],["– Vedi i ragazzi? – Sì, *le* vedo.","li"],["– Mangi le mele? – Sì, *li* mangio.","le"],["– Conosci Marco? – Sì, *la* conosco.","lo"],["– Chiami tu Anna? – Sì, *lo* chiamo io.","la"]]}]},
+
+{id:"g28",n:28,grp:"G",lvl:"A1.2",u:"u6",star:1,t:"Pronomi indiretti",s:{tr:"Yönelme zamirleri (ona, bana)",en:"Indirect object pronouns"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><td>mi</td><td>bana</td><td>ci</td><td>bize</td></tr><tr><td>ti</td><td>sana</td><td>vi</td><td>size</td></tr><tr><td>gli / le</td><td>ona (eril / dişil); Le: Size</td><td>gli</td><td>onlara</td></tr></table></div>
+<p>"Birine" yapılan eylemlerle kullanılır: <i>telefonare a, scrivere a, regalare a, dare a</i>. <i>Telefono a Marco → Gli telefono.</i></p>
+<p class="star">★ Sık yapılan hata: Edattan sonra vurgulu biçim gelir: <i>con te, per me, da lui</i> (<s>con tu</s>).</p>`,
+en:`<div class="scroll"><table class="tb"><tr><td>mi</td><td>to me</td><td>ci</td><td>to us</td></tr><tr><td>ti</td><td>to you</td><td>vi</td><td>to you (pl.)</td></tr><tr><td>gli / le</td><td>to him / to her; Le: to you (formal)</td><td>gli</td><td>to them</td></tr></table></div>
+<p>Used with actions done "to someone": <i>telefonare a, scrivere a, regalare a, dare a</i>. <i>Telefono a Marco → Gli telefono.</i></p>
+<p class="star">★ Common mistake: after a preposition use the stressed form: <i>con te, per me, da lui</i> (<s>con tu</s>).</p>`},
+ex:[
+{type:"mc",t:"Gli o le?",c:"scegli",it:[
+["Telefono a Marco → ___ telefono.","Gli|Le|Lo"],["Scrivo ad Anna → ___ scrivo.","Le|Gli|La"],["Regalo un libro ai bambini → ___ regalo un libro.","Gli|Le|Li"],["Cosa ___ regali? (a me)","mi|ti|me"],["Vengo con ___ . (tu)","te|tu|ti","{★ Edattan sonra: te.~★ After a preposition: te.}"],["Questo è per ___ . (io)","me|mi|io"]]},
+{type:"err",t:"★ Trova l'errore",c:"errore",it:[
+["Vengo al cinema con *tu*.","te"],["Questo regalo è per *mi*.","me"],["Marco? *Lo* telefono stasera.","Gli","{telefonare a qualcuno: dolaylı zamir.~telefonare a qualcuno: indirect pronoun.}"],["Anna? *La* scrivo una mail.","Le"]]},
+{type:"fill",t:"Mi, ti, gli, le",c:["Completa con mi, ti, gli o le.","mi, ti, gli ya da le ile tamamla.","Fill in with mi, ti, gli or le."],it:[
+["Anna? ___ telefono domani.","le"],["Marco? ___ scrivo una mail.","gli"],["Domani ___ chiami? (a me)","mi"],["Che cosa ___ regalo? (a te)","ti"],["Ai nonni ___ porto i fiori.","gli"],["Signora, ___ piace il tè?","le"]]}]},
+
+{id:"g29",n:29,grp:"H",lvl:"A1.2",u:"u11",t:"Passato prossimo con avere",s:{tr:"Geçmiş zaman: avere ile",en:"Past tense with avere"},
+th:{tr:`<p><b>avere</b> + ortaç (participio): <i>-are → -ato, -ere → -uto, -ire → -ito</i>.</p>
+<p><i>Ho mangiato. Hai dormito? Abbiamo venduto la macchina.</i></p>
+<p>Sık düzensizler: <i>fare → fatto, prendere → preso, leggere → letto, scrivere → scritto, vedere → visto, bere → bevuto, aprire → aperto, dire → detto</i>.</p>
+<p>Zaman ifadeleri: <i>ieri, ieri sera, la settimana scorsa, l'anno scorso, due giorni fa</i>.</p>`,
+en:`<p><b>avere</b> + past participle: <i>-are → -ato, -ere → -uto, -ire → -ito</i>.</p>
+<p><i>Ho mangiato. Hai dormito? Abbiamo venduto la macchina.</i></p>
+<p>Common irregulars: <i>fare → fatto, prendere → preso, leggere → letto, scrivere → scritto, vedere → visto, bere → bevuto, aprire → aperto, dire → detto</i>.</p>
+<p>Time expressions: <i>ieri, ieri sera, la settimana scorsa, l'anno scorso, due giorni fa</i>.</p>`},
+ex:[
+{type:"fill",t:"I verbi regolari",c:["Scrivi il passato prossimo (avere + participio).","Fiili passato prossimo ile yaz (avere + ortaç).","Write the passato prossimo (avere + participle)."],it:[
+["Ieri io ___ la pizza. (mangiare)","ho mangiato"],["Tu ___ bene? (dormire)","hai dormito"],["Marco ___ fino a tardi. (lavorare)","ha lavorato"],["Noi ___ la macchina. (vendere)","abbiamo venduto"],["Voi ___ i compiti? (finire)","avete finito"],["Loro ___ tutto il giorno. (studiare)","hanno studiato"]]},
+{type:"fill",t:"I participi irregolari",c:["Scrivi il participio passato.","Ortacı yaz.","Write the past participle."],it:[
+["Ho ___ colazione. (fare)","fatto"],["Hai ___ il film? (vedere)","visto"],["Abbiamo ___ il treno. (prendere)","preso"],["Lei ha ___ il libro. (leggere)","letto"],["Avete ___ la mail? (scrivere)","scritto"],["Ho ___ un caffè. (bere)","bevuto"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Dün akşam bir film izledim.~Last night I watched a film.}","Ieri sera ho visto un film.","sono"],["{Kahvaltı yaptın mı?~Did you have breakfast?}","Hai fatto colazione?","sei"],["{Mektubu yazdık.~We wrote the letter.}","Abbiamo scritto la lettera.","siamo"],["{Marco iki saat çalıştı.~Marco worked for two hours.}","Marco ha lavorato due ore.","è"]]}]},
+
+{id:"g30",n:30,grp:"H",lvl:"A1.2",u:"u11",t:"Passato prossimo con essere",s:{tr:"Geçmiş zaman: essere ile",en:"Past tense with essere"},
+th:{tr:`<p>Hareket ve değişim fiilleri ile dönüşlü fiiller <b>essere</b> alır: <i>andare, venire, arrivare, partire, uscire, entrare, tornare, rimanere, nascere, stare, essere</i>.</p>
+<p>Ortaç özneye uyar: <i>Marco è andato · Anna è andata · siamo andati · sono andate</i>.</p>
+<p>Düzensiz: <i>venire → venuto, rimanere → rimasto, nascere → nato, essere / stare → stato</i>.</p>
+<p>Dönüşlü fiil: <i>Mi sono alzata alle sette.</i></p>`,
+en:`<p>Verbs of movement and change, and reflexive verbs, take <b>essere</b>: <i>andare, venire, arrivare, partire, uscire, entrare, tornare, rimanere, nascere, stare, essere</i>.</p>
+<p>The participle agrees with the subject: <i>Marco è andato · Anna è andata · siamo andati · sono andate</i>.</p>
+<p>Irregular: <i>venire → venuto, rimanere → rimasto, nascere → nato, essere / stare → stato</i>.</p>
+<p>Reflexive verb: <i>Mi sono alzata alle sette.</i></p>`},
+ex:[
+{type:"mc",t:"Essere o avere?",c:["Scegli l'ausiliare.","Yardımcı fiili seç.","Choose the auxiliary."],it:[
+["Ieri (io, Elif) ___ andata al mare.","sono|ho"],["Marco ___ mangiato troppo.","ha|è"],["Noi ___ partiti alle sei.","siamo|abbiamo"],["Tu ___ visto Luca?","hai|sei"],["Anna ___ alzata presto.","si è|si ha|ha","{Dönüşlü fiiller essere alır.~Reflexive verbs take essere.}"],["Voi ___ stati a Roma?","siete|avete"]]},
+{type:"fill",t:"L'accordo del participio",c:["Scrivi il participio e accordalo con il soggetto.","Ortacı yaz ve özneye uydur.","Write the participle and make it agree with the subject."],it:[
+["Anna è ___ ieri. (arrivare)","arrivata"],["I ragazzi sono ___ . (uscire)","usciti"],["Le mie amiche sono ___ alla festa. (venire)","venute"],["Marco è ___ a casa. (tornare)","tornato"],["Io (Elif) sono ___ a Izmir. (nascere)","nata"],["Noi (Marco e Luca) siamo ___ a casa. (rimanere)","rimasti"]]},
+{type:"err",t:"Trova l'errore",c:"errore",it:[
+["Ieri *ho* andata al mare.","sono"],["Anna è *arrivato* tardi.","arrivata"],["I ragazzi sono *uscito*.","usciti"],["Marco *è* mangiato una pizza.","ha"],["Le ragazze sono *partiti* ieri.","partite"],["Mi *ho* alzata alle sette.","sono"]]}]},
+
+{id:"g31",n:31,grp:"H",lvl:"A1.2",u:"u9",star:1,t:"Imperativo: tu e Lei",s:{tr:"Emir kipi",en:"The imperative"},
+th:{tr:`<table class="tb"><tr><th></th><th>tu</th><th>Lei</th></tr><tr><td>-are</td><td>gira!</td><td>giri!</td></tr><tr><td>-ere</td><td>prendi!</td><td>prenda!</td></tr><tr><td>-ire</td><td>senti!</td><td>senta!</td></tr><tr><td>olumsuz</td><td>non girare!</td><td>non giri!</td></tr></table>
+<p>Düzensiz: <i>andare</i> va' / vai – vada · <i>fare</i> fa' / fai – faccia · <i>venire</i> vieni – venga · <i>dire</i> di' – dica · <i>scusare</i> scusa – scusi.</p>
+<p class="star">★ Sık yapılan hata: <i>Lei</i> ile <b>vada, giri, prenda</b> (<s>va, gira</s>).</p>`,
+en:`<table class="tb"><tr><th></th><th>tu</th><th>Lei</th></tr><tr><td>-are</td><td>gira!</td><td>giri!</td></tr><tr><td>-ere</td><td>prendi!</td><td>prenda!</td></tr><tr><td>-ire</td><td>senti!</td><td>senta!</td></tr><tr><td>negative</td><td>non girare!</td><td>non giri!</td></tr></table>
+<p>Irregular: <i>andare</i> va' / vai – vada · <i>fare</i> fa' / fai – faccia · <i>venire</i> vieni – venga · <i>dire</i> di' – dica · <i>scusare</i> scusa – scusi.</p>
+<p class="star">★ Common mistake: with <i>Lei</i> say <b>vada, giri, prenda</b> (<s>va, gira</s>).</p>`},
+ex:[
+{type:"mc",t:"Tu o Lei?",c:"scegli",it:[
+["(tu) ___ a destra! (girare)","Gira|Giri|Girare"],["(Lei) ___ a sinistra! (girare)","Giri|Gira|Girate"],["(tu) ___ il primo autobus! (prendere)","Prendi|Prenda|Prende"],["(Lei) ___ pure! (entrare)","Entri|Entra|Entrare"],["(tu) Non ___ ! (parlare)","parlare|parla|parli","{tu ile olumsuz: non + mastar.~Negative with tu: non + infinitive.}"],["(Lei) ___ sempre dritto. (andare)","Vada|Va'|Vai","{★ Lei: vada.~★ Lei: vada.}"],["(Lei) Mi ___ ! (scusare)","scusi|scusa|scusare"]]},
+{type:"order",t:"Indicazioni",c:"traduci",it:[
+["{Düz gidin, sonra sağa dönün. (Lei)~Go straight on, then turn right. (Lei)}","Vada dritto, poi giri a destra.","gira"],["{Meydanı geç. (tu)~Cross the square. (tu)}","Attraversa la piazza.","attraversi"],["{İkinci sokaktan sola dön. (tu)~Take the second street on the left. (tu)}","Prendi la seconda strada a sinistra.","prenda"],["{Affedersiniz, istasyon nerede?~Excuse me, where is the station?}","Scusi, dov'è la stazione?","scusa"]]},
+{type:"fill",t:"L'imperativo con Lei",c:["Scrivi l'imperativo con Lei.","Emir kipini Lei ile yaz.","Write the imperative with Lei."],it:[
+["___ a destra! (girare)","giri"],["___ il 12! (prendere)","prenda"],["___ pure! (entrare)","entri"],["___ dritto! (andare)","vada"],["Mi ___ ! (scusare)","scusi"],["___ qui, per favore. (firmare)","firmi"]]}]},
+
+{id:"x1",n:32,grp:"X",lvl:"A1.2",u:"u6",t:"Stare + gerundio",s:{tr:"Şu anda olan eylem",en:"Actions happening now"},
+th:{tr:`<p>Şu anda süren eylem: <b>stare</b> + gerundio: <i>Sto mangiando.</i></p>
+<p><i>-are → -ando</i> (parlando), <i>-ere / -ire → -endo</i> (leggendo, dormendo). Düzensiz: <i>fare → facendo, bere → bevendo, dire → dicendo</i>.</p>`,
+en:`<p>An action in progress now: <b>stare</b> + gerund: <i>Sto mangiando.</i></p>
+<p><i>-are → -ando</i> (parlando), <i>-ere / -ire → -endo</i> (leggendo, dormendo). Irregular: <i>fare → facendo, bere → bevendo, dire → dicendo</i>.</p>`},
+ex:[
+{type:"fill",t:"Adesso",c:["Scrivi stare + gerundio.","stare + gerundio ile yaz.","Write stare + gerund."],it:[
+["Che cosa fai? – ___ un libro. (leggere, io)","sto leggendo"],["Marco ___ , non fare rumore! (dormire)","sta dormendo"],["Noi ___ , ti chiamo dopo. (mangiare)","stiamo mangiando"],["Cosa ___ voi? (fare)","state facendo"],["I bambini ___ in giardino. (giocare)","stanno giocando"],["Tu ___ un caffè? (bere)","stai bevendo"]]},
+{type:"mc",t:"La forma giusta",c:"scegli",it:[
+["Marco ___ dormendo.","sta|stanno|è"],["Noi ___ mangiando.","stiamo|siamo|stanno"],["Cosa ___ facendo tu?","stai|sei|sta"],["I bambini stanno ___ .","giocando|giocato|giocare"],["Sto ___ un libro.","leggendo|leggando|letto"],["Stai ___ il caffè?","bevendo|bevando|bere"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Şu anda çalışıyorum.~I'm working right now.}","Adesso sto lavorando.","sta"],["{Ne yapıyorsun?~What are you doing?}","Che cosa stai facendo?","sta"],["{Anna telefonda konuşuyor.~Anna is talking on the phone.}","Anna sta parlando al telefono.","stai"]]}]},
+
+{id:"x2",n:33,grp:"X",lvl:"A1.2",u:"u10",t:"Futuro semplice",s:{tr:"Gelecek zaman",en:"The future tense"},
+th:{tr:`<div class="scroll"><table class="tb"><tr><th>parlare</th><th>prendere</th><th>dormire</th></tr><tr><td>parlerò</td><td>prenderò</td><td>dormirò</td></tr><tr><td>parlerai</td><td>prenderai</td><td>dormirai</td></tr><tr><td>parlerà</td><td>prenderà</td><td>dormirà</td></tr><tr><td>parleremo</td><td>prenderemo</td><td>dormiremo</td></tr><tr><td>parlerete</td><td>prenderete</td><td>dormirete</td></tr><tr><td>parleranno</td><td>prenderanno</td><td>dormiranno</td></tr></table></div>
+<p>-are fiillerinde a → e olur: <i>parlerò</i>. Düzensiz kökler: <i>essere → sarò, avere → avrò, andare → andrò, fare → farò, venire → verrò, potere → potrò</i>.</p>`,
+en:`<div class="scroll"><table class="tb"><tr><th>parlare</th><th>prendere</th><th>dormire</th></tr><tr><td>parlerò</td><td>prenderò</td><td>dormirò</td></tr><tr><td>parlerai</td><td>prenderai</td><td>dormirai</td></tr><tr><td>parlerà</td><td>prenderà</td><td>dormirà</td></tr><tr><td>parleremo</td><td>prenderemo</td><td>dormiremo</td></tr><tr><td>parlerete</td><td>prenderete</td><td>dormirete</td></tr><tr><td>parleranno</td><td>prenderanno</td><td>dormiranno</td></tr></table></div>
+<p>In -are verbs a becomes e: <i>parlerò</i>. Irregular stems: <i>essere → sarò, avere → avrò, andare → andrò, fare → farò, venire → verrò, potere → potrò</i>.</p>`},
+ex:[
+{type:"mc",t:"Domani, l'anno prossimo…",c:"scegli",it:[
+["Domani io ___ al mare. (andare)","andrò|anderò|andarò"],["L'anno prossimo noi ___ in Italia. (studiare)","studieremo|studiaremo|studieranno"],["Stasera Marco ___ con noi. (venire)","verrà|venirà|verrò"],["Sabato ___ bel tempo. (fare)","farà|farò|fará","{Aksan yönüne dikkat: à.~Watch the direction of the accent: à.}"],["Voi ___ a casa domani? (essere)","sarete|essrete|sareste"],["Loro ___ tempo. (avere)","avranno|averanno|avrebbero"]]},
+{type:"fill",t:"Il futuro",c:"coniuga",it:[
+["Domani io ___ . (lavorare)","lavorerò"],["Noi ___ lunedì. (partire)","partiremo"],["Tu ___ alla festa? (venire)","verrai"],["Loro ___ tempo domenica. (avere)","avranno"],["Stasera ___ a casa. (essere, io)","sarò"],["Voi ___ un viaggio? (fare)","farete"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Yarın sana telefon edeceğim.~I'll phone you tomorrow.}","Domani ti telefonerò.","telefona"],["{Gelecek yıl İtalya'ya gideceğiz.~Next year we'll go to Italy.}","L'anno prossimo andremo in Italia.","andiamo"],["{Hafta sonu hava güzel olacak.~The weather will be nice at the weekend.}","Nel fine settimana farà bel tempo.","fa"]]}]},
+
+{id:"x3",n:34,grp:"X",lvl:"A1.2",u:"u10",t:"Comparativi",s:{tr:"Karşılaştırma",en:"Comparatives"},
+th:{tr:`<p><b>più / meno</b> + sıfat + <b>di</b>: <i>Roma è più grande di Firenze. Il treno è meno caro dell'aereo.</i></p>
+<p>Eşitlik için <b>come</b> ya da <b>quanto</b>: <i>Sono alta come te.</i></p>
+<p>Düzensiz: <i>buono → migliore, cattivo → peggiore</i>.</p>`,
+en:`<p><b>più / meno</b> + adjective + <b>di</b>: <i>Roma è più grande di Firenze. Il treno è meno caro dell'aereo.</i></p>
+<p>For equality use <b>come</b> or <b>quanto</b>: <i>Sono alta come te.</i></p>
+<p>Irregular: <i>buono → migliore, cattivo → peggiore</i>.</p>`},
+ex:[
+{type:"mc",t:"Più, meno, come",c:"scegli",it:[
+["Il Po è ___ lungo del Tevere.","più|meno|come"],["Roma è più grande ___ Milano.","di|che|come"],["Questa pizza è ___ di quella. (+ buona)","migliore|meglio|più migliore"],["Anna è alta ___ sua sorella. (=)","come|di|più"],["Il treno è più veloce ___ autobus.","dell'|del|di","{di + l' = dell'.~di + l' = dell'.}"],["Un caffè al bar è ___ caro di un cocktail.","meno|più|come"]]},
+{type:"fill",t:"Di, del, della, dell', come",c:["Completa con di, del, della, dell' o come.","di, del, della, dell' ya da come ile tamamla.","Fill in with di, del, della, dell' or come."],it:[
+["Il caffè è più forte ___ tè.","del"],["Milano è meno antica ___ Roma.","di"],["Mia sorella è alta ___ me.","come"],["La bici è più lenta ___ macchina.","della"],["Il treno è più comodo ___ autobus.","dell'"],["L'estate è più calda ___ primavera.","della"]]},
+{type:"order",t:"Traduzione",c:"traduci",it:[
+["{Roma Napoli'den daha büyük.~Rome is bigger than Naples.}","Roma è più grande di Napoli.","che"],["{Ben de senin kadar yorgunum.~I'm as tired as you.}","Sono stanca come te.","tu"],["{Bu pizza daha iyi.~This pizza is better.}","Questa pizza è migliore.","meglio"]]}]},
+
+{id:"x4",n:35,grp:"X",lvl:"A1.2",u:"u8",t:"Ne e ci",s:{tr:"ne ve ci zamirleri",en:"The pronouns ne and ci"},
+th:{tr:`<p><b>ne</b>, miktarla söylenen bir şeyin yerini tutar: <i>Quanti anni hai? – Ne ho venti. Quante mele vuole? – Ne vorrei due.</i></p>
+<p><b>ci</b>, bir yerin yerini tutar (oraya, orada): <i>Vai a Roma? – Sì, ci vado domani.</i></p>`,
+en:`<p><b>ne</b> replaces something mentioned with a quantity: <i>Quanti anni hai? – Ne ho venti. Quante mele vuole? – Ne vorrei due.</i></p>
+<p><b>ci</b> replaces a place (there): <i>Vai a Roma? – Sì, ci vado domani.</i></p>`},
+ex:[
+{type:"mc",t:"Ne o ci?",c:"scegli",it:[
+["– Quanti fratelli hai?\n– ___ ho due.","Ne|Ci|Li"],["– Vai spesso al cinema?\n– Sì, ___ vado ogni sabato.","ci|ne|lo"],["– Quanti caffè bevi?\n– ___ bevo tre al giorno.","Ne|Li|Ci"],["– Vieni in palestra?\n– No, oggi non ___ vengo.","ci|ne|la"],["– Vuole delle mele?\n– Sì, ___ vorrei un chilo.","ne|le|ci"],["– Sei stata a Venezia?\n– Sì, ___ sono stata l'anno scorso.","ci|ne|la"]]},
+{type:"fill",t:"Ne o ci?",c:["Completa con ne o ci.","ne ya da ci ile tamamla.","Fill in with ne or ci."],it:[
+["– Quante sorelle hai? – ___ ho una.","ne"],["– Vai al mare? – Sì, ___ vado domani.","ci"],["– Quanti libri leggi? – ___ leggo due al mese.","ne"],["– Abiti a Izmir? – Sì, ___ abito da dieci anni.","ci"],["– Vuoi del caffè? – Sì, ___ vorrei un po'.","ne"],["– Sei mai stato a Roma? – No, non ___ sono mai stato.","ci"]]},
+{type:"err",t:"Trova l'errore",c:"errore",it:[
+["– Quanti anni hai? – *Ci* ho venti.","Ne"],["– Vai in palestra? – Sì, *ne* vado oggi.","ci"],["– Quante mele vuoi? – *Le* voglio tre.","Ne"],["– Vieni a Napoli? – Sì, *ne* vengo.","ci"]]}]}
+];
+const L=[...L1,...L2,...L3];
+/* GÖREV KATMANI — 12 ünite */
+const U=[
+{id:"u0",lvl:"A1.1",art:"abc",t:"Alfabeto e numeri",s:{tr:"Harfler, heceleme, sayılar",en:"Letters, spelling, numbers"},
+can:["So fare lo spelling del mio nome e dire i numeri da 0 a 100.","Adımı heceleyebilir, 0–100 arası sayıları söyleyebilirim.","I can spell my name and say numbers from 0 to 100."],
+task:["Ti iscrivi a una scuola di lingua per telefono. La segretaria non capisce il tuo nome.","Bir dil okuluna telefonla kayıt oluyorsun. Sekreter adını anlayamıyor.","You're enrolling in a language school by phone. The secretary can't understand your name."],
+steps:[["Fai lo spelling del nome e del cognome.","Adını ve soyadını harf harf hecele.","Spell your first name and surname."],["Di' il tuo numero di telefono.","Telefon numaranı söyle.","Say your phone number."],["Di' quanti anni hai e il numero della tua classe.","Yaşını ve sınıf numaranı söyle.","Say how old you are and your class number."]],
+espr:[["Come si scrive?","{Nasıl yazılıyor?~How do you spell it?}"],["Può ripetere, per favore?","{Tekrar eder misiniz lütfen?~Could you repeat, please?}"],["A come Ancona, B come Bologna…","{Şehir adlarıyla heceleme~Spelling with city names}"],["doppia elle","{çift l~double l}"],["Qual è il Suo numero di telefono?","{Telefon numaranız nedir?~What's your phone number?}"],["Quanto costa? – Quindici euro.","{Ne kadar? – On beş euro.~How much is it? – Fifteen euros.}"]],
+model:"Mi chiamo Elif Demir. Demir: di, e, emme, i, erre. Il mio numero è 333 482 9175: tre tre tre, quattro otto due, nove uno sette cinque. Ho trentaquattro anni. La mia classe è la numero dodici.",
+g:["g1","g23"],ex:[
+{type:"listen",t:"Numeri e lettere",c:"ascolta",it:[["diciassette","17|70|7"],["quarantotto","48|84|40"],["ventitré","23|32|20"],["sessanta","60|70|16"],["novantanove","99|19|90"],["acca","H|K|A"],["zeta","Z|S|C"],["cento","100|1000|10"]]},
+{type:"mc",t:"Alla reception",c:"dialogo",it:[
+["– Come si scrive il Suo cognome?","D – E – M – I – R.|Mi chiamo Demir.|Sono turca."],["– Qual è il Suo numero di telefono?","È il 333 482 9175.|Sono le tre.|Ho tre numeri."],["– Che numero è la Sua camera? (19)","Diciannove.|Novantuno.|Nove."],["– Quanto costa? (15 €)","Quindici euro.|Cinquanta euro.|Cinque euro."],["– Come si scrive Gianni?","Gi, i, a, enne, enne, i.|Gi, i, a, emme, emme, i.|Ci, i, a, enne, i."]]},
+{type:"fill",t:"I numeri in lettere",c:["Scrivi il numero in lettere.","Sayıyı yazıyla yaz.","Write the number in words."],it:[["12 = ___","dodici"],["18 = ___","diciotto"],["40 = ___","quaranta"],["66 = ___","sessantasei"],["81 = ___","ottantuno"],["100 = ___","cento"]]}]},
+
+{id:"u1",lvl:"A1.1",art:"ciao",t:"Ciao! Saluti e presentazioni",s:{tr:"Selamlaşma ve tanışma",en:"Greetings and introductions"},
+can:["So salutare, presentarmi e chiedere come stai; uso il tu e il Lei.","Selamlaşıp tanışabilir, nasıl olduğunu sorabilirim; tu ve Lei'yi doğru kullanırım.","I can greet, introduce myself and ask how you are; I use tu and Lei correctly."],
+task:["È il primo giorno del corso. Conosci un compagno di classe e alla fine saluti l'insegnante.","Kursun ilk günü. Bir sınıf arkadaşınla tanışıyor, sonunda öğretmenle vedalaşıyorsun.","It's the first day of the course. You meet a classmate and say goodbye to the teacher at the end."],
+steps:[["Saluta e di' come ti chiami.","Selamlaş ve adını söyle.","Say hello and your name."],["Chiedi al compagno il nome e come sta.","Arkadaşına adını ve nasıl olduğunu sor.","Ask your classmate's name and how they are."],["Saluta l'insegnante con il Lei.","Öğretmenle Lei kullanarak vedalaş.","Say goodbye to the teacher using Lei."]],
+espr:[["Ciao! / Buongiorno! / Buonasera!","{Merhaba! / Günaydın! / İyi akşamlar!~Hi! / Good morning! / Good evening!}"],["Come ti chiami? – Mi chiamo…","{Adın ne? – Adım…~What's your name? – My name is…}"],["Piacere! – Piacere mio.","{Memnun oldum! – Ben de.~Nice to meet you! – Likewise.}"],["Come stai? / Come sta?","{Nasılsın? / Nasılsınız? (resmi)~How are you? (informal / formal)}"],["Bene, grazie. E tu? / E Lei?","{İyiyim, teşekkürler. Ya sen? / Ya siz?~Fine, thanks. And you?}"],["Arrivederci! / A domani!","{Hoşça kalın! / Yarın görüşürüz!~Goodbye! / See you tomorrow!}"]],
+note:{tr:"Tanımadığın yetişkinlerle ve resmi durumlarda Lei, arkadaşlarla ve çocuklarla tu kullanılır.",en:"Use Lei with adults you don't know and in formal situations; use tu with friends and children."},
+model:"– Ciao! Io sono Elif, e tu?\n– Ciao, mi chiamo Luca. Piacere!\n– Piacere mio! Come stai?\n– Bene, grazie, e tu?\n– Abbastanza bene.\n…\n– Arrivederci, professoressa!\n– Arrivederci, a domani!",
+g:["g7","g8","g11"],ex:[
+{type:"mc",t:"Il primo giorno",c:"dialogo",it:[
+["– Ciao, come ti chiami?","Mi chiamo Elif, e tu?|Sto bene, grazie.|Sono di Izmir."],["– Piacere!","Piacere mio!|Prego!|Buonanotte!"],["– Come stai?","Bene, grazie. E tu?|Ho vent'anni.|Mi chiamo Luca."],["– Buongiorno, signora. Come sta?","Bene, grazie. E Lei?|Ciao! E tu?|Sto bene, e tu?"],["– Arrivederci!","Arrivederci, a domani!|Buongiorno!|Piacere!"],["Entri in un bar alle nove di mattina:","Buongiorno!|Buonasera!|Buonanotte!"]]},
+{type:"match",t:"Le parole dei saluti",c:"abbina",it:[["Ciao","{merhaba / hoşça kal~hi / bye}"],["Buongiorno","{günaydın, iyi günler~good morning}"],["Buonasera","{iyi akşamlar~good evening}"],["Grazie","{teşekkürler~thank you}"],["Prego","{rica ederim~you're welcome}"],["Scusi","{affedersiniz~excuse me (formal)}"]]},
+{type:"order",t:"Frasi utili",c:"traduci",it:[["{Seninle tanıştığıma memnun oldum!~Nice to meet you!}","Piacere di conoscerti!","conoscere"],["{Nasılsınız? (resmi)~How are you? (formal)}","Come sta?","stai"],["{Adın ne?~What's your name?}","Come ti chiami?","si"],["{Ben de iyiyim, teşekkürler.~I'm fine too, thanks.}","Sto bene anch'io, grazie.","sono"]]}]},
+
+{id:"u2",lvl:"A1.1",art:"chef",t:"Persone e professioni",s:{tr:"Milliyet, yaş, meslek",en:"Nationality, age, job"},
+can:["So dire di dove sono, quanti anni ho e che lavoro faccio.","Nereli olduğumu, yaşımı ve mesleğimi söyleyebilirim.","I can say where I'm from, how old I am and what I do."],
+task:["Scrivi un biglietto per presentarti alla classe.","Sınıfa kendini tanıtan küçük bir kart yaz.","Write a short card to introduce yourself to the class."],
+steps:[["Scrivi nome, nazionalità e città.","Adını, milliyetini ve şehrini yaz.","Write your name, nationality and city."],["Aggiungi l'età e il lavoro.","Yaşını ve mesleğini ekle.","Add your age and job."],["Di' quali lingue parli.","Hangi dilleri konuştuğunu söyle.","Say which languages you speak."]],
+espr:[["Di dove sei? – Sono di…","{Nerelisin? – …liyim.~Where are you from? – I'm from…}"],["Sono turco / turca.","{Türk'üm (erkek / kadın).~I'm Turkish (m. / f.).}"],["Che lavoro fai? – Faccio l'insegnante.","{Ne iş yapıyorsun? – Öğretmenim.~What do you do? – I'm a teacher.}"],["Quanti anni hai? – Ho … anni.","{Kaç yaşındasın? – … yaşındayım.~How old are you? – I'm … years old.}"],["Parli italiano? – Sì, un po'.","{İtalyanca konuşur musun? – Evet, biraz.~Do you speak Italian? – Yes, a little.}"],["Dove abiti? – Abito a…","{Nerede oturuyorsun? – …'da oturuyorum.~Where do you live? – I live in…}"]],
+model:"Mi chiamo Elif, sono turca, di Izmir. Ho trentaquattro anni e faccio l'infermiera. Parlo turco, inglese e un po' di italiano.",
+g:["g2","g3","g4","g9","g12"],ex:[
+{type:"mc",t:"Chi sei?",c:"dialogo",it:[
+["– Di dove sei?","Sono turca, di Izmir.|Sono insegnante.|Ho Izmir."],["– Che lavoro fai?","Faccio l'infermiera.|Faccio colazione.|Sono di Ankara."],["– Quanti anni hai?","Ho trentadue anni.|Sono trentadue anni.|Ho trentadue."],["– Parli inglese?","Sì, un po'.|Sì, sono inglese.|No, ho inglese."],["– Sei sposata?","Sì, sono sposata.|Sì, ho sposata.|Sì, sposo."]]},
+{type:"fill",t:"Le nazionalità",c:["Scrivi la nazionalità nella forma giusta.","Milliyeti doğru biçimde yaz.","Write the nationality in the correct form."],it:[["Elif è ___ . (turco)","turca"],["Hans è ___ . (tedesco)","tedesco"],["Marie è ___ . (francese)","francese"],["Juan e Carlos sono ___ . (spagnolo)","spagnoli"],["Emma e Lucy sono ___ . (inglese)","inglesi"],["Paolo e Anna sono ___ . (italiano)","italiani","{Karışık grupta eril çoğul.~Mixed group: masculine plural.}"]]},
+{type:"match",t:"Le professioni",c:"abbina",it:[["medico","{doktor~doctor}"],["infermiera","{hemşire~nurse}"],["insegnante","{öğretmen~teacher}"],["cameriere","{garson~waiter}"],["impiegato","{memur~office worker}"],["avvocato","{avukat~lawyer}"],["cuoco","{aşçı~cook}"]]}]},
+
+{id:"u3",lvl:"A1.2",art:"family",t:"La famiglia",s:{tr:"Aile ve insanları tarif etme",en:"Family and describing people"},
+can:["So parlare della mia famiglia e descrivere una persona.","Ailemi anlatabilir ve bir kişiyi tarif edebilirim.","I can talk about my family and describe a person."],
+task:["Mandi una foto della tua famiglia a un amico italiano e la descrivi.","İtalyan bir arkadaşına aile fotoğrafını gönderip anlatıyorsun.","You send a photo of your family to an Italian friend and describe it."],
+steps:[["Presenta le persone nella foto.","Fotoğraftaki kişileri tanıt.","Introduce the people in the photo."],["Di' come si chiamano e quanti anni hanno.","Adlarını ve yaşlarını söyle.","Say their names and ages."],["Aggiungi un aggettivo per ogni persona.","Her kişi için bir sıfat ekle.","Add an adjective for each person."]],
+espr:[["Questa è mia madre. / Questo è mio padre.","{Bu annem. / Bu babam.~This is my mother. / This is my father.}"],["Ho un fratello e una sorella.","{Bir erkek, bir kız kardeşim var.~I have a brother and a sister.}"],["Si chiama… / Ha … anni.","{Adı… / … yaşında.~His/her name is… / He/she is … years old.}"],["È alto, simpatico, gentile.","{Uzun boylu, sevimli, kibar.~He's tall, nice, kind.}"],["Ha i capelli neri e gli occhi castani.","{Siyah saçlı, kahverengi gözlü.~He/she has black hair and brown eyes.}"],["I miei genitori abitano a…","{Annemle babam …'da oturuyor.~My parents live in…}"]],
+model:"Questa è la mia famiglia. Mio padre si chiama Ahmet, ha sessantadue anni ed è molto simpatico. Mia madre fa l'insegnante. Ho un fratello: si chiama Can, è alto e sportivo. I miei nonni abitano ad Ankara.",
+g:["g5","g6","g21"],ex:[
+{type:"mc",t:"La foto",c:"dialogo",it:[
+["– Hai fratelli?","Sì, ho una sorella.|Sì, ho un padre.|Sì, sono fratello."],["– Come si chiama tuo padre?","Si chiama Ahmet.|Mi chiamo Ahmet.|Ha sessant'anni."],["– Chi è questa signora nella foto?","È mia nonna.|È la mia nonna.|Sono mia nonna."],["– Quanti anni ha tuo figlio?","Ha dieci anni.|È dieci anni.|Ha dieci."],["– Com'è tua sorella?","È alta e simpatica.|È trent'anni.|Sta bene."]]},
+{type:"match",t:"I parenti",c:"abbina",it:[["madre","{anne~mother}"],["padre","{baba~father}"],["fratello","{erkek kardeş~brother}"],["sorella","{kız kardeş~sister}"],["nonno","{dede~grandfather}"],["cugina","{kuzen (kız)~cousin (f.)}"],["marito","{koca, eş~husband}"],["figlia","{kız evlat~daughter}"]]},
+{type:"fill",t:"Descrivere",c:["Completa la descrizione con l'aggettivo giusto.","Tarifi doğru sıfatla tamamla.","Complete the description with the right adjective."],it:[["Mio fratello è ___ . (alto)","alto"],["Mia sorella è ___ . (simpatico)","simpatica"],["I miei nonni sono ___ . (anziano)","anziani"],["Mia madre ha i capelli ___ . (biondo)","biondi"],["Mio padre ha gli occhi ___ . (verde)","verdi"],["Le mie cugine sono ___ . (giovane)","giovani"]]}]},
+
+{id:"u4",lvl:"A1.2",art:"house",t:"La casa",s:{tr:"Ev, odalar, eşyaların yeri",en:"Home, rooms, where things are"},
+can:["So descrivere la mia casa e dire dove sono le cose.","Evimi anlatabilir, eşyaların yerini söyleyebilirim.","I can describe my home and say where things are."],
+task:["Affitti il tuo appartamento. Scrivi l'annuncio e rispondi alle domande al telefono.","Daireni kiraya veriyorsun. İlanı yaz ve telefondaki soruları cevapla.","You're renting out your flat. Write the ad and answer questions on the phone."],
+steps:[["Di' a che piano è la casa.","Evin kaçıncı katta olduğunu söyle.","Say which floor the flat is on."],["Descrivi le stanze e dove sono.","Odaları ve nerede olduklarını anlat.","Describe the rooms and where they are."],["Descrivi il tuo posto preferito.","En sevdiğin köşeyi anlat.","Describe your favourite spot."]],
+espr:[["Abito in un appartamento al terzo piano.","{Üçüncü kattaki bir dairede oturuyorum.~I live in a flat on the third floor.}"],["C'è un balcone. / Ci sono due camere.","{Bir balkon var. / İki oda var.~There's a balcony. / There are two bedrooms.}"],["La cucina è accanto al soggiorno.","{Mutfak oturma odasının yanında.~The kitchen is next to the living room.}"],["Quanto costa l'affitto?","{Kira ne kadar?~How much is the rent?}"],["Il mio posto preferito è…","{En sevdiğim yer…~My favourite spot is…}"]],
+model:"La mia casa è al terzo piano. C'è un soggiorno grande, ci sono due camere da letto, una cucina e un bagno. La cucina è accanto al soggiorno. Il mio posto preferito è il balcone: lì c'è una pianta di basilico.",
+g:["g10","g20"],ex:[
+{type:"mc",t:"L'appartamento",c:"dialogo",it:[
+["– Quante camere ci sono?","Ci sono due camere da letto.|C'è due camere.|Sono due camera."],["– C'è il balcone?","Sì, c'è un piccolo balcone.|Sì, ci sono un balcone.|Sì, è balcone."],["– Dov'è la cucina?","È accanto al soggiorno.|C'è accanto.|Ci sono in cucina."],["– Quanto costa l'affitto?","Seicento euro al mese.|Sei camere.|Al terzo piano."],["– A che piano è?","Al secondo piano.|Alla seconda.|Due piani."]]},
+{type:"match",t:"Le stanze",c:"abbina",it:[["cucina","{mutfak~kitchen}"],["bagno","{banyo~bathroom}"],["camera da letto","{yatak odası~bedroom}"],["soggiorno","{oturma odası~living room}"],["balcone","{balkon~balcony}"],["ingresso","{giriş, antre~entrance hall}"]]},
+{type:"match",t:"I mobili",c:"abbina",it:[["letto","{yatak~bed}"],["divano","{kanepe~sofa}"],["armadio","{gardırop~wardrobe}"],["tavolo","{masa~table}"],["sedia","{sandalye~chair}"],["lampada","{lamba~lamp}"],["frigorifero","{buzdolabı~fridge}"]]}]},
+
+{id:"u5",lvl:"A1.1",art:"clock",t:"La giornata",s:{tr:"Günlük rutin ve saatler",en:"Daily routine and times"},
+can:["So raccontare la mia giornata e dire l'ora.","Günümü anlatabilir ve saati söyleyebilirim.","I can describe my day and tell the time."],
+task:["Il tuo nuovo coinquilino italiano vuole sapere com'è la tua giornata: dividete il bagno e la cucina.","Yeni İtalyan ev arkadaşın gününün nasıl geçtiğini öğrenmek istiyor; banyoyu ve mutfağı paylaşacaksınız.","Your new Italian flatmate wants to know your daily routine: you share the bathroom and the kitchen."],
+steps:[["Di' a che ora ti svegli e ti prepari.","Kaçta uyanıp hazırlandığını söyle.","Say what time you wake up and get ready."],["Di' quando esci e quando torni.","Ne zaman çıkıp döndüğünü söyle.","Say when you leave and come back."],["Racconta la tua sera e a che ora vai a letto.","Akşamını ve kaçta yattığını anlat.","Describe your evening and when you go to bed."]],
+espr:[["Mi sveglio alle sette.","{Saat yedide uyanırım.~I wake up at seven.}"],["Faccio colazione / pranzo / ceno.","{Kahvaltı yaparım / öğle yemeği / akşam yemeği yerim.~I have breakfast / lunch / dinner.}"],["Esco di casa alle otto.","{Sekizde evden çıkarım.~I leave home at eight.}"],["Lavoro dalle nove alle cinque.","{Dokuzdan beşe çalışırım.~I work from nine to five.}"],["di solito / spesso / qualche volta / mai","{genelde / sık sık / bazen / hiç~usually / often / sometimes / never}"],["Vado a letto a mezzanotte.","{Gece yarısı yatarım.~I go to bed at midnight.}"]],
+model:"Di solito mi sveglio alle sette. Mi lavo, mi vesto e faccio colazione. Alle otto esco di casa e lavoro dalle nove alle cinque. La sera cucino e guardo un film. Vado a letto verso mezzanotte.",
+g:["g13","g16","g26"],ex:[
+{type:"mc",t:"La tua giornata",c:"dialogo",it:[
+["– A che ora ti alzi?","Mi alzo alle sette.|Alzo alle sette.|Sono le sette."],["– Cosa fai la mattina?","Faccio colazione e vado al lavoro.|Ho colazione.|Sono colazione."],["– Quando torni a casa?","Verso le sei.|Sei ore.|Alle sei anni."],["– Vai in palestra?","Sì, il martedì e il giovedì.|Sì, al martedi e giovedi.|Sì, in martedì."],["– A che ora vai a letto?","Di solito a mezzanotte.|Di solito alla mezzanotte.|Sono mezzanotte."]]},
+{type:"order",t:"La mattina",c:"traduci",it:[["{Saat yedide uyanırım.~I wake up at seven.}","Mi sveglio alle sette.","sveglia"],["{Duş alır ve giyinirim.~I have a shower and get dressed.}","Faccio la doccia e mi vesto.","ho"],["{Sekiz buçukta evden çıkarım.~I leave home at half past eight.}","Esco di casa alle otto e mezza.","esce"],["{Akşam yemeğini dokuzda yeriz.~We have dinner at nine.}","Ceniamo alle nove.","ceno"]]},
+{type:"mc",t:"Quando?",c:"scegli",it:[
+["La mattina mi sveglio e faccio ___ .","colazione|cena|pranzo"],["A mezzogiorno o all'una ___ .","pranzo|ceno|faccio colazione"],["La sera ___ e guardo la TV.","ceno|pranzo|faccio colazione"],["Prima di uscire mi ___ .","vesto|addormento|sveglio"],["Di notte ___ .","dormo|mi alzo|faccio colazione"]]}]},
+
+{id:"u6",lvl:"A1.1",art:"ticket",t:"Tempo libero",s:{tr:"Boş zaman, zevkler, davet",en:"Free time, likes, invitations"},
+can:["So dire che cosa mi piace e accettare o rifiutare un invito.","Neleri sevdiğimi söyleyebilir, bir daveti kabul ya da reddedebilirim.","I can say what I like and accept or decline an invitation."],
+task:["Inviti un'amica al cinema sabato sera, ma lei lavora.","Bir arkadaşını cumartesi akşamı sinemaya davet ediyorsun ama o çalışıyor.","You invite a friend to the cinema on Saturday evening, but she's working."],
+steps:[["Scrivi l'invito.","Daveti yaz.","Write the invitation."],["Scrivi la risposta dell'amica: dice di no e propone un altro giorno.","Arkadaşının cevabını yaz: reddediyor ve başka bir gün öneriyor.","Write your friend's reply: she says no and suggests another day."],["Decidete il posto e l'ora.","Yeri ve saati kararlaştırın.","Agree on the place and time."]],
+espr:[["Che cosa ti piace fare?","{Ne yapmayı seversin?~What do you like doing?}"],["Mi piace leggere. Mi piacciono i film.","{Okumayı severim. Filmleri severim.~I like reading. I like films.}"],["Ti va di…? / Vuoi venire…?","{…ister misin? / Gelmek ister misin?~Do you fancy…? / Do you want to come…?}"],["Volentieri! / Perché no?","{Memnuniyetle! / Neden olmasın?~Gladly! / Why not?}"],["Mi dispiace, non posso.","{Üzgünüm, yapamam.~Sorry, I can't.}"],["Ci vediamo alle… davanti a…","{Saat …'de …'nin önünde buluşalım.~See you at… in front of…}"]],
+model:"– Ciao Marta! Sabato sera vuoi venire al cinema con me? C'è un film italiano bellissimo.\n– Mi dispiace, sabato non posso: lavoro. Domenica pomeriggio va bene?\n– Perfetto! Ci vediamo alle cinque davanti al cinema.",
+g:["g14","g17","g28","x1"],ex:[
+{type:"mc",t:"Un invito",c:"dialogo",it:[
+["– Cosa ti piace fare nel tempo libero?","Mi piace leggere e nuotare.|Mi piacciono leggere.|Piaccio leggere."],["– Vuoi venire al cinema sabato?","Volentieri! A che ora?|Piacere!|Di niente."],["Rispondi di no, con gentilezza:\n– Andiamo al mare domenica?","Mi dispiace, non posso.|Non mi piaci.|No, volentieri."],["– Ci vediamo alle otto davanti al cinema?","Perfetto, a sabato!|Sono le otto.|Ci vediamo ieri."],["– Ti piacciono i film italiani?","Sì, mi piacciono molto.|Sì, mi piace molto.|Sì, piaccio molto."]]},
+{type:"match",t:"Gli hobby",c:"abbina",it:[["leggere","{okumak~to read}"],["nuotare","{yüzmek~to swim}"],["ballare","{dans etmek~to dance}"],["cucinare","{yemek pişirmek~to cook}"],["viaggiare","{seyahat etmek~to travel}"],["dipingere","{resim yapmak~to paint}"]]},
+{type:"fill",t:"Al telefono",c:"coniuga",it:[["– Ti ___ di uscire stasera? (andare)","va"],["– Mi ___ , stasera lavoro. (dispiacere)","dispiace"],["– ___ venire domani? (potere, tu)","puoi"],["– Sì, domani ___ libera. (essere, io)","sono"],["– Perfetto! Ci ___ alle sei. (vedere, noi)","vediamo"],["– A che ora ___ il film? (cominciare)","comincia"]]}]},
+
+{id:"u7",lvl:"A1.2",art:"moka",t:"Al bar e al ristorante",s:{tr:"Sipariş vermek, hesap",en:"Ordering, the bill"},
+can:["So ordinare al bar e al ristorante e chiedere il conto.","Barda ve restoranda sipariş verip hesabı isteyebilirim.","I can order in a café or restaurant and ask for the bill."],
+task:["Entri in un bar con un amico la mattina.","Sabah bir arkadaşınla bir bara giriyorsun.","You walk into a café with a friend in the morning."],
+steps:[["Ordina due bevande diverse e una cosa da mangiare.","İki farklı içecek ve yiyecek bir şey sipariş et.","Order two different drinks and something to eat."],["Rispondi quando il barista chiede «Altro?».","Barmen «Altro?» diye sorunca cevap ver.","Answer when the barista asks «Altro?»."],["Chiedi quanto costa e paga.","Fiyatı sor ve öde.","Ask how much it is and pay."]],
+espr:[["Vorrei un caffè / un cornetto.","{Bir kahve / bir kruvasan istiyorum.~I'd like a coffee / a croissant.}"],["Per me un cappuccino, grazie.","{Bana bir cappuccino, teşekkürler.~A cappuccino for me, thanks.}"],["Altro? – No, basta così.","{Başka? – Hayır, bu kadar.~Anything else? – No, that's all.}"],["Quanto pago? / Quant'è?","{Ne kadar ödüyorum? / Ne kadar?~How much do I owe? / How much is it?}"],["Il conto, per favore.","{Hesap lütfen.~The bill, please.}"],["Un tavolo per due, per favore.","{İki kişilik bir masa lütfen.~A table for two, please.}"]],
+model:"– Buongiorno!\n– Buongiorno, cosa prendete?\n– Per me un cappuccino e un cornetto alla crema.\n– E per me una spremuta d'arancia, grazie.\n– Altro?\n– No, basta così. Quanto pago?\n– Sei euro e cinquanta.\n– Ecco a Lei.",
+g:["g15","g25"],ex:[
+{type:"mc",t:"Al bar",c:"dici",it:[
+["– Buongiorno, desidera?","Vorrei un cappuccino e un cornetto, per favore.|Ho un cappuccino e un cornetto.|Sono un cappuccino."],["– Qualcos'altro?","No, grazie, basta così.|Sì, grazie, basta così.|Prego, basta."],["Vuoi sapere quanto pagare:","Quanto pago?|Quanti anni ha?|Quanto costa la camera?"],["Al ristorante:\n– Cosa prende come primo?","Prendo gli spaghetti alla carbonara.|Prendo il conto.|Prendo la colazione."],["Vuoi il conto:","Il conto, per favore.|Il menù, per favore.|La colazione, per favore."]]},
+{type:"match",t:"Il menù",c:"abbina",it:[["antipasto","{başlangıç~starter}"],["primo","{ilk yemek (makarna, çorba)~first course (pasta, soup)}"],["secondo","{ana yemek (et, balık)~main course (meat, fish)}"],["contorno","{garnitür~side dish}"],["dolce","{tatlı~dessert}"],["bevande","{içecekler~drinks}"]]},
+{type:"order",t:"Ordinare",c:"traduci",it:[["{Bir cappuccino lütfen.~A cappuccino, please.}","Un cappuccino, per favore.","prego"],["{Hesap lütfen.~The bill, please.}","Il conto, per favore.","conta"],["{Ne kadar ödüyorum?~How much do I owe?}","Quanto pago?","paga"],["{Ben bir su alayım.~I'll have a water.}","Per me un'acqua.","una"],["{Bir masa ayırtmak istiyoruz.~We'd like to book a table.}","Vorremmo prenotare un tavolo.","vorrei"]]}]},
+
+{id:"u8",lvl:"A1.2",art:"basket",t:"Fare la spesa",s:{tr:"Pazar, miktarlar, giysiler, renkler",en:"Market, quantities, clothes, colours"},
+can:["So fare la spesa con le quantità e chiedere taglia e colore in un negozio.","Pazarda miktar belirterek alışveriş yapabilir, mağazada beden ve renk sorabilirim.","I can shop with quantities and ask about size and colour in a shop."],
+task:["Vai al mercato il sabato e poi in un negozio di vestiti.","Cumartesi pazara, sonra bir giyim mağazasına gidiyorsun.","You go to the market on Saturday and then to a clothes shop."],
+steps:[["Scrivi la lista della spesa con le quantità.","Miktarlarıyla alışveriş listesini yaz.","Write a shopping list with quantities."],["Scrivi un piccolo dialogo con il venditore.","Satıcıyla kısa bir diyalog yaz.","Write a short dialogue with the stallholder."],["Nel negozio chiedi la taglia e il colore e provi dei pantaloni.","Mağazada beden ve renk sor, bir pantolon dene.","In the shop ask about size and colour and try on some trousers."]],
+espr:[["Vorrei un chilo di… / due etti di…","{Bir kilo… / iki yüz gram… istiyorum.~I'd like a kilo of… / 200 grams of…}"],["Quant'è?","{Ne kadar tuttu?~How much is it?}"],["Altro? – No, grazie.","{Başka? – Hayır, teşekkürler.~Anything else? – No, thanks.}"],["Che taglia porta? – La 42.","{Bedeniniz ne? – 42.~What size are you? – 42.}"],["Avete questa giacca in blu?","{Bu ceketin mavisi var mı?~Do you have this jacket in blue?}"],["Posso provarla / provarli?","{Deneyebilir miyim?~Can I try it / them on?}"]],
+model:"Lista: un chilo di pomodori, mezzo chilo di zucchine, due etti di formaggio, una bottiglia d'olio.\n– Buongiorno, vorrei un chilo di pomodori.\n– Ecco. Altro?\n– Sì, due etti di formaggio. Quant'è?\n– Otto euro.\n…\n– Avete questi pantaloni in blu? Porto la 42. Posso provarli?",
+g:["g22","g24","g27","x4"],ex:[
+{type:"mc",t:"Al mercato e al negozio",c:"dialogo",it:[
+["– Desidera?","Un chilo di pomodori, per favore.|Un chilo pomodori.|Uno chilo dei pomodori."],["– Altro?","Sì, anche due etti di formaggio.|Sì, anche due etto formaggio.|Sì, anche dei due etti."],["– Che taglia porta?","La 42.|Il 42 anni.|Porto blu."],["Vuoi provare i pantaloni:","Posso provarli?|Posso provarla?|Posso provare lo?"],["– Le piace questa giacca?","Sì, la prendo.|Sì, lo prendo.|Sì, le prendo."]]},
+{type:"match",t:"I colori",c:"abbina",it:[["rosso","{kırmızı~red}"],["giallo","{sarı~yellow}"],["azzurro","{açık mavi~light blue}"],["verde","{yeşil~green}"],["nero","{siyah~black}"],["bianco","{beyaz~white}"],["marrone","{kahverengi~brown}"],["grigio","{gri~grey}"]]},
+{type:"fill",t:"Di che colore è?",c:["Completa con il colore nella forma giusta.","Rengi doğru biçimde yaz.","Fill in the colour in the correct form."],it:[["Il limone è ___ .","giallo"],["Le fragole sono ___ .","rosse"],["La neve è ___ .","bianca"],["Gli spinaci sono ___ .","verdi"],["Il pomodoro è ___ .","rosso"],["Il cielo è ___ .","azzurro|blu"]]}]},
+
+{id:"u9",lvl:"A1.2",art:"vespa",t:"In città",s:{tr:"Yol tarifi ve ulaşım",en:"Directions and transport"},
+can:["So chiedere e dare indicazioni stradali semplici.","Basit yol tarifi isteyip verebilirim.","I can ask for and give simple directions."],
+task:["Davanti all'albergo un turista ti chiede dov'è la stazione.","Otelin önünde bir turist sana istasyonu soruyor.","Outside the hotel a tourist asks you where the station is."],
+steps:[["Saluta con il Lei.","Lei kullanarak selamla.","Greet them using Lei."],["Spiega la strada dall'albergo alla stazione.","Otelden istasyona giden yolu anlat.","Explain the way from the hotel to the station."],["Di' quanto tempo ci vuole e dove si comprano i biglietti.","Ne kadar sürdüğünü ve biletin nereden alındığını söyle.","Say how long it takes and where to buy tickets."]],
+espr:[["Scusi, dov'è…?","{Affedersiniz, … nerede?~Excuse me, where is…?}"],["Vada dritto. / Giri a destra / a sinistra.","{Düz gidin. / Sağa / sola dönün.~Go straight on. / Turn right / left.}"],["Prenda la prima / la seconda strada.","{Birinci / ikinci sokağa girin.~Take the first / second street.}"],["È lontano? – No, è a cinque minuti a piedi.","{Uzak mı? – Hayır, yürüyerek beş dakika.~Is it far? – No, it's five minutes on foot.}"],["Prendo l'autobus / la metro.","{Otobüse / metroya binerim.~I take the bus / the metro.}"],["Dove si comprano i biglietti?","{Bilet nereden alınır?~Where can you buy tickets?}"]],
+model:"Buongiorno! Esca dall'albergo e giri a destra. Vada dritto fino alla piazza, poi prenda la seconda strada a sinistra. La stazione è lì, accanto alla farmacia. È a dieci minuti a piedi. I biglietti dell'autobus li compra in tabaccheria.",
+g:["g18","g19","g31"],ex:[
+{type:"mc",t:"Per strada",c:"dici",it:[
+["Chiedi la strada a un signore:","Scusi, dov'è la stazione?|Ehi, la stazione?|Scusa, dove sono la stazione?"],["– È lontano?","No, è a cinque minuti a piedi.|No, è cinque minuti con piedi.|No, sono cinque minuti in piedi."],["– Come ci arrivo?","Vada dritto e giri a sinistra.|Va dritto e gira a sinistra, signora.|Andare dritto e girare."],["– Dove compro i biglietti dell'autobus?","In tabaccheria o in edicola.|In farmacia.|Al ristorante."],["– Come vai al lavoro?","Di solito in autobus.|Di solito con autobus.|Di solito a autobus."]]},
+{type:"match",t:"In città",c:"abbina",it:[["stazione","{istasyon~station}"],["farmacia","{eczane~chemist's}"],["ufficio postale","{postane~post office}"],["edicola","{gazete bayii~newsstand}"],["tabaccheria","{tütüncü (bilet satar)~tobacconist (sells tickets)}"],["fermata","{durak~stop}"],["piazza","{meydan~square}"]]},
+{type:"mc",t:"Come ci vai?",c:"scegli",it:[["Vado al lavoro ___ autobus.","in|con|a"],["Andiamo al mare ___ macchina.","in|a|su"],["Arrivo ___ piedi.","a|in|con"],["Prendo ___ metro.","la|il|lo"],["Per andare a Milano prendo ___ treno.","il|la|lo"],["Vai in centro ___ bici?","in|a|su"]]}]},
+
+{id:"u10",lvl:"A1.2",art:"weather",t:"Il tempo e le stagioni",s:{tr:"Hava, mevsimler, tarih",en:"Weather, seasons, dates"},
+can:["So parlare del tempo, delle stagioni e delle date.","Havayı, mevsimleri ve tarihleri konuşabilirim.","I can talk about the weather, the seasons and dates."],
+task:["Un'amica italiana vuole visitare la tua città e chiede quando venire.","İtalyan bir arkadaşın şehrini ziyaret etmek istiyor ve ne zaman gelmesi gerektiğini soruyor.","An Italian friend wants to visit your city and asks when to come."],
+steps:[["Scrivi che tempo fa oggi.","Bugün havanın nasıl olduğunu yaz.","Write what the weather is like today."],["Confronta le stagioni.","Mevsimleri karşılaştır.","Compare the seasons."],["Di' qual è la tua stagione preferita e perché; proponi una data.","En sevdiğin mevsimi ve nedenini söyle; bir tarih öner.","Say which season you like best and why; suggest a date."]],
+espr:[["Che tempo fa? – Fa bel tempo / brutto tempo.","{Hava nasıl? – Hava güzel / kötü.~What's the weather like? – It's nice / bad.}"],["Fa caldo. / Fa freddo.","{Hava sıcak. / Hava soğuk.~It's hot. / It's cold.}"],["C'è il sole. / C'è vento.","{Güneşli. / Rüzgârlı.~It's sunny. / It's windy.}"],["Piove. / Nevica.","{Yağmur yağıyor. / Kar yağıyor.~It's raining. / It's snowing.}"],["La mia stagione preferita è…","{En sevdiğim mevsim…~My favourite season is…}"],["Il mio compleanno è il 12 maggio.","{Doğum günüm 12 mayıs.~My birthday is on 12 May.}"]],
+model:"Cara Giulia, qui a Izmir oggi fa bel tempo: c'è il sole e fa caldo. In estate fa più caldo che a Roma, in inverno piove spesso ma non fa freddo. La mia stagione preferita è la primavera, perché non fa troppo caldo e ci sono molti fiori. Vieni il 10 maggio? Un abbraccio, Elif",
+g:["x2","x3"],ex:[
+{type:"mc",t:"Che tempo fa?",c:"dialogo",it:[
+["– Che tempo fa oggi?","Fa bel tempo, c'è il sole.|È bel tempo, ha sole.|Fa sole bel."],["Fuori cade l'acqua dal cielo. Che tempo fa?","Piove.|Fa pioggia.|È piovere."],["– Quando è il tuo compleanno?","Il 12 maggio.|In 12 maggio.|Il maggio 12."],["– Qual è la tua stagione preferita?","L'estate, perché fa caldo.|L'estate, perché ha caldo.|L'estate, perché è caldo."],["– Che giorno è oggi?","È giovedì.|È giovedi.|Sono giovedì.","{★ giovedì aksanlı yazılır.~★ giovedì is written with an accent.}"]]},
+{type:"match",t:"Stagioni e mesi",c:"abbina",it:[["inverno","{kış~winter}"],["primavera","{ilkbahar~spring}"],["estate","{yaz~summer}"],["autunno","{sonbahar~autumn}"],["gennaio","{ocak~January}"],["agosto","{ağustos~August}"]]},
+{type:"fill",t:"Il tempo",c:"completa",it:[["In inverno ___ freddo.","fa"],["Oggi ___ il sole.","c'è"],["Prendi l'ombrello: ___ ! (piovere)","piove"],["Oggi ___ vento.","c'è"],["In montagna ___ . (nevicare)","nevica"],["Che ___ fa oggi?","tempo"]]}]},
+
+{id:"u11",lvl:"A1.2",art:"suitcase",t:"Il fine settimana scorso",s:{tr:"Geçmişi anlatma, otel",en:"Talking about the past, hotels"},
+can:["So raccontare il mio fine settimana e prenotare una camera in albergo.","Geçen hafta sonumu anlatabilir, otelde oda ayırtabilirim.","I can talk about my weekend and book a hotel room."],
+task:["Lunedì mattina al corso tutti raccontano il fine settimana: tocca a te.","Pazartesi sabahı kursta herkes hafta sonunu anlatıyor; sıra sende.","On Monday morning everyone at the course talks about their weekend: it's your turn."],
+steps:[["Racconta che cosa hai fatto sabato.","Cumartesi ne yaptığını anlat.","Say what you did on Saturday."],["Racconta che cosa hai fatto domenica.","Pazar ne yaptığını anlat.","Say what you did on Sunday."],["Usa almeno due verbi con essere e due con avere.","essere ve avere ile en az ikişer fiil kullan.","Use at least two verbs with essere and two with avere."]],
+espr:[["Che cosa hai fatto sabato?","{Cumartesi ne yaptın?~What did you do on Saturday?}"],["Sono andato / andata al mare.","{Denize gittim.~I went to the seaside.}"],["Ho visto un film.","{Bir film izledim.~I watched a film.}"],["Com'è stato? – Bellissimo!","{Nasıldı? – Harikaydı!~How was it? – Wonderful!}"],["Avete una camera doppia?","{Çift kişilik odanız var mı?~Do you have a double room?}"],["La colazione è compresa?","{Kahvaltı dahil mi?~Is breakfast included?}"]],
+model:"Sabato mattina mi sono svegliata tardi. Ho fatto colazione al bar con un'amica. Il pomeriggio siamo andate al mare e abbiamo preso il sole. Domenica sono rimasta a casa: ho letto un libro e la sera ho cucinato per la mia famiglia.",
+g:["g29","g30"],ex:[
+{type:"mc",t:"Com'è andata?",c:"dici",it:[
+["– Cosa hai fatto sabato?","Sono andata al mare con gli amici.|Ho andata al mare.|Vado al mare ieri."],["– Com'è stato il viaggio?","Bellissimo, grazie!|Bellissima, grazie!|Ho stato bello."],["In albergo vuoi una camera per due persone, per due notti:","Avete una camera doppia per due notti?|Avete due camere per una notte doppia?|C'è una notte doppia?"],["– La colazione è compresa?","Sì, dalle sette alle dieci.|Sì, alle sette a dieci.|Sì, è compresa ieri."],["– Quando sei tornata?","Sono tornata domenica sera.|Ho tornato domenica sera.|Torno domenica scorsa."]]},
+{type:"order",t:"Il weekend",c:"traduci",it:[["{Dün akşam sinemaya gittik.~Last night we went to the cinema.}","Ieri sera siamo andati al cinema.","abbiamo"],["{Cumartesi bir pizza yedim.~On Saturday I ate a pizza.}","Sabato ho mangiato una pizza.","sono"],["{Anna pazar günü evde kaldı.~Anna stayed at home on Sunday.}","Domenica Anna è rimasta a casa.","ha"],["{Güzel bir kitap okudun mu?~Did you read a good book?}","Hai letto un bel libro?","sei"]]},
+{type:"fill",t:"Racconta il weekend",c:["Scrivi il passato prossimo.","Fiili passato prossimo ile yaz.","Write the passato prossimo."],it:[["Sabato (io, Elif) ___ al mercato. (andare)","sono andata"],["___ frutta e verdura. (comprare, io)","ho comprato"],["Poi ___ Giulia. (incontrare, io)","ho incontrato"],["Insieme ___ un caffè. (bere, noi)","abbiamo bevuto"],["Domenica (io, Elif) ___ a casa. (restare)","sono restata"],["La sera ___ un film. (guardare, io)","ho guardato"]]}]}
+];
+/* SEVİYE KATMANI */
+const LV=[
+{id:"A1.1",slug:"test-a1-1",t:"A1.1",s:"Presentarsi e la vita di ogni giorno",g:{tr:"Kendini tanıtma ve günlük hayat",en:"Introducing yourself and everyday life"}},
+{id:"A1.2",slug:"test-a1-2",t:"A1.2",s:"In città, a casa, nei negozi",g:{tr:"Şehirde, evde, alışverişte",en:"In town, at home, in shops"}}
+];
+const GR={A:["Suoni e scrittura","abc",{tr:"Ses ve yazı",en:"Sounds and spelling"}],B:["Il nome e l'articolo","cats",{tr:"İsim grubu",en:"Nouns and articles"}],C:["Primi verbi e prime frasi","ciao",{tr:"İlk fiiller ve cümle",en:"First verbs and sentences"}],D:["Il presente","clock",{tr:"Şimdiki zaman",en:"The present tense"}],E:["Le preposizioni","catbox",{tr:"Edatlar",en:"Prepositions"}],F:["Determinanti, numeri e quantità","basket",{tr:"Belirleyiciler, sayılar ve miktar",en:"Determiners, numbers and quantity"}],G:["I pronomi","envelope",{tr:"Zamirler",en:"Pronouns"}],H:["Il passato e l'imperativo","suitcase",{tr:"Geçmiş zaman ve emir kipi",en:"Past tense and imperative"}],X:["Per andare oltre","gelato",{tr:"A1 sonu: ek konular",en:"End of A1: extra topics"}]};
+{
+const KEY='italiano-a1-v2';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const two=(tr,en,tag='span')=>`<${tag} class="l-tr" lang="tr">${tr}</${tag}><${tag} class="l-en" lang="en">${en}</${tag}>`;
+const T=o=>two(esc(o.tr),esc(o.en));
+const X=s=>esc(s).replace(/\{([^{}~]*)~([^{}]*)\}/g,(m,a,b)=>two(a,b));
+const plain=s=>s.replace(/\{([^{}~]*)~([^{}]*)\}/g,'').replace(/\s+/g,' ').trim();
+const ins=c=>Array.isArray(c)?c:C[c];
+const glossBtn=(tr,en)=>`<button class="gl" data-gl aria-expanded="false" aria-label="Spiegazione">?</button></p><p class="gloss" hidden>${two(esc(tr),esc(en))}</p>`;
+const NAMES=new Set(['Lei','Marco','Anna','Luca','Elif','Izmir','Roma','Milano','Napoli','Italia','Ankara','Paolo','Maria','Giulia']);
+const TYPE={mc:'scelta multipla',fill:'completamento',order:'frasi',match:'abbinamento',err:"trova l'errore",listen:'ascolto'};
+const EX={},ALL=[],LID={},UID={};
+L.forEach(l=>{LID[l.id]=l;l.ex.forEach((e,i)=>{e.id=l.id+'-'+i;e.own=l;e.lvl=l.lvl;e.no=i+1;EX[e.id]=e;ALL.push(e)})});
+U.forEach(u=>{UID[u.id]=u;u.ex.forEach((e,i)=>{e.id=u.id+'-'+i;e.own=u;e.lvl=u.lvl;e.no=i+1;EX[e.id]=e;ALL.push(e)})});
+let S={done:{},notes:{},rip:0,lang:'tr'};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const items=e=>e.type==='match'?[{e,i:-1}]:e.it.map((_,i)=>({e,i}));
+const isDone=e=>S.done[e.id]!=null;
+const pool=()=>ALL.filter(isDone).flatMap(items);
+const prog=list=>{const d=list.filter(isDone).length;return {d,n:list.length,c:d===list.length?'full':d?'part':''}};
+const badge=()=>{$('#poolb').textContent=pool().length};
+function setLang(l){S.lang=l;document.documentElement.dataset.lang=l;['tr','en'].forEach(k=>$('#lg-'+k).setAttribute('aria-pressed',String(k===l)));save()}
+
+/* ---------- SCHEDE (esercizi in pagina) ---------- */
+const SH={};
+let SEQ=0;
+function sheet(refs,o){
+  const sid='s'+(SEQ++);
+  SH[sid]={refs,st:refs.map(()=>null),ord:{},m:{},o};
+  const hasFill=refs.some(r=>r.e.type==='fill');
+  const head=o.e?(()=>{const c=ins(o.e.c);return `<div class="sh-top"><div><div class="sh-n">Esercizio ${o.e.no} · ${TYPE[o.e.type]}</div><h3 class="sh-t">${esc(o.e.t)}</h3></div><span class="score" id="${sid}-sc">0 / ${refs.length}</span></div><p class="cons">${esc(c[0])} ${glossBtn(c[1],c[2])}`})()
+   :`<div class="sh-top"><div><div class="sh-n">${esc(o.kick)}</div><h3 class="sh-t">${esc(o.title)}</h3></div><span class="score" id="${sid}-sc">0 / ${refs.length}</span></div>`;
+  return `<section class="sheet" id="${sid}"><header>${head}</header><ol class="its">${refs.map((r,k)=>item(sid,k,r,!o.e)).join('')}</ol>
+  <footer>${hasFill?`<div class="acc" aria-label="Lettere accentate">${['à','è','é','ì','ò','ù'].map(c=>`<button data-acc="${c}" aria-label="${c}">${c}</button>`).join('')}</div>`:''}
+  <div class="row">${refs.some(r=>r.e.type==='fill'||r.e.type==='order')?`<button class="btn sm" data-chkall="${sid}">Controlla tutto</button>`:''}<button class="btn sm ghost" data-redo="${sid}">${o.e?'Ricomincia':'Nuove domande'}</button></div>
+  <div class="res" id="${sid}-res"></div></footer></section>`;
+}
+function blank(p){return X(p).replace(/___/g,'<span class="bl">&nbsp;</span>')}
+function item(sid,k,r,mixed){
+  const e=r.e,d=r.i<0?e.it:e.it[r.i],a=`data-s="${sid}" data-k="${k}"`;
+  let h=`<li class="it" id="${sid}-${k}">`;
+  if(mixed){const c=ins(e.c);h+=`<p class="ic">${esc(e.own.t)} · ${esc(c[0])}</p>`}
+  if(e.type==='mc'){
+    const o=d[1].split('|');
+    const dt=e.own.espr?dlgTxt(d[0]):'';
+    h+=`<p class="q">${blank(d[0])} ${dt?spk(dt):''}</p><div class="opts">${shuf(o).map(t=>`<button class="opt" ${a} data-o="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+  }else if(e.type==='listen'){
+    const o=d[1].split('|');
+    h+=`<p class="q">${spk(d[0],'spk',' Ascolta')} <button class="lnk" data-rev="${sid}-${k}">Mostra il testo</button></p><p class="said" id="${sid}-${k}-t" hidden>${esc(d[0])}</p><div class="opts">${shuf(o).map(t=>`<button class="opt" ${a} data-o="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+  }else if(e.type==='fill'){
+    const [x,y]=d[0].split('___');
+    h+=`<p class="q">${X(x)}<input class="fi" id="${sid}-${k}-i" ${a} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Risposta">${X(y||'')}</p>`;
+  }else if(e.type==='order'){
+    const toks=d[1].replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean);
+    const dis=(d[2]||'').split(/\s+/).filter(Boolean);
+    const f=toks[0];const words=[NAMES.has(f)?f:f.charAt(0).toLowerCase()+f.slice(1),...toks.slice(1),...dis];
+    SH[sid].ord[k]={words,toks:toks.map(t=>t.toLowerCase()),pick:[]};
+    h+=`<p class="q src">${X(d[0])}</p><div class="ans" id="${sid}-${k}-a" aria-label="La tua frase"></div><div class="bank">${shuf(words.map((t,i)=>({t,i}))).map(o=>`<button class="tile" ${a} data-t="${o.i}">${esc(o.t)}</button>`).join('')}</div>
+    <div class="row"><button class="btn sm alt" ${a} data-chk>Controlla</button><button class="lnk" ${a} data-clr>Cancella</button></div>`;
+  }else if(e.type==='err'){
+    const toks=d[0].split(' ');
+    h+=`<div class="sent q" style="font-size:inherit">${toks.map((t,i)=>/^[–—-]$/.test(t)?`<span class="p">${t}</span>`:`<button class="wd" ${a} data-w="${i}">${esc(t.replace(/\*/g,''))}</button>`).join('')}</div>`;
+  }else if(e.type==='match'){
+    SH[sid].m[k]={sel:null,miss:0,left:d.length};
+    h+=`<div class="mgrid"><div class="mcol">${d.map((p,i)=>`<button class="mt" ${a} data-ml="${i}">${X(p[0])}</button>`).join('')}</div><div class="mcol">${shuf(d.map((p,i)=>({t:p[1],i}))).map(o=>`<button class="mt" ${a} data-mr="${o.i}">${X(o.t)}</button>`).join('')}</div></div>`;
+  }
+  return h+`<div class="fx" id="${sid}-${k}-f" aria-live="polite"></div></li>`;
+}
+function norm(s){return s.trim().toLowerCase().replace(/[’`´ʼ]/g,"'").replace(/\s+/g,' ').replace(/\s*([.,!?])\s*$/,'')}
+function strip(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function mark(sid,k,ok,right,hint,note){
+  const S2=SH[sid];if(S2.st[k]!==null)return;S2.st[k]=ok;
+  const f=$(`#${sid}-${k}-f`);f.className='fx '+(ok?'ok':'no');
+  f.innerHTML=`<b>${ok?'Esatto!':note||'Risposta giusta:'}</b>${ok?'':esc(right)}${hint?`<span class="x">${X(hint)}</span>`:''}`;
+  const n=S2.st.filter(v=>v).length,a=S2.st.filter(v=>v!==null).length;
+  $(`#${sid}-sc`).textContent=`${n} / ${S2.refs.length}`;
+  if(a===S2.refs.length)finish(sid);
+}
+function finish(sid){
+  const S2=SH[sid],n=S2.st.filter(v=>v).length,tot=S2.refs.length,pct=Math.round(n/tot*100);let extra='';
+  if(S2.o.e){const e=S2.o.e,first=!isDone(e);S.done[e.id]=Math.max(S.done[e.id]||0,pct);if(first)extra=` · +${items(e).length} domande nel ripasso`}
+  if(S2.o.kind==='rip')S.rip++;
+  save();badge();
+  const msg=pct===100?'Perfetto!':pct>=80?'Bravissimo!':pct>=50?'Bene, ancora un po\'!':'Coraggio, riprova!';
+  $(`#${sid}-res`).innerHTML=`${pct===100?art('gelato'):''}${msg} ${n} / ${tot} (${pct}%)${extra}`;
+}
+function check(sid,k){
+  const S2=SH[sid];if(S2.st[k]!==null)return;const r=S2.refs[k],e=r.e,d=e.it[r.i];
+  if(e.type==='fill'){
+    const inp=$(`#${sid}-${k}-i`),v=inp.value;if(!v.trim())return;
+    const ans=d[1].split('|'),n=norm(v),ok=ans.some(x=>norm(x)===n);
+    inp.disabled=true;inp.classList.add(ok?'ok-b':'no-b');
+    const near=!ok&&ans.some(x=>strip(norm(x))===strip(n));
+    mark(sid,k,ok,ans[0],d[2],near?'Quasi! Attenzione all\'accento:':null);
+  }else if(e.type==='order'){
+    const o=S2.ord[k];if(!o.pick.length)return;
+    const got=o.pick.map(i=>o.words[i].toLowerCase()).join(' '),ok=got===o.toks.join(' ');
+    document.querySelectorAll(`#${sid}-${k} .tile, #${sid}-${k} [data-chk], #${sid}-${k} [data-clr]`).forEach(b=>b.disabled=true);
+    $(`#${sid}-${k}-a`).classList.add(ok?'ok-b':'no-b');
+    mark(sid,k,ok,d[1],d[3]);
+  }
+}
+function drawAns(sid,k){
+  const o=SH[sid].ord[k];
+  $(`#${sid}-${k}-a`).innerHTML=o.pick.map((i,j)=>`<button class="tile" data-s="${sid}" data-k="${k}" data-u="${j}">${esc(o.words[i])}</button>`).join('');
+  document.querySelectorAll(`#${sid}-${k} .bank .tile`).forEach(b=>b.classList.toggle('used',o.pick.includes(+b.dataset.t)));
+}
+let PL=null;
+function play(h,btn){try{if(PL){PL.pause();PL=null}const a=new Audio('audio/'+h+'.mp3');PL=a;btn&&btn.classList.add('on');a.onended=a.onpause=()=>btn&&btn.classList.remove('on');a.play().catch(()=>fail(btn))}catch(e){fail(btn)}}
+function fail(btn){if(!btn)return;btn.classList.remove('on');const it=btn.closest('.it');const t=it&&it.querySelector('.said');if(t)t.hidden=false;btn.title='Audio non disponibile'}
+const aud=t=>{const h=fnv(t.trim());return AUD.has(h)?h:''};
+const spk=(t,cls='spk mini',label='')=>{const h=aud(t);return h?`<button class="${cls}" data-aud="${h}" aria-label="Ascolta">${SPK}${label}</button>`:''};
+
+/* ---------- PAGINE ---------- */
+function pGrammatica(){
+  let h=`<div class="stats"><span><b>${ALL.filter(isDone).length}</b> / ${ALL.length} esercizi completati</span><span><b>${pool().length}</b> domande nel ripasso</span></div>
+  <p class="lead">Gli argomenti seguono un ordine: ogni passo usa il passo prima. In ogni pagina trovi la spiegazione e, subito sotto, gli esercizi. <span class="star">★</span> = errore frequente.</p>
+  <p class="gl-line">${two('Konular sırayla ilerler; her sayfada anlatım ve hemen altında alıştırmalar var. ★ = sık yapılan hata.','Topics build on each other; each page has the explanation with the exercises right below it. ★ = common mistake.')}</p>`;
+  for(const g of Object.keys(GR)){
+    const ls=L.filter(l=>l.grp===g);
+    h+=`<div class="grp">${art(GR[g][1],GR[g][0])}<div><h2>${esc(GR[g][0])}</h2><small>${T(GR[g][2])} · ${ls.length>1?'argomenti '+ls[0].n+'–'+ls[ls.length-1].n:'argomento '+ls[0].n}</small></div></div><div class="cards">`;
+    h+=ls.map(l=>{const p=prog(l.ex);return `<a class="lc ${p.c}" href="#${l.id}"><span class="num">${l.n}</span><span><b>${esc(l.t)}${l.star?' <span class="star">★</span>':''}</b><small>${T(l.s)}</small></span><span class="lp">${p.d}/${p.n}</span></a>`}).join('')+`</div>`;
+  }
+  return h;
+}
+function pLesson(l){
+  const i=L.indexOf(l),pr=L[i-1],nx=L[i+1],u=UID[l.u];
+  return `<a class="back" href="#grammatica">← Tutti gli argomenti</a>
+  <div class="hero"><div><div class="kick">Argomento ${l.n} · ${esc(GR[l.grp][0])} · ${l.lvl}</div><h2>${esc(l.t)}</h2><p class="lead">${T(l.s)}</p></div>${art(GR[l.grp][1])}</div>
+  <div class="chips"><a class="chip" href="#${l.id}-docente">Vista insegnante · scheda e soluzioni</a></div>
+  <h3 class="sec">Spiegazione</h3>
+  <div class="theory">${two(l.th.tr,l.th.en,'div')}</div>
+  <h3 class="sec">Esercizi</h3>
+  ${l.ex.map(e=>sheet(items(e),{e,kind:'ex'})).join('')}
+  <div class="chips" style="margin-top:22px"><a class="chip" href="#${u.id}">Compito collegato: ${esc(u.t)}</a></div>
+  <div class="pn">${pr?`<a class="btn ghost" href="#${pr.id}">← ${pr.n}. ${esc(pr.t)}</a>`:'<span></span>'}${nx?`<a class="btn ghost" href="#${nx.id}">${nx.n}. ${esc(nx.t)} →</a>`:''}</div>`;
+}
+function pLivelli(){
+  let h=`<p class="lead">Il livello A1 del Quadro europeo è diviso in due tappe. Per ogni tappa trovi che cosa sai fare, la grammatica che serve e un test.</p><p class="gl-line">${two('A1 iki basamağa ayrıldı: her basamakta hedefler, gerekli gramer ve bir seviye testi var.','A1 is split into two steps: each has can-do goals, the grammar you need and a level test.')}</p>`;
+  for(const v of LV){
+    const ex=ALL.filter(e=>e.lvl===v.id),p=prog(ex),pc=Math.round(p.d/p.n*100);
+    h+=`<section class="lvl"><h2>${v.t}</h2><div class="sub">${esc(v.s)}</div><p class="gl-line">${T(v.g)}</p>
+    <div class="row" style="margin:12px 0;max-width:560px"><div class="bar" style="flex:1"><i style="width:${pc}%"></i></div><span>${pc}% · ${p.d}/${p.n}</span></div>
+    <h3 class="sec">So…</h3><div class="can">${U.filter(u=>u.lvl===v.id).map(u=>{const q=prog(u.ex);return `<a class="cd ${q.c==='full'?'ok':''}" href="#${u.id}">${art(u.art)}<span>${esc(u.can[0])}<small>${two(esc(u.can[1]),esc(u.can[2]))}</small></span><span class="${q.c==='full'?'tick':'lp'}">${q.c==='full'?'✓':q.d+'/'+q.n}</span></a>`}).join('')}</div>
+    <h3 class="sec">Grammatica</h3><div class="chips">${L.filter(l=>l.lvl===v.id).map(l=>`<a class="chip ${prog(l.ex).c==='full'?'on':''}" href="#${l.id}">${l.n} · ${esc(l.t)}</a>`).join('')}</div>
+    <div class="row" style="margin-top:18px"><a class="btn" href="#${v.slug}">Test di livello ${v.t} · 15 domande</a></div></section>`;
+  }
+  return h;
+}
+function pTest(v){
+  const refs=shuf(ALL.filter(e=>e.lvl===v.id).flatMap(items)).slice(0,15);
+  return `<a class="back" href="#livelli">← Livelli</a><div class="hero"><div><div class="kick">Test di livello</div><h2>${v.t}: ${esc(v.s)}</h2><p class="gl-line">${two('Seviyenin bütün alıştırmalarından rastgele 15 soru.','15 random questions from all the exercises of this level.')}</p></div>${art('gelato')}</div>
+  ${sheet(refs,{kind:'test',kick:'Test '+v.t,title:'15 domande',lvl:v.id})}`;
+}
+function pCompiti(){
+  return `<p class="lead">Ogni unità parte da una situazione reale: prima le espressioni utili, poi gli esercizi, alla fine scrivi tu il compito e lo confronti con un esempio.</p><p class="gl-line">${two('Her ünite gerçek bir durumla başlar: önce faydalı ifadeler, sonra alıştırmalar, en sonunda görevi sen yazar ve örnekle karşılaştırırsın.','Each unit starts from a real situation: useful expressions first, then exercises, and finally you write the task and compare it with a model.')}</p>
+  <div class="cards" style="margin-top:18px">${U.map((u,i)=>{const p=prog(u.ex);return `<a class="lc uc ${p.c}" href="#${u.id}">${art(u.art)}<span><b>${i}. ${esc(u.t)}</b><small>${T(u.s)} · ${u.lvl}</small></span><span class="lp">${p.d}/${p.n}</span></a>`}).join('')}</div>`;
+}
+function pUnit(u){
+  const i=U.indexOf(u);
+  return `<a class="back" href="#compiti">← Tutte le unità</a>
+  <div class="hero"><div><div class="kick">Unità ${i} · ${u.lvl}</div><h2>${esc(u.t)}</h2><p class="lead">${esc(u.can[0])}</p><p class="gl-line">${two(esc(u.can[1]),esc(u.can[2]))}</p></div>${art(u.art)}</div>
+  <div class="chips"><a class="chip" href="#${u.id}-docente">Vista insegnante · scheda e soluzioni</a></div>
+  <div class="box"><h3>Il compito</h3><p>${esc(u.task[0])} ${glossBtn(u.task[1],u.task[2])}<ol>${u.steps.map(s=>`<li>${esc(s[0])}<div class="gl-line">${two(esc(s[1]),esc(s[2]))}</div></li>`).join('')}</ol></div>
+  <h3 class="sec">Espressioni utili</h3>
+  <ul class="espr" style="max-width:760px">${u.espr.map(x=>`<li><b>${esc(x[0])} ${spk(espTxt(x[0]))}</b><span>${X(x[1])}</span></li>`).join('')}</ul>
+  ${u.note?`<p class="gl-line" style="max-width:760px">${T(u.note)}</p>`:''}
+  <h3 class="sec">Esercizi</h3>
+  ${u.ex.map(e=>sheet(items(e),{e,kind:'ex'})).join('')}
+  <div class="box"><h3>Il tuo testo</h3><p>Adesso scrivi il compito. La bozza resta in questo browser.</p>
+  <textarea id="nt-${u.id}" data-note="${u.id}" placeholder="Scrivi qui…">${esc(S.notes[u.id]||'')}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-model="${u.id}">Mostra un esempio</button></div><div id="md-${u.id}"></div></div>
+  <h3 class="sec">Grammatica collegata</h3>
+  <div class="chips">${u.g.map(id=>{const l=LID[id];return `<a class="chip ${prog(l.ex).c==='full'?'on':''}" href="#${l.id}">${l.n} · ${esc(l.t)}</a>`}).join('')}</div>
+  <div class="pn">${U[i-1]?`<a class="btn ghost" href="#${U[i-1].id}">← ${esc(U[i-1].t)}</a>`:'<span></span>'}${U[i+1]?`<a class="btn ghost" href="#${U[i+1].id}">${esc(U[i+1].t)} →</a>`:''}</div>`;
+}
+function pRipasso(){
+  const p=pool(),n=ALL.filter(isDone).length;
+  const intro=`<p class="gl-line">${two('Bitirdiğin her alıştırmanın soruları buraya eklenir; ne kadar çok alıştırma bitirirsen tekrar havuzu o kadar büyür.','The questions of every exercise you complete are added here; the more you complete, the bigger the review pool.')}</p>`;
+  if(!p.length)return `<div class="empty">${art('moka')}<h2 class="serif" style="font-size:32px;margin-top:10px">Il ripasso è ancora vuoto</h2><p class="lead" style="margin-inline:auto">Completa un esercizio: le sue domande arrivano qui.</p>${intro}<div class="row" style="justify-content:center;margin-top:14px"><a class="btn" href="#g1">Comincia dall'argomento 1</a></div></div>`;
+  return `<div class="hero"><div><div class="kick">Ripasso</div><h2>${p.length} domande</h2><p class="lead">Da ${n} esercizi completati. Ogni giro prende 12 domande a caso.</p>${intro}</div>${art('gelato')}</div>
+  ${sheet(shuf(p).slice(0,12),{kind:'rip',kick:'Ripasso misto',title:S.rip+' giri completati'})}`;
+}
+
+/* ---------- VISTA INSEGNANTE ---------- */
+function seeded(arr,seed){let h=parseInt(fnv(seed),36)||1;const a=arr.slice();for(let i=a.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const LET='abcdefghij';
+const wbl=p=>X(p).replace(/___/g,'<span class="ws-bl"></span>');
+function wsEx(e){
+  const PAP={order:["Traduci: scrivi la frase con le parole date.","Çevir: verilen kelimelerle cümleyi yaz.","Translate: write the sentence using the words given."],err:["Trova l'errore e scrivi la forma giusta.","Hatayı bul ve doğrusunu yaz.","Find the mistake and write the correct form."],match:["Abbina le coppie.","Çiftleri eşleştir.","Match the pairs."],listen:["Ascolta l'insegnante e scegli.","Öğretmeni dinle ve seç.","Listen to the teacher and choose."]};
+  const c=PAP[e.type]||ins(e.c);let body='',key=[];
+  if(e.type==='match'){const R=seeded(e.it.map((p,i)=>({t:p[1],i})),e.id);
+    body=`<div class="ws-m"><ol>${e.it.map(p=>`<li>${X(p[0])}</li>`).join('')}</ol><ol type="a">${R.map(o=>`<li>${X(o.t)}</li>`).join('')}</ol></div>`;
+    key=e.it.map((p,i)=>`${i+1}–${LET[R.findIndex(o=>o.i===i)]}`);
+  }else{
+    body='<ol class="ws-it">'+e.it.map((d,k)=>{
+      if(e.type==='mc'||e.type==='listen'){const o=d[1].split('|'),cor=o[0],O=seeded(o,e.id+k);key.push(`${k+1}. ${LET[O.indexOf(cor)]}) ${e.type==='listen'?'«'+esc(d[0])+'» → ':''}${esc(cor)}`);
+        return `<li>${e.type==='listen'?'<span class="ws-note">(ascolto)</span>':wbl(d[0])}<div class="ws-o">${O.map((x,j)=>`<span>${LET[j]}) ${esc(x)}</span>`).join('')}</div></li>`}
+      if(e.type==='fill'){key.push(`${k+1}. ${esc(d[1].split('|')[0])}`);return `<li>${wbl(d[0])}</li>`}
+      if(e.type==='order'){const toks=d[1].replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean),dis=(d[2]||'').split(/\s+/).filter(Boolean);const f=toks[0];const w=seeded([NAMES.has(f)?f:f.charAt(0).toLowerCase()+f.slice(1),...toks.slice(1),...dis],e.id+k);key.push(`${k+1}. ${esc(d[1])}`);
+        return `<li>${X(d[0])}<div class="ws-o">${w.map(x=>`<span>${esc(x)}</span>`).join('<span class="sl">/</span>')}</div></li>`}
+      if(e.type==='err'){const t=d[0].split(' '),bi=t.findIndex(x=>x.includes('*')),bad=t[bi].replace(/\*/g,'').replace(/[.,!?]+$/,'');key.push(`${k+1}. ${esc(bad)} → ${d[1]===''?'(togliere)':esc(d[1])}`);return `<li>${esc(d[0].replace(/\*/g,''))}</li>`}
+    }).join('')+'</ol>';
+  }
+  return `<section class="ws-ex"><h4>Esercizio ${e.no} · ${esc(e.t)}</h4><p class="ws-c">${esc(c[0])} <span class="ws-g">(${two(esc(c[1]),esc(c[2]))})</span></p>${e.type==='listen'?`<p class="ws-g key">${two('Öğretmen çözümlerdeki metinleri sesli okur.','The teacher reads the texts in the key aloud.')}</p>`:''}${body}<div class="key"><b>Soluzioni:</b> ${key.join(' · ')}</div></section>`;
+}
+function pDoc(o){
+  const isL=!!LID[o.id];
+  const top=isL?`Argomento ${o.n} · ${esc(o.t)}`:`Unità ${U.indexOf(o)} · ${esc(o.t)}`;
+  const th=isL?`<div class="ws-th theory">${two(o.th.tr,o.th.en,'div')}</div>`
+   :`<div class="ws-th"><p><b>Il compito:</b> ${esc(o.task[0])}</p><ol>${o.steps.map(s=>`<li>${esc(s[0])}</li>`).join('')}</ol><p><b>Espressioni utili</b></p><ul>${o.espr.map(x=>`<li>${esc(x[0])} <span class="ws-g">(${X(x[1])})</span></li>`).join('')}</ul></div>`;
+  const k=S.ws_k!==false,t=!!S.ws_t;
+  return `<div class="noprint"><a class="back" href="#${o.id}">← Torna alla pagina</a>
+  <div class="hero"><div><div class="kick">Vista insegnante</div><h2>${top}</h2><p class="gl-line">${two('Yazdırılabilir çalışma kâğıdı. Yazdırmak için tarayıcı menüsündeki Yazdır komutunu kullan ya da metni kopyalayıp Word / Docs\'a yapıştır.','Printable worksheet. To print, use Print in your browser menu, or copy the text and paste it into Word / Docs.')}</p></div>${art(isL?GR[o.grp][1]:o.art)}</div>
+  <div class="row" style="margin:14px 0"><label class="tg"><input type="checkbox" id="opt-k" data-wsopt="k" ${k?'checked':''}> Soluzioni</label><label class="tg"><input type="checkbox" id="opt-t" data-wsopt="t" ${t?'checked':''}> ${isL?'Spiegazione':'Compito ed espressioni'}</label><button class="btn sm alt" data-copyws>Copia il testo</button></div></div>
+  <article id="ws" class="ws ${k?'k':''} ${t?'t':''}"><h2>${top}</h2><p class="ws-name">Nome e cognome: ____________________ &nbsp; Data: ____________</p>${th}${o.ex.map(wsEx).join('')}${!isL?`<div class="key"><b>Esempio di testo:</b> ${esc(o.model).replace(/\n/g,' ')}</div>`:''}</article>`;
+}
+
+/* ---------- ROUTER ---------- */
+function route(){
+  const h=location.hash.slice(1)||'grammatica';
+  for(const k in SH)delete SH[k];
+  let layer='grammatica',html;
+  const dm=h.match(/^(.+)-docente$/);
+  if(dm&&(LID[dm[1]]||UID[dm[1]])){const o=LID[dm[1]]||UID[dm[1]];html=pDoc(o);layer=LID[dm[1]]?'grammatica':'compiti'}
+  else if(LID[h]){html=pLesson(LID[h]);layer='grammatica'}
+  else if(UID[h]){html=pUnit(UID[h]);layer='compiti'}
+  else if(h==='livelli'){html=pLivelli();layer='livelli'}
+  else if(h==='compiti'){html=pCompiti();layer='compiti'}
+  else if(h==='ripasso'){html=pRipasso();layer='ripasso'}
+  else if(LV.find(v=>v.slug===h)){html=pTest(LV.find(v=>v.slug===h));layer='livelli'}
+  else html=pGrammatica();
+  app.innerHTML=html;
+  ['grammatica','livelli','compiti','ripasso'].forEach(k=>{const a=$('#t-'+k);if(k===layer)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  badge();window.scrollTo(0,0);
+}
+
+/* ---------- EVENTI ---------- */
+let lastFi=null;
+document.addEventListener('focusin',ev=>{if(ev.target.classList?.contains('fi'))lastFi=ev.target});
+app.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.note){S.notes[t.dataset.note]=t.value;save()}});
+app.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.wsopt){$('#ws').classList.toggle(t.dataset.wsopt,t.checked);S['ws_'+t.dataset.wsopt]=t.checked;save()}});
+app.addEventListener('keydown',ev=>{const t=ev.target;if(ev.key==='Enter'&&t.classList.contains('fi')){ev.preventDefault();check(t.dataset.s,+t.dataset.k);const nx=t.closest('.it')?.nextElementSibling?.querySelector('.fi');if(nx)nx.focus()}});
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.lang){setLang(D.lang);return}
+  if(D.gl!=null){const g=b.parentElement.nextElementSibling;g.hidden=!g.hidden;b.setAttribute('aria-expanded',String(!g.hidden));return}
+  if(D.aud){play(D.aud,b);return}
+  if(D.wsopt!=null){return}
+  if(D.copyws!=null){const t=$('#ws').innerText;try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiato!'},()=>{b.textContent='Copia non riuscita'})}catch(e){b.textContent='Copia non riuscita'}return}
+  if(D.rev){const t=document.getElementById(D.rev+'-t');if(t)t.hidden=false;b.remove();return}
+  if(D.model){const u=UID[D.model],m=$('#md-'+D.model);m.innerHTML=m.innerHTML?'':`<div class="model">${spk(modelTxt(u.model),'spk',' Ascolta')}<p>${esc(u.model).replace(/\n/g,'<br>')}</p></div>`;b.textContent=m.innerHTML?'Nascondi l\'esempio':'Mostra un esempio';return}
+  if(D.acc){const f=lastFi;if(f&&!f.disabled&&document.body.contains(f)){const s=f.selectionStart??f.value.length,e=f.selectionEnd??s;f.value=f.value.slice(0,s)+D.acc+f.value.slice(e);f.focus();f.setSelectionRange(s+1,s+1)}return}
+  if(D.chkall){const s2=SH[D.chkall];s2.refs.forEach((r,k)=>{if(s2.st[k]===null&&(r.e.type==='fill'||r.e.type==='order'))check(D.chkall,k)});return}
+  if(D.redo){const s2=SH[D.redo],old=document.getElementById(D.redo);const o=s2.o;let refs=s2.refs;
+    if(o.kind==='ex')refs=items(o.e);else if(o.kind==='rip')refs=shuf(pool()).slice(0,12);else if(o.kind==='test')refs=shuf(ALL.filter(e=>e.lvl===o.lvl).flatMap(items)).slice(0,15);
+    if(o.kind==='rip')o.title=S.rip+' giri completati';
+    delete SH[D.redo];old.outerHTML=sheet(refs,o);return}
+  const sid=D.s;if(!sid||!SH[sid])return;const k=+D.k,S2=SH[sid],r=S2.refs[k],e=r.e,d=r.i<0?e.it:e.it[r.i];
+  if(S2.st[k]!==null&&D.u==null)return;
+  if(D.o!=null){const cor=d[1].split('|')[0],ok=D.o===cor;
+    document.querySelectorAll(`#${sid}-${k} .opt`).forEach(o=>{o.disabled=true;if(o.dataset.o===cor)o.classList.add('ok-b')});if(!ok)b.classList.add('no-b');
+    const t=document.getElementById(`${sid}-${k}-t`);if(t)t.hidden=false;
+    mark(sid,k,ok,cor,d[2]);return}
+  if(D.chk!=null){check(sid,k);return}
+  if(D.clr!=null){S2.ord[k].pick=[];drawAns(sid,k);return}
+  if(D.t!=null){const o=S2.ord[k],i=+D.t;if(!o.pick.includes(i)){o.pick.push(i);drawAns(sid,k)}return}
+  if(D.u!=null){if(S2.st[k]!==null)return;S2.ord[k].pick.splice(+D.u,1);drawAns(sid,k);return}
+  if(D.w!=null){const toks=d[0].split(' '),bad=toks.findIndex(t=>t.includes('*')),i=+D.w,ok=i===bad;
+    document.querySelectorAll(`#${sid}-${k} .wd`).forEach(w=>{w.disabled=true;if(+w.dataset.w===bad)w.classList.add('ok-b')});if(!ok)b.classList.add('no-b');
+    const w=toks.map(t=>t.replace(/\*/g,'')),fix=d[1],tail=w[bad].match(/[.,!?]+$/);
+    if(fix===''){w.splice(bad,1);if(bad===0&&w[0])w[0]=w[0][0].toUpperCase()+w[0].slice(1)}else w[bad]=fix+(tail?tail[0]:'');
+    const full=w.join(' ');
+    mark(sid,k,ok,full,d[2]);if(ok){$(`#${sid}-${k}-f`).insertAdjacentHTML('beforeend',`<span class="x">${esc(full)}</span>`)}return}
+  if(D.ml!=null){if(b.classList.contains('done'))return;document.querySelectorAll(`#${sid}-${k} [data-ml]`).forEach(o=>o.classList.remove('sel'));b.classList.add('sel');S2.m[k].sel=+D.ml;return}
+  if(D.mr!=null){const m=S2.m[k];if(b.classList.contains('done')||m.sel==null)return;const lb=document.querySelector(`#${sid}-${k} [data-ml="${m.sel}"]`);
+    if(+D.mr===m.sel){[lb,b].forEach(o=>{o.classList.remove('sel');o.classList.add('ok-b','done');o.disabled=true});m.sel=null;m.left--;
+      if(!m.left)mark(sid,k,m.miss===0,'',m.miss?(`{${m.miss} hata; doğru çiftler yeşil.~${m.miss} mistake(s); the correct pairs are in green.}`):'',m.miss?'Completato con errori.':null)}
+    else{m.miss++;b.classList.add('no-b');setTimeout(()=>b.classList.remove('no-b'),500)}return}
+});
+$('#reset').addEventListener('click',ev=>{const b=ev.currentTarget;if(b.dataset.arm){const l=S.lang;S={done:{},notes:{},rip:0,lang:l};save();b.textContent='Azzera i progressi';delete b.dataset.arm;route();return}b.dataset.arm=1;b.textContent='Sei sicuro? Sì, azzera';setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent='Azzera i progressi'}},4000)});
+addEventListener('hashchange',route);
+$('#hdart').innerHTML=art('moka','Moka');
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=dt=>{if(dt&&dt.done)S=Object.assign({done:{},notes:{},rip:0,lang:'tr'},dt);setLang(S.lang||'tr');route()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
