@@ -88,6 +88,8 @@
     background: #c8382a;
     color: #fff;
     font-family: 'Figtree', system-ui, sans-serif;
+    width: 100%;
+    align-self: stretch;
 }
 .page-chrome__flag {
     height: 5px;
