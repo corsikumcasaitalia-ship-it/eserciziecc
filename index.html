@@ -22,13 +22,15 @@
             margin: 32px 0 32px;
         }
         .hero h1 {
-            font-size: 2rem;
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
             color: #2c3e50;
-            margin: 0 0 6px;
+            margin: 0 0 8px;
+            font-family: 'Bodoni Moda', Georgia, serif;
+            font-weight: 700;
         }
         .hero p {
             color: #7f8c8d;
-            font-size: 0.95rem;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
             margin: 0;
         }
         .flag-inline {
@@ -43,7 +45,7 @@
         /* --- CEFR Bölüm Başlığı --- */
         .cefr-section {
             width: 100%;
-            max-width: 500px;
+            max-width: 640px;
             margin: 24px 0 10px;
         }
         .cefr-header {
@@ -56,9 +58,9 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 4px 14px;
+            padding: 5px 16px;
             border-radius: 20px;
-            font-size: 0.82rem;
+            font-size: clamp(0.85rem, 1.8vw, 0.95rem);
             font-weight: 800;
             letter-spacing: 0.5px;
             white-space: nowrap;
@@ -70,7 +72,7 @@
         .cefr-badge.b2 { background: #fce4ec; color: #c62828; border: 1.5px solid #f48fb1; }
 
         .cefr-desc {
-            font-size: 0.78rem;
+            font-size: clamp(0.8rem, 1.6vw, 0.9rem);
             color: #95a5a6;
             font-weight: 600;
             text-transform: uppercase;
@@ -80,23 +82,23 @@
         /* --- Menü Listesi --- */
         .menu-container {
             width: 100%;
-            max-width: 500px;
+            max-width: 640px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
         .menu-btn {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             width: 100%;
-            padding: 13px 16px;
+            padding: clamp(14px, 2.5vw, 18px) clamp(16px, 3vw, 22px);
             background: #fff;
             color: #2c3e50;
             text-decoration: none;
-            border-radius: 12px;
-            font-size: 0.93rem;
+            border-radius: 14px;
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
             font-weight: 600;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
             border: 1.5px solid transparent;
@@ -115,8 +117,8 @@
         .menu-btn.b2:hover, .menu-btn.b2:focus { border-color: #f48fb1; }
 
         .menu-btn .icon {
-            font-size: 1.3rem;
-            width: 28px;
+            font-size: clamp(1.4rem, 3vw, 1.7rem);
+            width: 32px;
             text-align: center;
             flex-shrink: 0;
         }
@@ -128,16 +130,16 @@
         }
         .menu-btn .sublabel {
             display: block;
-            font-size: 0.72rem;
+            font-size: clamp(0.78rem, 1.5vw, 0.88rem);
             font-weight: 400;
             font-family: 'Figtree', system-ui, sans-serif;
             color: #95a5a6;
-            margin-top: 1px;
+            margin-top: 2px;
         }
         .menu-btn .level-dot {
-            font-size: 0.7rem;
+            font-size: clamp(0.72rem, 1.4vw, 0.82rem);
             font-weight: 700;
-            padding: 2px 8px;
+            padding: 3px 10px;
             border-radius: 10px;
             flex-shrink: 0;
         }
