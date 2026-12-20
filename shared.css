@@ -1,7 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap');
+
 /* ===========================================
    SHARED STYLES - İtalyanca Alıştırmalar
    Tüm sayfalarda ortak kullanılan stiller
    =========================================== */
+
+/* --- Global Font (a1_esercizi ile uyumlu) --- */
+body {
+    font-family: 'Figtree', system-ui, sans-serif;
+}
+h1, h2, h3 {
+    font-family: 'Bodoni Moda', Georgia, serif;
+}
 
 /* --- CSS Değişkenleri --- */
 :root {
@@ -83,7 +93,6 @@
 }
 
 /* --- Sayfa Chrome (a1_esercizi tarzı üst başlık) --- */
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap');
 
 .page-chrome {
     background: #c8382a;
@@ -116,11 +125,12 @@
 }
 .page-chrome__back:hover { color: #fff; }
 .page-chrome__title {
-    font-family: 'Bodoni Moda', Georgia, serif;
-    font-size: clamp(22px, 4.5vw, 36px);
-    font-weight: 800;
-    line-height: 1.1;
-    margin: 0;
+    font-family: 'Bodoni Moda', Georgia, serif !important;
+    font-size: clamp(22px, 4.5vw, 36px) !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
+    color: #fff !important;
 }
 .page-chrome__level {
     font-size: 12px;
