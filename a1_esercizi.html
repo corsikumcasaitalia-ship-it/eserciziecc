@@ -210,6 +210,12 @@ textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:
 footer.site{background:var(--g);color:#fff}
 footer.site .wrap{padding-block:22px;font-size:14px;display:grid;gap:8px}
 footer.site button{border:1px solid #ffffff80;background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;justify-self:start}
+.ext-cards{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ext-card{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s;min-width:180px;max-width:360px}
+.ext-card:hover{border-color:var(--r)}
+.ext-card .art{width:48px;height:48px;flex-shrink:0}
+.ext-label{font-weight:600;font-size:15px;flex:1}
+.ext-arr{color:var(--r);font-weight:700;font-size:18px}
 </style>
 <footer class="site">
 <div class="wrap">
@@ -562,7 +568,7 @@ ex:[
 {type:"order",t:"Traduzione",c:"traduci",it:[
 ["{Ben İzmirliyim.~I'm from Izmir.}","Sono di Izmir.","sei"],["{Biz Türk'üz.~We are Turkish.}","Siamo turchi.","sono"],["{Marco yorgun.~Marco is tired.}","Marco è stanco.","e"],["{Siz öğrenci misiniz?~Are you students?}","Siete studenti?","siamo"],["{Onlar evde.~They are at home.}","Sono a casa.","è"]]},
 {type:"mc",t:"Sono, sei, è…",c:"scegli",it:[
-["– Di dove siete?\n– ___ di Bari.","Siamo|Sono|Siete"],["– Sei stanca?\n– No, non ___ stanca.","sono|sei|è"],["– Signora, Lei ___ italiana?","è|sei|siete"],["Io e Marco ___ a casa.","siamo|sono|siete"],["– Dov'è Anna?\n– ___ in ufficio.","È|Sei|Sono"],["Gli studenti ___ bravi.","sono|siamo|è"]]}]},
+["– Di dove siete?\n– ___ di Bari.","Siamo|Sono|Siete"],["– Sei stanca?\n– No, non ___ stanca.","sono|sei|è"],["– Signora, Lei ___ italiana?","è|sei|siete"],["Io e Marco ___ a casa.","siamo|sono|siete"],["– Dov'è Anna?\n– ___ in ufficio.","È|Sei|Sono"],["Gli studenti ___ bravi.","sono|siamo|è"]]}],ext:[{icon:"family",l:"Esserci – C'è / Ci sono",h:"esserci_esercizi.html"}]},
 
 {id:"g9",n:9,grp:"C",lvl:"A1.1",u:"u2",star:1,t:"Avere al presente",s:{tr:"avere (sahip olmak) fiili",en:"The verb avere (to have)"},
 th:{tr:`<table class="tb"><tr><th colspan="2">avere</th></tr><tr><td>io ho</td><td>noi abbiamo</td></tr><tr><td>tu hai</td><td>voi avete</td></tr><tr><td>lui / lei / Lei ha</td><td>loro hanno</td></tr></table>
@@ -593,7 +599,7 @@ ex:[
 {type:"order",t:"Traduzione",c:"traduci",it:[
 ["{Evde iki banyo var.~There are two bathrooms in the house.}","In casa ci sono due bagni.","c'è"],["{Banyo nerede?~Where is the bathroom?}","Dov'è il bagno?","sono"],["{Burada bir bar var.~There's a bar here.}","Qui c'è un bar.","sono"],["{Anahtarlar nerede?~Where are the keys?}","Dove sono le chiavi?","è"]]},
 {type:"fill",t:"C'è o ci sono?",c:["Completa con c'è o ci sono.","c'è ya da ci sono ile tamamla.","Fill in with c'è or ci sono."],it:[
-["In classe ___ venti studenti.","ci sono"],["In frigo non ___ latte.","c'è"],["Qui vicino ___ un parco.","c'è"],["In camera ___ due letti.","ci sono"],["A Roma ___ molti musei.","ci sono"],["___ un problema?","c'è"]]}]},
+["In classe ___ venti studenti.","ci sono"],["In frigo non ___ latte.","c'è"],["Qui vicino ___ un parco.","c'è"],["In camera ___ due letti.","ci sono"],["A Roma ___ molti musei.","ci sono"],["___ un problema?","c'è"]]}],ext:[{icon:"house",l:"C'è o Ci sono? 30 domande",h:"ce_cisono.html"}]},
 
 {id:"g11",n:11,grp:"C",lvl:"A1.1",u:"u1",star:1,t:"Negazione e interrogativi",s:{tr:"Olumsuz cümle ve soru sözcükleri",en:"Negation and question words"},
 th:{tr:`<p><b>Olumsuz:</b> fiilden önce <b>non</b>: <i>Non sono italiano.</i></p>
@@ -628,7 +634,7 @@ ex:[
 {type:"order",t:"Traduzione",c:"traduci",it:[
 ["{Bankada çalışıyorum.~I work in a bank.}","Lavoro in banca.","lavora"],["{Onlar İtalyanca konuşuyor.~They speak Italian.}","Loro parlano italiano.","parla"],["{İzmir'de oturuyoruz.~We live in Izmir.}","Abitiamo a Izmir.","in"],["{Müzik dinliyor musun?~Do you listen to music?}","Ascolti musica?","ascolta"],["{Ne zaman yemek yiyorsunuz?~When do you (all) eat?}","Quando mangiate?","mangiamo"]]},
 {type:"mc",t:"La forma giusta",c:"scegli",it:[
-["Noi ___ . (parlare)","parliamo|parlamo|parliano"],["Loro ___ . (lavorare)","lavorano|lavoranno|lavorono"],["Tu ___ . (studiare)","studi|studii|studia"],["Voi ___ . (giocare)","giocate|giochate|giocano"],["Io ___ . (cercare)","cerco|cercho|cerca"],["Lei ___ . (pagare)","paga|pagha|paghe"]]}]}
+["Noi ___ . (parlare)","parliamo|parlamo|parliano"],["Loro ___ . (lavorare)","lavorano|lavoranno|lavorono"],["Tu ___ . (studiare)","studi|studii|studia"],["Voi ___ . (giocare)","giocate|giochate|giocano"],["Io ___ . (cercare)","cerco|cercho|cerca"],["Lei ___ . (pagare)","paga|pagha|paghe"]]}],ext:[{icon:"clock",l:"Test: Tempo Presente",h:"esercizi2.html"}]}
 ];
 const L2=[
 {id:"g13",n:13,grp:"D",lvl:"A1.1",u:"u5",t:"Presente: -ere, -ire, -isc-",s:{tr:"Şimdiki zaman, -ere ve -ire fiilleri",en:"Present tense: -ere and -ire verbs"},
@@ -642,7 +648,7 @@ ex:[
 {type:"mc",t:"La forma giusta",c:"scegli",it:[
 ["Loro ___ l'italiano. (capire)","capiscono|capono|capiscano"],["Noi ___ alle cinque. (finire)","finiamo|finiscamo|finiscono"],["Voi ___ il film? (vedere)","vedete|vedite|vedono"],["Marco ___ a Napoli. (vivere)","vive|viva|vivi"],["Tu ___ la casa il sabato? (pulire)","pulisci|puli|pulisce"]]},
 {type:"order",t:"Traduzione",c:"traduci",it:[
-["{Bir kitap okuyorum.~I'm reading a book.}","Leggo un libro.","legge"],["{Saat kaçta yola çıkıyorsun?~What time are you leaving?}","A che ora parti?","parte"],["{Anlamıyorum.~I don't understand.}","Non capisco.","capisce"],["{Onlar çok uyuyor.~They sleep a lot.}","Dormono molto.","dormiamo"],["{Pencereyi açıyoruz.~We are opening the window.}","Apriamo la finestra.","aprite"]]}]},
+["{Bir kitap okuyorum.~I'm reading a book.}","Leggo un libro.","legge"],["{Saat kaçta yola çıkıyorsun?~What time are you leaving?}","A che ora parti?","parte"],["{Anlamıyorum.~I don't understand.}","Non capisco.","capisce"],["{Onlar çok uyuyor.~They sleep a lot.}","Dormono molto.","dormiamo"],["{Pencereyi açıyoruz.~We are opening the window.}","Apriamo la finestra.","aprite"]]}],ext:[{icon:"clock",l:"Test: Tempo Presente",h:"esercizi2.html"}]},
 
 {id:"g14",n:14,grp:"D",lvl:"A1.1",u:"u6",t:"Presente: verbi irregolari",s:{tr:"Düzensiz fiiller",en:"Irregular verbs"},
 th:{tr:`<div class="scroll"><table class="tb"><tr><th>fare</th><th>andare</th><th>venire</th><th>stare</th></tr>
@@ -885,7 +891,7 @@ ex:[
 {type:"fill",t:"I participi irregolari",c:["Scrivi il participio passato.","Ortacı yaz.","Write the past participle."],it:[
 ["Ho ___ colazione. (fare)","fatto"],["Hai ___ il film? (vedere)","visto"],["Abbiamo ___ il treno. (prendere)","preso"],["Lei ha ___ il libro. (leggere)","letto"],["Avete ___ la mail? (scrivere)","scritto"],["Ho ___ un caffè. (bere)","bevuto"]]},
 {type:"order",t:"Traduzione",c:"traduci",it:[
-["{Dün akşam bir film izledim.~Last night I watched a film.}","Ieri sera ho visto un film.","sono"],["{Kahvaltı yaptın mı?~Did you have breakfast?}","Hai fatto colazione?","sei"],["{Mektubu yazdık.~We wrote the letter.}","Abbiamo scritto la lettera.","siamo"],["{Marco iki saat çalıştı.~Marco worked for two hours.}","Marco ha lavorato due ore.","è"]]}]},
+["{Dün akşam bir film izledim.~Last night I watched a film.}","Ieri sera ho visto un film.","sono"],["{Kahvaltı yaptın mı?~Did you have breakfast?}","Hai fatto colazione?","sei"],["{Mektubu yazdık.~We wrote the letter.}","Abbiamo scritto la lettera.","siamo"],["{Marco iki saat çalıştı.~Marco worked for two hours.}","Marco ha lavorato due ore.","è"]]}],ext:[{icon:"suitcase",l:"Domande al Passato Prossimo",h:"domande_al_passpross.html"}]},
 
 {id:"g30",n:30,grp:"H",lvl:"A1.2",u:"u11",t:"Passato prossimo con essere",s:{tr:"Geçmiş zaman: essere ile",en:"Past tense with essere"},
 th:{tr:`<p>Hareket ve değişim fiilleri ile dönüşlü fiiller <b>essere</b> alır: <i>andare, venire, arrivare, partire, uscire, entrare, tornare, rimanere, nascere, stare, essere</i>.</p>
@@ -902,7 +908,7 @@ ex:[
 {type:"fill",t:"L'accordo del participio",c:["Scrivi il participio e accordalo con il soggetto.","Ortacı yaz ve özneye uydur.","Write the participle and make it agree with the subject."],it:[
 ["Anna è ___ ieri. (arrivare)","arrivata"],["I ragazzi sono ___ . (uscire)","usciti"],["Le mie amiche sono ___ alla festa. (venire)","venute"],["Marco è ___ a casa. (tornare)","tornato"],["Io (Elif) sono ___ a Izmir. (nascere)","nata"],["Noi (Marco e Luca) siamo ___ a casa. (rimanere)","rimasti"]]},
 {type:"err",t:"Trova l'errore",c:"errore",it:[
-["Ieri *ho* andata al mare.","sono"],["Anna è *arrivato* tardi.","arrivata"],["I ragazzi sono *uscito*.","usciti"],["Marco *è* mangiato una pizza.","ha"],["Le ragazze sono *partiti* ieri.","partite"],["Mi *ho* alzata alle sette.","sono"]]}]},
+["Ieri *ho* andata al mare.","sono"],["Anna è *arrivato* tardi.","arrivata"],["I ragazzi sono *uscito*.","usciti"],["Marco *è* mangiato una pizza.","ha"],["Le ragazze sono *partiti* ieri.","partite"],["Mi *ho* alzata alle sette.","sono"]]}],ext:[{icon:"suitcase",l:"Domande al Passato Prossimo",h:"domande_al_passpross.html"}]},
 
 {id:"g31",n:31,grp:"H",lvl:"A1.2",u:"u9",star:1,t:"Imperativo: tu e Lei",s:{tr:"Emir kipi",en:"The imperative"},
 th:{tr:`<table class="tb"><tr><th></th><th>tu</th><th>Lei</th></tr><tr><td>-are</td><td>gira!</td><td>giri!</td></tr><tr><td>-ere</td><td>prendi!</td><td>prenda!</td></tr><tr><td>-ire</td><td>senti!</td><td>senta!</td></tr><tr><td>olumsuz</td><td>non girare!</td><td>non giri!</td></tr></table>
@@ -999,7 +1005,7 @@ g:["g7","g8","g11"],ex:[
 {type:"mc",t:"Il primo giorno",c:"dialogo",it:[
 ["– Ciao, come ti chiami?","Mi chiamo Elif, e tu?|Sto bene, grazie.|Sono di Izmir."],["– Piacere!","Piacere mio!|Prego!|Buonanotte!"],["– Come stai?","Bene, grazie. E tu?|Ho vent'anni.|Mi chiamo Luca."],["– Buongiorno, signora. Come sta?","Bene, grazie. E Lei?|Ciao! E tu?|Sto bene, e tu?"],["– Arrivederci!","Arrivederci, a domani!|Buongiorno!|Piacere!"],["Entri in un bar alle nove di mattina:","Buongiorno!|Buonasera!|Buonanotte!"]]},
 {type:"match",t:"Le parole dei saluti",c:"abbina",it:[["Ciao","{merhaba / hoşça kal~hi / bye}"],["Buongiorno","{günaydın, iyi günler~good morning}"],["Buonasera","{iyi akşamlar~good evening}"],["Grazie","{teşekkürler~thank you}"],["Prego","{rica ederim~you're welcome}"],["Scusi","{affedersiniz~excuse me (formal)}"]]},
-{type:"order",t:"Frasi utili",c:"traduci",it:[["{Seninle tanıştığıma memnun oldum!~Nice to meet you!}","Piacere di conoscerti!","conoscere"],["{Nasılsınız? (resmi)~How are you? (formal)}","Come sta?","stai"],["{Adın ne?~What's your name?}","Come ti chiami?","si"],["{Ben de iyiyim, teşekkürler.~I'm fine too, thanks.}","Sto bene anch'io, grazie.","sono"]]}]},
+{type:"order",t:"Frasi utili",c:"traduci",it:[["{Seninle tanıştığıma memnun oldum!~Nice to meet you!}","Piacere di conoscerti!","conoscere"],["{Nasılsınız? (resmi)~How are you? (formal)}","Come sta?","stai"],["{Adın ne?~What's your name?}","Come ti chiami?","si"],["{Ben de iyiyim, teşekkürler.~I'm fine too, thanks.}","Sto bene anch'io, grazie.","sono"]]}],ext:[{icon:"ciao",l:"Ciao a tutti! Iniziamo",h:"ciao_a_tutti_iniziamo.html"}]},
 
 {id:"u2",lvl:"A1.1",art:"chef",t:"Persone e professioni",s:{tr:"Milliyet, yaş, meslek",en:"Nationality, age, job"},
 can:["So dire di dove sono, quanti anni ho e che lavoro faccio.","Nereli olduğumu, yaşımı ve mesleğimi söyleyebilirim.","I can say where I'm from, how old I am and what I do."],
@@ -1048,7 +1054,7 @@ g:["g13","g16","g26"],ex:[
 ["– A che ora ti alzi?","Mi alzo alle sette.|Alzo alle sette.|Sono le sette."],["– Cosa fai la mattina?","Faccio colazione e vado al lavoro.|Ho colazione.|Sono colazione."],["– Quando torni a casa?","Verso le sei.|Sei ore.|Alle sei anni."],["– Vai in palestra?","Sì, il martedì e il giovedì.|Sì, al martedi e giovedi.|Sì, in martedì."],["– A che ora vai a letto?","Di solito a mezzanotte.|Di solito alla mezzanotte.|Sono mezzanotte."]]},
 {type:"order",t:"La mattina",c:"traduci",it:[["{Saat yedide uyanırım.~I wake up at seven.}","Mi sveglio alle sette.","sveglia"],["{Duş alır ve giyinirim.~I have a shower and get dressed.}","Faccio la doccia e mi vesto.","ho"],["{Sekiz buçukta evden çıkarım.~I leave home at half past eight.}","Esco di casa alle otto e mezza.","esce"],["{Akşam yemeğini dokuzda yeriz.~We have dinner at nine.}","Ceniamo alle nove.","ceno"]]},
 {type:"mc",t:"Quando?",c:"scegli",it:[
-["La mattina mi sveglio e faccio ___ .","colazione|cena|pranzo"],["A mezzogiorno o all'una ___ .","pranzo|ceno|faccio colazione"],["La sera ___ e guardo la TV.","ceno|pranzo|faccio colazione"],["Prima di uscire mi ___ .","vesto|addormento|sveglio"],["Di notte ___ .","dormo|mi alzo|faccio colazione"]]}]},
+["La mattina mi sveglio e faccio ___ .","colazione|cena|pranzo"],["A mezzogiorno o all'una ___ .","pranzo|ceno|faccio colazione"],["La sera ___ e guardo la TV.","ceno|pranzo|faccio colazione"],["Prima di uscire mi ___ .","vesto|addormento|sveglio"],["Di notte ___ .","dormo|mi alzo|faccio colazione"]]}],ext:[{icon:"clock",l:"La giornata di Luigi",h:"giornata_di_luigi.html"}]},
 
 {id:"u6",lvl:"A1.1",art:"ticket",t:"Tempo libero",s:{tr:"Boş zaman, zevkler, davet",en:"Free time, likes, invitations"},
 can:["So dire che cosa mi piace e accettare o rifiutare un invito.","Neleri sevdiğimi söyleyebilir, bir daveti kabul ya da reddedebilirim.","I can say what I like and accept or decline an invitation."],
@@ -1120,7 +1126,7 @@ g:["g29","g30"],ex:[
 {type:"mc",t:"Com'è andata?",c:"dici",it:[
 ["– Cosa hai fatto sabato?","Sono andata al mare con gli amici.|Ho andata al mare.|Vado al mare ieri."],["– Com'è stato il viaggio?","Bellissimo, grazie!|Bellissima, grazie!|Ho stato bello."],["In albergo vuoi una camera per due persone, per due notti:","Avete una camera doppia per due notti?|Avete due camere per una notte doppia?|C'è una notte doppia?"],["– La colazione è compresa?","Sì, dalle sette alle dieci.|Sì, alle sette a dieci.|Sì, è compresa ieri."],["– Quando sei tornata?","Sono tornata domenica sera.|Ho tornato domenica sera.|Torno domenica scorsa."]]},
 {type:"order",t:"Il weekend",c:"traduci",it:[["{Dün akşam sinemaya gittik.~Last night we went to the cinema.}","Ieri sera siamo andati al cinema.","abbiamo"],["{Cumartesi bir pizza yedim.~On Saturday I ate a pizza.}","Sabato ho mangiato una pizza.","sono"],["{Anna pazar günü evde kaldı.~Anna stayed at home on Sunday.}","Domenica Anna è rimasta a casa.","ha"],["{Güzel bir kitap okudun mu?~Did you read a good book?}","Hai letto un bel libro?","sei"]]},
-{type:"fill",t:"Racconta il weekend",c:["Scrivi il passato prossimo.","Fiili passato prossimo ile yaz.","Write the passato prossimo."],it:[["Sabato (io, Elif) ___ al mercato. (andare)","sono andata"],["___ frutta e verdura. (comprare, io)","ho comprato"],["Poi ___ Giulia. (incontrare, io)","ho incontrato"],["Insieme ___ un caffè. (bere, noi)","abbiamo bevuto"],["Domenica (io, Elif) ___ a casa. (restare)","sono restata"],["La sera ___ un film. (guardare, io)","ho guardato"]]}]}
+{type:"fill",t:"Racconta il weekend",c:["Scrivi il passato prossimo.","Fiili passato prossimo ile yaz.","Write the passato prossimo."],it:[["Sabato (io, Elif) ___ al mercato. (andare)","sono andata"],["___ frutta e verdura. (comprare, io)","ho comprato"],["Poi ___ Giulia. (incontrare, io)","ho incontrato"],["Insieme ___ un caffè. (bere, noi)","abbiamo bevuto"],["Domenica (io, Elif) ___ a casa. (restare)","sono restata"],["La sera ___ un film. (guardare, io)","ho guardato"]]}],ext:[{icon:"ticket",l:"L'Alibi di Luigi",h:"alibi2.html"},{icon:"suitcase",l:"Domande al Passato Prossimo",h:"domande_al_passpross.html"}]}
 ];
 /* SEVİYE KATMANI */
 const LV=[
@@ -1266,6 +1272,7 @@ function pLesson(l){
   <div class="theory">${two(l.th.tr,l.th.en,'div')}</div>
   <h3 class="sec">Esercizi</h3>
   ${l.ex.map(e=>sheet(items(e),{e,kind:'ex'})).join('')}
+  ${l.ext?`<h3 class="sec">Ek Alıştırmalar</h3><div class="ext-cards">${l.ext.map(e=>'<a class="ext-card" href="'+e.h+'">'+art(e.icon)+'<span class="ext-label">'+esc(e.l)+'</span><span class="ext-arr">→</span></a>').join('')}</div>`:''}
   <div class="chips" style="margin-top:22px"><a class="chip" href="#${u.id}">Compito collegato: ${esc(u.t)}</a></div>
   <div class="pn">${pr?`<a class="btn ghost" href="#${pr.id}">← ${pr.n}. ${esc(pr.t)}</a>`:'<span></span>'}${nx?`<a class="btn ghost" href="#${nx.id}">${nx.n}. ${esc(nx.t)} →</a>`:''}</div>`;
 }
@@ -1277,7 +1284,9 @@ function pLivelli(){
     <div class="row" style="margin:12px 0;max-width:560px"><div class="bar" style="flex:1"><i style="width:${pc}%"></i></div><span>${pc}% · ${p.d}/${p.n}</span></div>
     <h3 class="sec">So…</h3><div class="can">${U.filter(u=>u.lvl===v.id).map(u=>{const q=prog(u.ex);return `<a class="cd ${q.c==='full'?'ok':''}" href="#${u.id}">${art(u.art)}<span>${esc(u.can[0])}<small>${two(esc(u.can[1]),esc(u.can[2]))}</small></span><span class="${q.c==='full'?'tick':'lp'}">${q.c==='full'?'✓':q.d+'/'+q.n}</span></a>`}).join('')}</div>
     <h3 class="sec">Grammatica</h3><div class="chips">${L.filter(l=>l.lvl===v.id).map(l=>`<a class="chip ${prog(l.ex).c==='full'?'on':''}" href="#${l.id}">${l.n} · ${esc(l.t)}</a>`).join('')}</div>
-    <div class="row" style="margin-top:18px"><a class="btn" href="#${v.slug}">Test di livello ${v.t} · 15 domande</a></div></section>`;
+    <div class="row" style="margin-top:18px"><a class="btn" href="#${v.slug}">Test di livello ${v.t} · 15 domande</a></div>
+    ${(()=>{const exts=[...L.filter(l=>l.lvl===v.id&&l.ext).flatMap(l=>l.ext),...U.filter(u=>u.lvl===v.id&&u.ext).flatMap(u=>u.ext)].filter((e,i,a)=>a.findIndex(x=>x.h===e.h)===i);return exts.length?'<h3 class="sec">Ek Alıştırmalar</h3><div class="ext-cards">'+exts.map(e=>'<a class="ext-card" href="'+e.h+'">'+art(e.icon)+'<span class="ext-label">'+esc(e.l)+'</span><span class="ext-arr">→</span></a>').join('')+'</div>':''})()}
+    </section>`;
   }
   return h;
 }
@@ -1306,6 +1315,7 @@ function pUnit(u){
   <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-model="${u.id}">Mostra un esempio</button></div><div id="md-${u.id}"></div></div>
   <h3 class="sec">Grammatica collegata</h3>
   <div class="chips">${u.g.map(id=>{const l=LID[id];return `<a class="chip ${prog(l.ex).c==='full'?'on':''}" href="#${l.id}">${l.n} · ${esc(l.t)}</a>`}).join('')}</div>
+  ${u.ext?`<h3 class="sec">Ek Alıştırmalar</h3><div class="ext-cards">${u.ext.map(e=>'<a class="ext-card" href="'+e.h+'">'+art(e.icon)+'<span class="ext-label">'+esc(e.l)+'</span><span class="ext-arr">→</span></a>').join('')}</div>`:''}
   <div class="pn">${U[i-1]?`<a class="btn ghost" href="#${U[i-1].id}">← ${esc(U[i-1].t)}</a>`:'<span></span>'}${U[i+1]?`<a class="btn ghost" href="#${U[i+1].id}">${esc(U[i+1].t)} →</a>`:''}</div>`;
 }
 function pRipasso(){

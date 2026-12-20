@@ -23,8 +23,8 @@
 })();
 
 /* -------------------------------------------------------
-   1. Sayfa Chrome — a1_esercizi tarzı üst başlık
-   index.html ve login.html hariç tüm sayfalara eklenir.
+   1. Otomatik Geri Dönüş Butonu
+   index.html hariç tüm sayfalara otomatik eklenir.
 ------------------------------------------------------- */
 (function injectPageHeader() {
     var path = window.location.pathname;
@@ -32,18 +32,24 @@
         path.endsWith('a1_esercizi.html') ||
         path === '/' || path.endsWith('/')) return;
 
-    // Başlık: <title> etiketinden, " | " veya " – " sonrasını at
     var title = document.title.replace(/\s*[|–—·\-].*$/, '').trim() || 'Alıştırma';
-    // CEFR seviyesi varsa <meta name="cefr"> dan al
     var cefrMeta = document.querySelector('meta[name="cefr"]');
     var level = cefrMeta ? cefrMeta.content : '';
+
+    var parentMeta = document.querySelector('meta[name="parent"]');
+    var backHref = parentMeta ? parentMeta.content : 'index.html';
+    var backLabel = backHref === 'a1_esercizi.html' ? '← A1 Alıştırmalar' : '← Ana Menü';
+
+    var iconMeta = document.querySelector('meta[name="page-icon"]');
+    var icon = iconMeta ? iconMeta.content : '';
 
     var chrome = document.createElement('div');
     chrome.className = 'page-chrome';
     chrome.innerHTML =
         '<div class="page-chrome__flag"></div>' +
         '<div class="page-chrome__inner">' +
-            '<a href="index.html" class="page-chrome__back">← Ana Menü</a>' +
+            '<a href="' + backHref + '" class="page-chrome__back">' + backLabel + '</a>' +
+            (icon ? '<span class="page-chrome__icon" aria-hidden="true">' + icon + '</span>' : '') +
             '<h1 class="page-chrome__title">' + title + '</h1>' +
             (level ? '<span class="page-chrome__level">' + level + '</span>' : '') +
         '</div>';
