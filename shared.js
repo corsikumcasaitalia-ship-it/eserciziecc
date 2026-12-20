@@ -23,21 +23,32 @@
 })();
 
 /* -------------------------------------------------------
-   1. Otomatik Geri Dönüş Butonu
-   index.html hariç tüm sayfalara otomatik eklenir.
+   1. Sayfa Chrome — a1_esercizi tarzı üst başlık
+   index.html ve login.html hariç tüm sayfalara eklenir.
 ------------------------------------------------------- */
-(function injectBackButton() {
-    if (window.location.pathname.endsWith('index.html') ||
-        window.location.pathname === '/' ||
-        window.location.pathname.endsWith('/')) {
-        return;
-    }
-    const btn = document.createElement('a');
-    btn.href        = 'index.html';
-    btn.className   = 'back-btn';
-    btn.textContent = 'Ana Menü';
-    btn.setAttribute('aria-label', 'Ana menüye dön');
-    document.body.prepend(btn);
+(function injectPageHeader() {
+    var path = window.location.pathname;
+    if (path.endsWith('index.html') || path.endsWith('login.html') ||
+        path.endsWith('a1_esercizi.html') ||
+        path === '/' || path.endsWith('/')) return;
+
+    // Başlık: <title> etiketinden, " | " veya " – " sonrasını at
+    var title = document.title.replace(/\s*[|–—·\-].*$/, '').trim() || 'Alıştırma';
+    // CEFR seviyesi varsa <meta name="cefr"> dan al
+    var cefrMeta = document.querySelector('meta[name="cefr"]');
+    var level = cefrMeta ? cefrMeta.content : '';
+
+    var chrome = document.createElement('div');
+    chrome.className = 'page-chrome';
+    chrome.innerHTML =
+        '<div class="page-chrome__flag"></div>' +
+        '<div class="page-chrome__inner">' +
+            '<a href="index.html" class="page-chrome__back">← Ana Menü</a>' +
+            '<h1 class="page-chrome__title">' + title + '</h1>' +
+            (level ? '<span class="page-chrome__level">' + level + '</span>' : '') +
+        '</div>';
+
+    document.body.insertBefore(chrome, document.body.firstChild);
 })();
 
 /* -------------------------------------------------------
