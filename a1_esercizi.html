@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15110e);--ink:light-dark(#1f1a17,#f2ece4);--mut:light-dark(#6b625b,#b3a99f);--line:light-dark(#ebe4dc,#2f2823);--card:light-dark(#fff,#1e1814);--soft:light-dark(#f7f3ee,#201a15);--r:light-dark(#c8382a,#ff7461);--rd:light-dark(#a92e21,#ff9584);--g:light-dark(#2d7a4f,#74c996);--y:#f2c230;--plate:light-dark(#fdeeb5,#e6cf86);--ok:light-dark(#2d7a4f,#74c996);--no:light-dark(#c8382a,#ff7461);--okbg:light-dark(#e6f3ea,#1d3527);--nobg:light-dark(#fbe7e4,#3d211c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#1f1a17;--mut:#6b625b;--line:#ebe4dc;--card:#fff;--soft:#f7f3ee;--r:#c8382a;--rd:#a92e21;--g:#2d7a4f;--y:#f2c230;--plate:#fdeeb5;--ok:#2d7a4f;--no:#c8382a;--okbg:#e6f3ea;--nobg:#fbe7e4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 :root[data-lang=en] .l-tr,:root:not([data-lang=en]) .l-en{display:none}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -29,7 +29,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 </head>
 <body>
 <style>
-header{background:light-dark(#c8382a,#a32d21);color:#fff}
+header{background:#c8382a;color:#fff}
 header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:16px 12px}
 header h1{font-size:clamp(32px,6vw,48px);font-weight:800}
 header h1 a{text-decoration:none}
@@ -166,7 +166,7 @@ textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:
 .sent .p{color:var(--mut)}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .mcol{display:grid;gap:8px;align-content:start}
-.mt.sel{border-color:var(--y);background:light-dark(#fff6d6,#3a3220)}
+.mt.sel{border-color:var(--y);background:#fff6d6}
 .mt.done{opacity:.6}
 .fx:empty{display:none}
 .fx{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:15px}
