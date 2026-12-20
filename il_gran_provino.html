@@ -3,44 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Il Grande Provino - Casting Online</title>
+    <meta name="page-icon" content="🎬">
+    <title>Il Grande Provino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;0,800;1,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
     <style>
-        /* GENEL AYARLAR */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            margin: 0;
-            padding: 10px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
-
-        /* DİL GEÇİŞİ */
+        /* --- Dil geçişi --- */
         html[data-lang=en] .l-tr,
         html:not([data-lang=en]) .l-en { display: none; }
 
+        /* --- Temel --- */
+        body {
+            font-family: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(160deg, #f5f0ff 0%, #fff5f7 60%, #f0f8ff 100%);
+            color: #2c3e50;
+            margin: 0;
+            padding: 0 0 48px;
+        }
+
+        /* --- Dil butonu satırı --- */
+        .lang-row {
+            display: flex;
+            justify-content: center;
+            padding: 14px 16px 4px;
+        }
         .lang-switch {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #d32f2f;
-            color: white;
-            padding: 7px 16px;
+            background: #c8382a;
+            color: #fff;
+            padding: 7px 18px;
             border-radius: 999px;
             font-size: 13px;
-            margin-top: 10px;
+            font-family: 'Figtree', system-ui, sans-serif;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(200,56,42,.25);
         }
         .lang-switch button {
-            border: 1.5px solid rgba(255,255,255,0.6);
+            border: 1.5px solid rgba(255,255,255,.65);
             background: transparent;
-            color: white;
+            color: #fff;
             border-radius: 999px;
             min-width: 38px;
             padding: 3px 10px;
@@ -50,213 +53,280 @@
             transition: background .15s, color .15s;
         }
         .lang-switch button[aria-pressed=true] {
-            background: white;
-            color: #d32f2f;
+            background: #fff;
+            color: #c8382a;
         }
 
-        /* BAŞLIK ALANI */
-        .header-container {
-            width: 100%;
+        /* --- Altyazı --- */
+        .sub-row {
             text-align: center;
-            margin-bottom: 20px;
-            padding: 10px;
-        }
-        .header-image {
-            max-width: 80px;
-            height: auto;
-        }
-        h1 {
-            color: #d32f2f;
-            margin: 10px 0 5px 0;
-            font-size: 2.2em;
-        }
-        .subtitle {
-            font-style: italic;
+            padding: 8px 16px 18px;
+            font-size: 0.95em;
             color: #666;
-            font-size: 1em;
+            font-style: italic;
         }
 
-        /* KUTULAR */
+        /* --- Kapsayıcı --- */
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+        }
         .form-box, .preview-box {
-            flex: 1 1 400px;
+            flex: 1 1 430px;
             width: 100%;
             box-sizing: border-box;
-            border-radius: 12px;
+            border-radius: 18px;
         }
 
-        /* SOL TARAF (FORM) */
+        /* --- Form kutusu --- */
         .form-box {
-            background: white;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border-top: 6px solid #009246;
+            background: #fff;
+            padding: 28px;
+            box-shadow: 0 4px 24px rgba(0,0,0,.07);
+            border-top: 6px solid #2d7a4f;
         }
-
-        .form-group {
-            margin-bottom: 15px;
+        .form-box > h3 {
+            font-family: 'Bodoni Moda', Georgia, serif;
+            font-size: 1.25rem;
+            color: #2c3e50;
+            margin: 0 0 22px;
         }
+        .form-group { margin-bottom: 14px; }
         label {
             display: block;
             margin-bottom: 5px;
-            font-weight: 600;
-            font-size: 0.95em;
+            font-weight: 700;
+            font-size: 0.9em;
             color: #444;
+        }
+        label .hint {
+            font-weight: 400;
+            color: #999;
         }
         input[type="text"], input[type="number"], select {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #eee;
-            border-radius: 8px;
+            padding: 11px 14px;
+            border: 2px solid #eae6f2;
+            border-radius: 10px;
             box-sizing: border-box;
-            font-size: 16px;
-            transition: border-color 0.3s;
+            font-size: 15px;
+            font-family: 'Figtree', system-ui, sans-serif;
+            background: #fafafa;
+            transition: border-color .2s, background .2s;
+            color: #2c3e50;
         }
         input:focus, select:focus {
-            border-color: #009246;
+            border-color: #2d7a4f;
+            background: #fff;
             outline: none;
         }
 
-        /* FOTOĞRAF YÜKLEME */
+        /* --- Fotoğraf yükleme --- */
         .photo-upload-group {
-            background-color: #e8f5e9;
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px dashed #009246;
+            background: #f0f9f4;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px dashed #2d7a4f;
             text-align: center;
+            margin-bottom: 20px;
+        }
+        .photo-upload-group > label {
+            font-weight: 700;
+            color: #2d7a4f;
+            font-size: 0.95em;
+            margin-bottom: 8px;
         }
 
-        /* SAĞ TARAF (ÖNİZLEME) */
+        /* --- Avatar seçici --- */
+        .avatar-or {
+            margin: 12px 0 8px;
+            font-size: 0.82em;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+        .avatar-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .av-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2.5px solid #ddd;
+            cursor: pointer;
+            font-size: 28px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color .15s, transform .12s, box-shadow .15s;
+            padding: 0;
+        }
+        .av-btn:hover  { border-color: #c8382a; transform: scale(1.1); }
+        .av-btn.active { border-color: #c8382a; box-shadow: 0 0 0 3px rgba(200,56,42,.22); }
+
+        /* --- Önizleme kutusu --- */
         .preview-box {
-            background: #fffef0;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border: 3px double #d32f2f;
+            background: #fff;
+            padding: 28px;
+            box-shadow: 0 4px 24px rgba(0,0,0,.09);
+            border: 3px solid #c8382a;
+            border-radius: 18px;
             height: fit-content;
             text-align: center;
         }
-
-        /* PROFİL RESMİ */
-        .profile-pic {
-            width: 140px;
-            height: 140px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #009246;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            margin: 0 auto 15px auto;
-            display: block;
-            background-color: #ddd;
+        .preview-box > h3 {
+            font-family: 'Bodoni Moda', Georgia, serif;
+            font-size: 1.3rem;
+            color: #c8382a;
+            margin: 0 0 14px;
         }
 
+        /* --- Profil fotoğrafı --- */
+        .profile-pic {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #2d7a4f;
+            box-shadow: 0 4px 14px rgba(0,0,0,.12);
+            margin: 0 auto 12px;
+            display: block;
+            background: #eee;
+        }
+
+        /* --- Avatar açıklaması --- */
+        .avatar-desc {
+            background: #f5f0ff;
+            border: 1.5px solid #d4c0f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin: 0 auto 14px;
+            font-size: 0.87em;
+            text-align: left;
+            max-width: 280px;
+            display: none;
+        }
+        .avatar-desc .desc-it {
+            font-style: italic;
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 1em;
+        }
+        .avatar-desc .desc-hint {
+            color: #555;
+        }
+
+        /* --- Metin önizleme --- */
         .preview-text {
-            line-height: 1.6;
-            font-size: 1.1em;
+            line-height: 1.7;
+            font-size: 1.05em;
             text-align: left;
         }
         .highlight {
-            color: #d32f2f;
-            font-weight: bold;
-            border-bottom: 2px dotted #d32f2f;
+            color: #c8382a;
+            font-weight: 700;
+            border-bottom: 2px dotted #c8382a;
         }
 
         .btn-copy {
             width: 100%;
-            padding: 15px;
-            margin-top: 20px;
-            background-color: #d32f2f;
-            color: white;
+            padding: 14px;
+            margin-top: 18px;
+            background: #c8382a;
+            color: #fff;
             border: none;
-            border-radius: 8px;
-            font-size: 1.1em;
-            font-weight: bold;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 700;
+            font-family: 'Figtree', system-ui, sans-serif;
             cursor: pointer;
-            transition: background-color 0.2s;
-            -webkit-appearance: none;
+            transition: background .2s;
         }
-        .btn-copy:hover {
-            background-color: #b71c1c;
-        }
+        .btn-copy:hover { background: #a62d22; }
 
-        /* MOBİL */
-        @media screen and (max-width: 768px) {
+        /* --- Mobil --- */
+        @media (max-width: 768px) {
             .container { flex-direction: column; }
-            .form-box, .preview-box { flex: none; width: 100%; margin-bottom: 20px; }
+            .form-box, .preview-box { flex: none; width: 100%; }
             .preview-box { order: 2; position: static; }
-            h1 { font-size: 1.8em; }
-            .preview-text { font-size: 1em; }
         }
-
-        /* MASAÜSTÜ */
-        @media screen and (min-width: 769px) {
+        @media (min-width: 769px) {
             .preview-box { position: sticky; top: 20px; }
         }
-
     </style>
-    <link rel="stylesheet" href="shared.css">
 </head>
 <body>
 
-    <div class="container">
-        <div class="header-container">
-            <img src="https://cdn-icons-png.flaticon.com/512/3665/3665969.png" alt="Cinema Clapperboard" class="header-image" onerror="this.style.display='none'">
-            <h1>🇮🇹 Il Grande Provino</h1>
-            <p class="subtitle">
-                Completa la scheda per il casting.
-                <span class="l-tr">(Casting formunu doldurun.)</span>
-                <span class="l-en">(Fill in the casting form.)</span>
-            </p>
-            <div class="lang-switch" role="group" aria-label="Açıklama dili">
-                <span>Açıklamalar:</span>
-                <button id="lg-tr" onclick="setLang('tr')" aria-pressed="true">TR</button>
-                <button id="lg-en" onclick="setLang('en')" aria-pressed="false">EN</button>
-            </div>
+    <!-- Dil değiştirici -->
+    <div class="lang-row">
+        <div class="lang-switch" role="group" aria-label="Açıklama dili">
+            <span>Açıklamalar:</span>
+            <button id="lg-tr" onclick="setLang('tr')" aria-pressed="true">TR</button>
+            <button id="lg-en" onclick="setLang('en')" aria-pressed="false">EN</button>
         </div>
+    </div>
+    <p class="sub-row">
+        Completa la scheda per il casting.
+        <span class="l-tr">(Casting formunu doldurun.)</span>
+        <span class="l-en">(Fill in the casting form.)</span>
+    </p>
 
+    <div class="container">
+
+        <!-- SOL: FORM -->
         <div class="form-box">
-            <h3>
-                I Tuoi Dati
-                <span class="l-tr">(Bilgilerin)</span>
-                <span class="l-en">(Your Information)</span>
-            </h3>
+            <h3>I Tuoi Dati <span class="l-tr hint">(Bilgilerin)</span><span class="l-en hint">(Your Information)</span></h3>
 
-            <div class="form-group photo-upload-group">
-                <label for="fotoInput">📸 Carica la tua foto:</label>
+            <!-- Fotoğraf / Avatar -->
+            <div class="photo-upload-group">
+                <label for="fotoInput">📸 Carica la tua foto</label>
                 <input type="file" id="fotoInput" accept="image/*" onchange="caricaFoto(event)">
-                <small style="display:block; margin-top:5px; color:#666;">
+                <small style="display:block;margin-top:5px;color:#666;">
                     <span class="l-tr">(Telefondan resim seç)</span>
                     <span class="l-en">(Choose a photo from your phone)</span>
                 </small>
+                <div class="avatar-or">
+                    <span class="l-tr">ya da bir avatar seç</span>
+                    <span class="l-en">or choose an avatar</span>
+                </div>
+                <div class="avatar-grid" id="avatarGrid"></div>
             </div>
 
             <div class="form-group">
-                <label>Mi chiamo <span class="l-tr">(Adın)</span><span class="l-en">(Your Name)</span>:</label>
+                <label>Mi chiamo <span class="hint l-tr">(Adın)</span><span class="hint l-en">(Your Name)</span>:</label>
                 <input type="text" id="nome" placeholder="Es: Maria" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Sono <span class="l-tr">(Milliyet)</span><span class="l-en">(Nationality)</span>:</label>
+                <label>Sono <span class="hint l-tr">(Milliyet)</span><span class="hint l-en">(Nationality)</span>:</label>
                 <input type="text" id="nazionalita" placeholder="Es: turca / italiano" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Di <span class="l-tr">(Memleket/Şehir)</span><span class="l-en">(Hometown/City)</span>:</label>
+                <label>Di <span class="hint l-tr">(Memleket/Şehir)</span><span class="hint l-en">(Hometown/City)</span>:</label>
                 <input type="text" id="origine" placeholder="Es: Istanbul" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Ma abito e lavoro/studio a <span class="l-tr">(Yaşadığın yer)</span><span class="l-en">(Where you live/work)</span>:</label>
+                <label>Ma abito e lavoro/studio a <span class="hint l-tr">(Yaşadığın yer)</span><span class="hint l-en">(Where you live/work)</span>:</label>
                 <input type="text" id="residenza" placeholder="Es: Roma / in Italia" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Ho ... anni <span class="l-tr">(Yaş)</span><span class="l-en">(Age)</span>:</label>
+                <label>Ho ... anni <span class="hint l-tr">(Yaş)</span><span class="hint l-en">(Age)</span>:</label>
                 <input type="number" id="eta" placeholder="Es: 25" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Sono <span class="l-tr">(Medeni Durum)</span><span class="l-en">(Marital Status)</span>:</label>
+                <label>Sono <span class="hint l-tr">(Medeni Durum)</span><span class="hint l-en">(Marital Status)</span>:</label>
                 <select id="stato" onchange="aggiornaTesto()">
-                    <option value="..." data-tr="Seçiniz" data-en="Choose">Seçiniz</option>
+                    <option value="...">Seçiniz</option>
                     <option value="single">single</option>
                     <option value="sposato">sposato</option>
                     <option value="sposata">sposata</option>
@@ -264,68 +334,62 @@
                     <option value="fidanzata">fidanzata</option>
                 </select>
             </div>
-
             <div class="form-group">
-                <label>Lavoro — Faccio / Sono <span class="l-tr">(Meslek)</span><span class="l-en">(Occupation)</span>:</label>
+                <label>Lavoro — Faccio / Sono <span class="hint l-tr">(Meslek)</span><span class="hint l-en">(Occupation)</span>:</label>
                 <input type="text" id="lavoro" placeholder="Es: l'insegnante / il medico" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Parlo <span class="l-tr">(Diller)</span><span class="l-en">(Languages)</span>:</label>
+                <label>Parlo <span class="hint l-tr">(Diller)</span><span class="hint l-en">(Languages)</span>:</label>
                 <input type="text" id="lingue" placeholder="Es: turco, inglese" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Sono una persona <span class="l-tr">(Karakter)</span><span class="l-en">(Personality)</span>:</label>
+                <label>Sono una persona <span class="hint l-tr">(Karakter)</span><span class="hint l-en">(Personality)</span>:</label>
                 <input type="text" id="carattere" placeholder="Es: socievole, allegra" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Mi piace <span class="l-tr">(Tekil – Sevdiğim)</span><span class="l-en">(Singular – I like)</span>:</label>
+                <label>Mi piace <span class="hint l-tr">(Tekil – Sevdiğim)</span><span class="hint l-en">(Singular – I like)</span>:</label>
                 <input type="text" id="piace" placeholder="Es: la pizza" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Mi piacciono <span class="l-tr">(Çoğul – Sevdiklerim)</span><span class="l-en">(Plural – I like)</span>:</label>
+                <label>Mi piacciono <span class="hint l-tr">(Çoğul – Sevdiklerim)</span><span class="hint l-en">(Plural – I like)</span>:</label>
                 <input type="text" id="piacciono" placeholder="Es: gli animali" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Non mi piace/piacciono <span class="l-tr">(Sevmediklerim)</span><span class="l-en">(I don't like)</span>:</label>
+                <label>Non mi piace/piacciono <span class="hint l-tr">(Sevmediklerim)</span><span class="hint l-en">(I don't like)</span>:</label>
                 <input type="text" id="nonpiace" placeholder="Es: il traffico" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Preferisco <span class="l-tr">(Tercihim)</span><span class="l-en">(I prefer)</span>:</label>
+                <label>Preferisco <span class="hint l-tr">(Tercihim)</span><span class="hint l-en">(I prefer)</span>:</label>
                 <input type="text" id="preferisco" placeholder="Es: stare a casa" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Nel tempo libero <span class="l-tr">(Boş zamanımda)</span><span class="l-en">(In my free time)</span>:</label>
+                <label>Nel tempo libero <span class="hint l-tr">(Boş zamanımda)</span><span class="hint l-en">(In my free time)</span>:</label>
                 <input type="text" id="tempolibero" placeholder="Es: leggo libri" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Il mio colore preferito è <span class="l-tr">(En sevdiğim renk)</span><span class="l-en">(Favourite colour)</span>:</label>
+                <label>Il mio colore preferito è <span class="hint l-tr">(En sevdiğim renk)</span><span class="hint l-en">(Favourite colour)</span>:</label>
                 <input type="text" id="colore" placeholder="Es: il blu" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Attore/Attrice preferito/a <span class="l-tr">(Favori oyuncum)</span><span class="l-en">(Favourite actor/actress)</span>:</label>
+                <label>Attore/Attrice preferito/a <span class="hint l-tr">(Favori oyuncum)</span><span class="hint l-en">(Favourite actor/actress)</span>:</label>
                 <input type="text" id="attore" placeholder="Es: Brad Pitt" oninput="aggiornaTesto()">
             </div>
-
             <div class="form-group">
-                <label>Nel film <span class="l-tr">(Filmde)</span><span class="l-en">(In the film)</span>:</label>
+                <label>Nel film <span class="hint l-tr">(Filmde)</span><span class="hint l-en">(In the film)</span>:</label>
                 <input type="text" id="film" placeholder="Es: Troy" oninput="aggiornaTesto()">
             </div>
         </div>
 
+        <!-- SAĞ: ÖNİZLEME -->
         <div class="preview-box">
-            <h3 style="margin-top:0;">🎬 Scheda del Provino</h3>
-
-            <img id="anteprimaFoto" class="profile-pic" src="https://via.placeholder.com/150?text=Foto" alt="Tua Foto">
-
+            <h3>🎬 Scheda del Provino</h3>
+            <img id="anteprimaFoto" class="profile-pic" src="" alt="Tua Foto"
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22130%22 height=%22130%22%3E%3Ccircle cx=%2265%22 cy=%2265%22 r=%2265%22 fill=%22%23e0e0e0%22/%3E%3Ctext x=%2265%22 y=%2282%22 font-size=%2256%22 text-anchor=%22middle%22%3E👤%3C/text%3E%3C/svg%3E'">
+            <div class="avatar-desc" id="avatarDesc">
+                <div class="desc-it" id="avatarDescIT"></div>
+                <div class="desc-hint l-tr" id="avatarDescTR"></div>
+                <div class="desc-hint l-en" id="avatarDescEN"></div>
+            </div>
             <div id="testoFinale" class="preview-text">
                 Buongiorno a tutti,<br><br>
                 mi chiamo <span class="highlight">...</span>,
@@ -333,116 +397,188 @@
                 di <span class="highlight">...</span>,
                 ma abito e lavoro/studio a <span class="highlight">...</span>.
                 <br><br>
-                Ho <span class="highlight">...</span> anni e sono <span class="highlight">...</span>.
-                <br>
-                Faccio / Sono <span class="highlight">...</span>.
-                <br>
+                Ho <span class="highlight">...</span> anni e sono <span class="highlight">...</span>.<br>
+                Faccio / Sono <span class="highlight">...</span>.<br>
                 Parlo <span class="highlight">...</span>.
                 <br><br>
-                Sono (una persona) <span class="highlight">...</span>.
-                <br>
-                Mi piace <span class="highlight">...</span>.
-                <br>
-                Mi piacciono <span class="highlight">...</span>.
-                <br>
+                Sono (una persona) <span class="highlight">...</span>.<br>
+                Mi piace <span class="highlight">...</span>.<br>
+                Mi piacciono <span class="highlight">...</span>.<br>
                 Non mi piace / piacciono <span class="highlight">...</span>, preferisco <span class="highlight">...</span>.
                 <br><br>
-                Nel tempo libero <span class="highlight">...</span>.
-                <br>
-                Il mio colore preferito è <span class="highlight">...</span>.
-                <br>
+                Nel tempo libero <span class="highlight">...</span>.<br>
+                Il mio colore preferito è <span class="highlight">...</span>.<br>
                 Il mio attore preferito / la mia attrice preferita è <span class="highlight">...</span> nel film <span class="highlight">...</span>.
                 <br><br>
                 <strong>Grazie a tutti e arrivederci!</strong>
             </div>
             <button class="btn-copy" onclick="copiaTesto()">📋 Copia il Testo</button>
         </div>
+
     </div>
 
     <script>
+        /* ---- Avatarlar ---- */
+        const avatars = [
+            {
+                emoji: '👩‍🦰', bg: '#ffe8e8',
+                it: 'Donna, capelli rossi lunghi, occhi verdi, alta e snella.',
+                tr: 'Kadın; uzun kızıl saçlar, yeşil gözler, uzun ve ince.',
+                en: 'Woman; long red hair, green eyes, tall and slim.'
+            },
+            {
+                emoji: '👨‍🦱', bg: '#fff3e0',
+                it: 'Uomo, capelli ricci castani, occhi marroni, atletico e di media statura.',
+                tr: 'Erkek; kıvırcık kahve saçlar, kahverengi gözler, atletik ve orta boylu.',
+                en: 'Man; curly brown hair, brown eyes, athletic and medium height.'
+            },
+            {
+                emoji: '👩‍🦱', bg: '#f8e8ff',
+                it: 'Donna, capelli ricci neri, occhi scuri, di media statura e vivace.',
+                tr: 'Kadın; kıvırcık siyah saçlar, koyu gözler, orta boylu ve canlı.',
+                en: 'Woman; curly black hair, dark eyes, medium height and lively.'
+            },
+            {
+                emoji: '👨‍🦳', bg: '#e8f0ff',
+                it: 'Uomo, capelli grigi corti, occhi azzurri, robusto e distinto.',
+                tr: 'Erkek; kısa gri saçlar, mavi gözler, güçlü ve gösterişli.',
+                en: 'Man; short grey hair, blue eyes, sturdy and distinguished.'
+            },
+            {
+                emoji: '👩', bg: '#e8fff0',
+                it: 'Donna, capelli marroni lisci, occhi castani, giovane e sorridente.',
+                tr: 'Kadın; düz kahve saçlar, kahverengi gözler, genç ve güler yüzlü.',
+                en: 'Woman; straight brown hair, brown eyes, young and smiley.'
+            },
+            {
+                emoji: '👦', bg: '#fffde8',
+                it: 'Ragazzo, capelli biondi lisci, occhi azzurri, alto e magro.',
+                tr: 'Genç erkek; düz sarı saçlar, mavi gözler, uzun ve ince.',
+                en: 'Young man; straight blond hair, blue eyes, tall and thin.'
+            },
+            {
+                emoji: '👧', bg: '#fff0fb',
+                it: 'Ragazza, capelli marroni lunghi, occhi castani, vivace e simpatica.',
+                tr: 'Genç kız; uzun kahve saçlar, kahverengi gözler, canlı ve sempatik.',
+                en: 'Young woman; long brown hair, brown eyes, lively and likeable.'
+            },
+            {
+                emoji: '🧔', bg: '#f0f0f0',
+                it: 'Uomo, capelli neri corti, barba scura, occhi neri, mediterraneo ed elegante.',
+                tr: 'Erkek; kısa siyah saçlar, koyu sakal, siyah gözler, Akdenizli ve şık.',
+                en: 'Man; short black hair, dark beard, black eyes, Mediterranean and elegant.'
+            }
+        ];
+
+        /* Avatar butonlarını oluştur */
+        const grid = document.getElementById('avatarGrid');
+        avatars.forEach(function(av, i) {
+            const btn = document.createElement('button');
+            btn.className = 'av-btn';
+            btn.style.background = av.bg;
+            btn.textContent = av.emoji;
+            btn.title = av.it;
+            btn.setAttribute('aria-label', av.it);
+            btn.onclick = function() { selectAvatar(i, btn); };
+            grid.appendChild(btn);
+        });
+
+        function selectAvatar(idx, btn) {
+            /* Aktif sınıfını taşı */
+            document.querySelectorAll('.av-btn').forEach(function(b){ b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            /* Profil resmini SVG ile oluştur */
+            const av = avatars[idx];
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130">'
+                + '<circle cx="65" cy="65" r="65" fill="' + av.bg + '"/>'
+                + '<text x="65" y="90" font-size="80" text-anchor="middle">' + av.emoji + '</text>'
+                + '</svg>';
+            document.getElementById('anteprimaFoto').src =
+                'data:image/svg+xml,' + encodeURIComponent(svg);
+
+            /* Açıklamayı göster */
+            document.getElementById('avatarDescIT').textContent = av.it;
+            document.getElementById('avatarDescTR').textContent = av.tr;
+            document.getElementById('avatarDescEN').textContent = av.en;
+            document.getElementById('avatarDesc').style.display = 'block';
+        }
+
+        /* ---- Dil geçişi ---- */
         function setLang(l) {
             document.documentElement.dataset.lang = l;
             document.getElementById('lg-tr').setAttribute('aria-pressed', String(l === 'tr'));
             document.getElementById('lg-en').setAttribute('aria-pressed', String(l === 'en'));
-            // Select placeholder metnini güncelle
             const opt = document.querySelector('#stato option[value="..."]');
             if (opt) opt.text = l === 'tr' ? 'Seçiniz' : 'Choose';
         }
 
+        /* ---- Fotoğraf yükleme ---- */
         function caricaFoto(event) {
             const input = event.target;
+            if (!input.files || !input.files[0]) return;
+            /* Avatar aktif seçimini temizle */
+            document.querySelectorAll('.av-btn').forEach(function(b){ b.classList.remove('active'); });
+            document.getElementById('avatarDesc').style.display = 'none';
             const reader = new FileReader();
-            reader.onload = function(){
+            reader.onload = function() {
                 document.getElementById('anteprimaFoto').src = reader.result;
             };
-            if (input.files && input.files[0]) {
-                reader.readAsDataURL(input.files[0]);
-            }
+            reader.readAsDataURL(input.files[0]);
         }
 
+        /* ---- Metin güncelleme ---- */
         function aggiornaTesto() {
-            const veri = {
-                nome:       document.getElementById('nome').value || "...",
-                nazionalita:document.getElementById('nazionalita').value || "...",
-                origine:    document.getElementById('origine').value || "...",
-                residenza:  document.getElementById('residenza').value || "...",
-                eta:        document.getElementById('eta').value || "...",
-                stato:      document.getElementById('stato').value === "..." ? "..." : document.getElementById('stato').value,
-                lavoro:     document.getElementById('lavoro').value || "...",
-                lingue:     document.getElementById('lingue').value || "...",
-                carattere:  document.getElementById('carattere').value || "...",
-                piace:      document.getElementById('piace').value || "...",
-                piacciono:  document.getElementById('piacciono').value || "...",
-                nonpiace:   document.getElementById('nonpiace').value || "...",
-                preferisco: document.getElementById('preferisco').value || "...",
-                tempolibero:document.getElementById('tempolibero').value || "...",
-                colore:     document.getElementById('colore').value || "...",
-                attore:     document.getElementById('attore').value || "...",
-                film:       document.getElementById('film').value || "..."
+            const v = {
+                nome:        document.getElementById('nome').value        || '...',
+                nazionalita: document.getElementById('nazionalita').value || '...',
+                origine:     document.getElementById('origine').value     || '...',
+                residenza:   document.getElementById('residenza').value   || '...',
+                eta:         document.getElementById('eta').value         || '...',
+                stato:       document.getElementById('stato').value === '...' ? '...' : document.getElementById('stato').value,
+                lavoro:      document.getElementById('lavoro').value      || '...',
+                lingue:      document.getElementById('lingue').value      || '...',
+                carattere:   document.getElementById('carattere').value   || '...',
+                piace:       document.getElementById('piace').value       || '...',
+                piacciono:   document.getElementById('piacciono').value   || '...',
+                nonpiace:    document.getElementById('nonpiace').value    || '...',
+                preferisco:  document.getElementById('preferisco').value  || '...',
+                tempolibero: document.getElementById('tempolibero').value || '...',
+                colore:      document.getElementById('colore').value      || '...',
+                attore:      document.getElementById('attore').value      || '...',
+                film:        document.getElementById('film').value        || '...'
             };
-
-            document.getElementById('testoFinale').innerHTML = `
-                Buongiorno a tutti,<br><br>
-                mi chiamo <span class="highlight">${veri.nome}</span>,
-                sono <span class="highlight">${veri.nazionalita}</span>,
-                di <span class="highlight">${veri.origine}</span>,
-                ma abito e lavoro/studio a <span class="highlight">${veri.residenza}</span>.
-                <br><br>
-                Ho <span class="highlight">${veri.eta}</span> anni e sono <span class="highlight">${veri.stato}</span>.
-                <br>
-                Faccio / Sono <span class="highlight">${veri.lavoro}</span>.
-                <br>
-                Parlo <span class="highlight">${veri.lingue}</span>.
-                <br><br>
-                Sono (una persona) <span class="highlight">${veri.carattere}</span>.
-                <br>
-                Mi piace <span class="highlight">${veri.piace}</span>.
-                <br>
-                Mi piacciono <span class="highlight">${veri.piacciono}</span>.
-                <br>
-                Non mi piace / piacciono <span class="highlight">${veri.nonpiace}</span>, preferisco <span class="highlight">${veri.preferisco}</span>.
-                <br><br>
-                Nel tempo libero <span class="highlight">${veri.tempolibero}</span>.
-                <br>
-                Il mio colore preferito è <span class="highlight">${veri.colore}</span>.
-                <br>
-                Il mio attore preferito / la mia attrice preferita è <span class="highlight">${veri.attore}</span> nel film <span class="highlight">${veri.film}</span>.
-                <br><br>
-                <strong>Grazie a tutti e arrivederci!</strong>
-            `;
+            const H = function(t){ return '<span class="highlight">' + t + '</span>'; };
+            document.getElementById('testoFinale').innerHTML =
+                'Buongiorno a tutti,<br><br>'
+                + 'mi chiamo ' + H(v.nome) + ', sono ' + H(v.nazionalita) + ', di ' + H(v.origine)
+                + ', ma abito e lavoro/studio a ' + H(v.residenza) + '.<br><br>'
+                + 'Ho ' + H(v.eta) + ' anni e sono ' + H(v.stato) + '.<br>'
+                + 'Faccio / Sono ' + H(v.lavoro) + '.<br>'
+                + 'Parlo ' + H(v.lingue) + '.<br><br>'
+                + 'Sono (una persona) ' + H(v.carattere) + '.<br>'
+                + 'Mi piace ' + H(v.piace) + '.<br>'
+                + 'Mi piacciono ' + H(v.piacciono) + '.<br>'
+                + 'Non mi piace / piacciono ' + H(v.nonpiace) + ', preferisco ' + H(v.preferisco) + '.<br><br>'
+                + 'Nel tempo libero ' + H(v.tempolibero) + '.<br>'
+                + 'Il mio colore preferito è ' + H(v.colore) + '.<br>'
+                + 'Il mio attore preferito / la mia attrice preferita è ' + H(v.attore)
+                + ' nel film ' + H(v.film) + '.<br><br>'
+                + '<strong>Grazie a tutti e arrivederci!</strong>';
         }
 
+        /* ---- Metni kopyala ---- */
         function copiaTesto() {
             const range = document.createRange();
-            range.selectNode(document.getElementById("testoFinale"));
+            range.selectNode(document.getElementById('testoFinale'));
             window.getSelection().removeAllRanges();
             window.getSelection().addRange(range);
-            document.execCommand("copy");
+            document.execCommand('copy');
             window.getSelection().removeAllRanges();
-            alert("Testo copiato!");
+            showToast('Testo copiato! 📋', 'success');
         }
     </script>
 
-<script src="shared.js"></script>
+    <script src="shared.js"></script>
 </body>
 </html>
