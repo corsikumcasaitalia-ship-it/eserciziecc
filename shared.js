@@ -26,18 +26,35 @@
    1. Otomatik Geri Dönüş Butonu
    index.html hariç tüm sayfalara otomatik eklenir.
 ------------------------------------------------------- */
-(function injectBackButton() {
-    if (window.location.pathname.endsWith('index.html') ||
-        window.location.pathname === '/' ||
-        window.location.pathname.endsWith('/')) {
-        return;
-    }
-    const btn = document.createElement('a');
-    btn.href        = 'index.html';
-    btn.className   = 'back-btn';
-    btn.textContent = 'Ana Menü';
-    btn.setAttribute('aria-label', 'Ana menüye dön');
-    document.body.prepend(btn);
+(function injectPageHeader() {
+    var path = window.location.pathname;
+    if (path.endsWith('index.html') || path.endsWith('login.html') ||
+        path.endsWith('a1_esercizi.html') ||
+        path === '/' || path.endsWith('/')) return;
+
+    var title = document.title.replace(/\s*[|–—·\-].*$/, '').trim() || 'Alıştırma';
+    var cefrMeta = document.querySelector('meta[name="cefr"]');
+    var level = cefrMeta ? cefrMeta.content : '';
+
+    var parentMeta = document.querySelector('meta[name="parent"]');
+    var backHref = parentMeta ? parentMeta.content : 'index.html';
+    var backLabel = backHref === 'a1_esercizi.html' ? '← A1 Alıştırmalar' : '← Ana Menü';
+
+    var iconMeta = document.querySelector('meta[name="page-icon"]');
+    var icon = iconMeta ? iconMeta.content : '';
+
+    var chrome = document.createElement('div');
+    chrome.className = 'page-chrome';
+    chrome.innerHTML =
+        '<div class="page-chrome__flag"></div>' +
+        '<div class="page-chrome__inner">' +
+            '<a href="' + backHref + '" class="page-chrome__back">' + backLabel + '</a>' +
+            (icon ? '<span class="page-chrome__icon" aria-hidden="true">' + icon + '</span>' : '') +
+            '<h1 class="page-chrome__title">' + title + '</h1>' +
+            (level ? '<span class="page-chrome__level">' + level + '</span>' : '') +
+        '</div>';
+
+    document.body.insertBefore(chrome, document.body.firstChild);
 })();
 
 /* -------------------------------------------------------
