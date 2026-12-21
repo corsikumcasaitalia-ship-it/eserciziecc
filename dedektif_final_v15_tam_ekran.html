@@ -18,7 +18,7 @@
             box-shadow: 0 5px 20px rgba(0,0,0,0.6); padding: 5px; box-sizing: border-box;
         }
         .back-home {
-            position: fixed; top: 10px; right: 14px; z-index: 2000;
+            position: fixed; top: 10px; left: 14px; z-index: 2000;
             background: rgba(13,22,33,0.85); color: #d4af37;
             border: 1.5px solid #d4af37; border-radius: 999px;
             padding: 6px 14px; font-size: 0.78rem; font-weight: 700;
@@ -102,7 +102,11 @@
         .btn-next { background: #008C45; color: white; border: none; padding: 12px 30px; font-size: 1.1rem; border-radius: 30px; cursor: pointer; display: none; }
         .error-msg { color: #CD212A; font-weight: bold; height: 25px; line-height: normal; font-size: 1rem;}
         
-        @media (max-width: 600px) { .mission { font-size: 1.1rem; } }
+        @media (max-width: 600px) {
+            .mission { font-size: 1.1rem; }
+            .left-control-panel { display: none; }
+            .game-wrapper { padding-left: 0; }
+        }
     </style>
     <link rel="stylesheet" href="shared.css">
 </head>
