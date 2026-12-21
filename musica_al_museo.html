@@ -1,378 +1,292 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="it" data-lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Musica al Museo - Full Quiz</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Roboto:wght@300;400;600&display=swap');
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musica al Museo</title>
+<meta name="claude:search" content="İtalyanca okuma parçası: Sassari müzesindeki Musica al Museo konserleri ve kemancı Francesco Manara. Metin sesli dinlenebilir, passato prossimo fiillerine dokununca anlamları çıkar; altı çoktan seçmeli anlama sorusu, anında doğru cevap ve TR/EN açıklama. Domates kırmızısı başlık, keman çizimi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1f1a17;--mut:#6b625b;--line:#ebe4dc;--card:#fff;--soft:#f7f3ee;--r:#c8382a;--rd:#a92e21;--g:#2d7a4f;--y:#f2c230;--plate:#fdeeb5;--ok:#2d7a4f;--no:#c8382a;--okbg:#e6f3ea;--nobg:#fbe7e4}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+:root[data-lang=en] .l-tr,:root:not([data-lang=en]) .l-en{display:none}
+.lang{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-top:6px}
+.lang button{border:1px solid #ffffff90;background:transparent;color:#fff;border-radius:999px;min-width:44px;min-height:36px;font-weight:700}
+.lang button[aria-pressed=true]{background:#fff;color:#a32d21}
+html,body{margin:0;background:#fff}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-        :root {
-            --primary-color: #4a4a8a;
-            --highlight-color: #f6d365;
-            --tape-color: rgba(255, 255, 255, 0.6);
-            --bg-color: #fdfbf7;
-        }
+header.top{background:#c8382a;color:#fff}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:16px 12px}
+header.top h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+header.top p{margin:6px 0 4px;opacity:.92;font-size:15px}
+header.top .art{width:84px;height:84px}
+.flag{height:5px;background:linear-gradient(90deg,#2d7a4f 0 33.3%,#fff 33.3% 66.6%,#c8382a 66.6%)}
 
-        body {
-            font-family: 'Roboto', sans-serif;
-            background-color: var(--bg-color);
-            color: #333;
-            margin: 0;
-            padding: 10px;
-        }
+nav.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;gap:4px;padding-block:8px}
+nav.bar a{text-decoration:none;border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--r)}
+nav.bar a:hover{background:var(--soft)}
+main{padding-block:8px 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center;margin-top:18px;max-width:760px}
+.hero .art{width:112px;height:112px}
+.hero h2{font-size:clamp(30px,5.5vw,46px)}
+.kick{font-size:14px;color:var(--mut);margin-bottom:8px;font-weight:600}
+.lead{color:var(--mut);max-width:68ch;margin:10px 0 0}
+.sec{font-size:24px;margin:30px 0 4px}
+.star{color:var(--r);font-weight:700}
 
-        .container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            max-width: 100%;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
+.sheet{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-top:16px;max-width:760px;overflow:hidden}
+.sheet>header{background:var(--soft);padding:12px 16px}
+.sh-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sh-n{font-size:13px;font-weight:700;color:var(--r)}
+.sh-t{font-size:21px;margin-top:2px}
+.score{font-weight:700;font-size:15px;white-space:nowrap}
+.cons{margin:6px 0 0;font-size:16px;font-weight:600}
+.gl{border:1px solid var(--line);background:var(--card);border-radius:999px;min-width:32px;min-height:32px;font-size:14px;font-weight:700;margin-inline-start:6px;vertical-align:middle}
+.gloss{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.its{list-style:none;margin:0;padding:0;counter-reset:it}
+.it{padding:14px 16px;border-top:1px solid var(--line);counter-increment:it}
+.it:first-child{border-top:0}
+.q{font-size:clamp(18px,4vw,21px);line-height:1.45;margin:0 0 10px;font-family:"Bodoni Moda",Georgia,serif;font-weight:600}
+.q::before{content:counter(it) ". ";color:var(--mut);font-family:Figtree,system-ui,sans-serif;font-size:15px;font-weight:700}
+.q small{font-family:Figtree,system-ui,sans-serif;font-weight:400;font-size:14px;color:var(--mut)}
+.who{display:inline-block;font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:800;color:#fff;background:var(--r);border-radius:999px;padding:1px 8px;margin-inline-end:6px;vertical-align:3px}
+.who.b{background:var(--g)}
+.q .ln{display:block;margin:2px 0}
+.read{border-left:4px solid var(--r);background:var(--soft);padding:16px 18px;border-radius:12px;font-size:18px;line-height:1.75;max-width:760px}
+.read p{margin:0 0 12px}.read p:last-child{margin:0}
+.read h4{font-family:"Bodoni Moda",Georgia,serif;font-size:22px;margin:0 0 10px;line-height:1.2}
+.pp{border:0;background:rgba(200,56,42,.07);font:inherit;color:var(--r);font-weight:700;border-bottom:2px solid var(--r);padding:0 3px;cursor:pointer;border-radius:3px 3px 0 0}
+.pp.on{background:var(--y);color:var(--ink)}
+.ppgl{margin-top:12px;max-width:760px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px;min-height:24px}
+.ppgl b{color:var(--r)}
+.lis{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.bl{display:inline-block;min-width:3em;border-bottom:3px solid var(--r);margin:0 3px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt,.mt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;min-height:44px;text-align:start;font-size:16px}
+.opt:hover:enabled,.mt:hover:enabled{border-color:var(--ink)}
+.opt:disabled,.mt:disabled{cursor:default;color:var(--ink)}
+.ok-b{border-color:var(--ok)!important;background:var(--okbg)!important}
+.no-b{border-color:var(--no)!important;background:var(--nobg)!important}
+.fi{font:inherit;font-size:19px;border:0;border-bottom:3px solid var(--r);background:transparent;color:var(--ink);width:9em;padding:2px 4px;margin:0 3px;border-radius:0}
+.fi.short{width:5em}
+.fi.ok-b,.fi.no-b{border-radius:6px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mt.sel{border-color:var(--y);background:#fff6d6}
+.mt.done{opacity:.6}
+.fx:empty{display:none}
+.fx{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:15px}
+.fx.ok{background:var(--okbg)}.fx.no{background:var(--nobg)}
+.fx b{margin-inline-end:6px}
+.fx .x{display:block;margin-top:4px;color:var(--mut)}
+.sheet>footer{border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:10px}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.acc button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--r);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.res{font-weight:700}
+.res .art{width:56px;height:56px;vertical-align:middle;margin-inline-end:8px}
 
-        /* --- POSTER ALANI --- */
-        .poster-column {
-            text-align: center;
-            padding-top: 15px;
-        }
+.box{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:22px;max-width:760px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.box .art{width:72px;height:72px}
+.box h3{font-size:22px;margin-bottom:6px}
+.box p{margin:8px 0}
+.box i{font-style:italic;color:var(--rd)}
+.tr{display:block;font-size:14px;color:var(--mut)}
 
-        .poster-frame {
-            position: relative;
-            display: inline-block;
-            box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
-            transform: rotate(-1deg);
-            max-width: 90%; 
-        }
-
-        .poster-frame img {
-            width: 100%;
-            height: auto;
-            border-radius: 2px;
-            display: block;
-        }
-
-        .tape {
-            position: absolute;
-            background-color: var(--tape-color);
-            width: 80px;
-            height: 25px;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%) rotate(2deg);
-            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            z-index: 10;
-        }
-
-        /* --- METİN --- */
-        h1 {
-            font-family: 'Patrick Hand', cursive;
-            color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 10px;
-            line-height: 1.1;
-            text-align: center;
-        }
-
-        .reading-text {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            text-align: left;
-            background: #fafafa;
-            padding: 15px;
-            border-radius: 10px;
-            border-left: 4px solid var(--primary-color);
-        }
-
-        /* Etkileşimli Fiiller */
-        .pp-verb {
-            border-bottom: 2px solid var(--primary-color);
-            cursor: pointer;
-            font-weight: 600;
-            color: var(--primary-color);
-            background-color: rgba(74, 74, 138, 0.05);
-            padding: 0 2px;
-        }
-
-        .pp-verb:active, .pp-verb:hover {
-            background-color: var(--highlight-color);
-            color: black;
-        }
-
-        /* SES BUTONU */
-        .audio-controls {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-
-        .btn-audio {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 50px;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            width: 100%;
-            justify-content: center;
-        }
-
-        /* LEJAND */
-        .leggenda-box {
-            background-color: #eef;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            margin-top: 10px;
-        }
-
-        /* SORULAR */
-        .questions-section {
-            margin-top: 25px;
-            border-top: 2px dashed #ddd;
-            padding-top: 20px;
-        }
-
-        .question-item {
-            margin-bottom: 20px;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            background: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .q-header {
-            background: var(--primary-color);
-            color: white;
-            padding: 5px 10px;
-            font-size: 0.8rem;
-            border-radius: 8px 8px 0 0;
-            display: inline-block;
-        }
-
-        .q-text {
-            display: block;
-            padding: 10px 15px;
-            font-weight: bold;
-            font-size: 1rem;
-            color: #444;
-        }
-
-        .select-box {
-            width: 90%;
-            margin: 0 15px 15px 15px;
-            padding: 12px;
-            font-size: 1rem;
-            background: white;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            outline: none;
-        }
-        
-        .select-box:focus {
-            border-color: var(--primary-color);
-        }
-
-        .feedback {
-            padding: 0 15px 15px 15px;
-            font-weight: bold;
-            display: none; /* Başlangıçta gizli */
-        }
-        .correct { color: #2e7d32; display: block;}
-        .incorrect { color: #c62828; display: block;}
-
-        /* Mobil Uyarısı */
-        .mobile-warning {
-            background: #fff3cd;
-            color: #856404;
-            padding: 10px;
-            font-size: 0.8rem;
-            text-align: center;
-            border-radius: 5px;
-            margin-bottom: 10px;
-            display: none;
-        }
-    </style>
-    <link rel="stylesheet" href="shared.css">
+.total{max-width:760px;margin-top:26px;border-top:3px solid var(--ink);padding-top:14px}
+.total .big{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(30px,6vw,44px);font-weight:800;color:var(--r)}
+footer.site{background:var(--g);color:#fff}
+footer.site .wrap{padding-block:22px;font-size:14px}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr) 80px}.hero .art{width:80px;height:80px}.box{grid-template-columns:minmax(0,1fr)}.box .art{display:none}}
+.theory{border-top:3px solid var(--ink);margin-top:20px;padding-top:4px;max-width:760px}
+.theory p{margin:12px 0}
+.theory i{font-style:italic;color:var(--rd)}
+.tb{border-collapse:collapse;margin:12px 0;font-size:15px;width:100%}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:start;vertical-align:top}
+.tb th{font-size:13px;color:var(--mut);font-weight:600}
+.tb b{color:var(--r)}
+.spk{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:var(--card);border-radius:999px;width:36px;height:36px;padding:0;vertical-align:middle;margin-inline-start:6px}
+.spk svg{width:17px;height:17px}
+.spk.on{background:var(--y);border-color:var(--y)}
+.fx .spk{width:30px;height:30px;margin-inline-start:4px}
+.opts.col{flex-direction:column;align-items:stretch}
+</style>
 </head>
 <body>
+<header class="top">
+<div class="wrap">
+<div>
+<h1>Italiano</h1>
+<p>Lettura · Musica al Museo</p>
+<div class="lang" role="group" aria-label="Spiegazioni"><span>Spiegazioni:</span><button id="lg-tr" data-lang="tr" aria-pressed="true">TR</button><button id="lg-en" data-lang="en" aria-pressed="false">EN</button></div>
+</div>
+<div id="hdart"></div>
+</div>
+<div class="flag"></div>
+</header>
+<nav class="bar" aria-label="Navigazione"><div class="wrap"><a href="#" id="menu-btn">← Ana Menü</a></div></nav>
 
-<div class="container">
-    
-    <div id="browserWarning" class="mobile-warning">
-        ⚠️ Ses özelliği için lütfen Chrome kullanın.
-    </div>
-
-    <div class="poster-column">
-        <div class="poster-frame">
-            <div class="tape"></div>
-            <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80" alt="Musica Poster" onerror="this.style.display='none'">
-        </div>
-    </div>
-
-    <div class="content-column">
-        
-        <h1>Sardegna: Sette appuntamenti musicali</h1>
-        
-        <div class="audio-controls">
-            <button class="btn-audio" onclick="toggleSpeech()">
-                <span>🔊</span> Metni Dinle (Ascolta)
-            </button>
-        </div>
-
-        <div class="reading-text" id="italianText">
-            Il museo della città di Sassari <span class="pp-verb" onclick="alert('ha pubblicato = Yayımladı')">ha pubblicato</span> il programma di "Musica al Museo", il progetto che <span class="pp-verb" onclick="alert('è iniziato = Başladı')">è iniziato</span> solo due anni fa, ma che <span class="pp-verb" onclick="alert('è diventato = Oldu / Haline geldi')">è già diventato</span> un appuntamento fisso per il pubblico. Infatti, ogni anno, da gennaio a marzo, il Museo ospita artisti locali e internazionali e propone concerti jazz, folk, blues e di musica classica.
-            <br><br>
-            Come l'anno scorso, il primo ospite è Francesco Manara, violinista che <span class="pp-verb" onclick="alert('ha vinto = Kazandı')">ha vinto</span> molti premi internazionali e che alcuni anni fa <span class="pp-verb" onclick="alert('è diventato = Oldu (Meslek/Durum)')">è diventato</span> primo violino del Quartetto d'Archi della Scala.
-        </div>
-
-        <div class="leggenda-box">
-            <strong>💡 İpucu:</strong> Altı çizili fiillere dokunarak Türkçe anlamlarını görebilirsin.
-        </div>
-
-        <div class="questions-section">
-            <h3 style="color:var(--primary-color); text-align:center;">Domande di comprensione (6 Soru)</h3>
-
-            <div class="question-item">
-                <span class="q-header">Soru 1</span>
-                <span class="q-text">Quando e dove è iniziato il progetto?</span>
-                <select class="select-box" onchange="checkAnswer(this, 'b')">
-                    <option value="">Cevabını seç...</option>
-                    <option value="a">L'anno scorso a Roma.</option>
-                    <option value="b">Due anni fa a Sassari.</option>
-                    <option value="c">Nel 2024 a Milano.</option>
-                </select>
-                <div class="feedback"></div>
-            </div>
-
-            <div class="question-item">
-                <span class="q-header">Soru 2</span>
-                <span class="q-text">Quanto tempo dura l'evento?</span>
-                <select class="select-box" onchange="checkAnswer(this, 'a')">
-                    <option value="">Cevabını seç...</option>
-                    <option value="a">Tre mesi (da gennaio a marzo).</option>
-                    <option value="b">Tutto l'anno.</option>
-                    <option value="c">Solo una settimana.</option>
-                </select>
-                <div class="feedback"></div>
-            </div>
-
-            <div class="question-item">
-                <span class="q-header">Soru 3</span>
-                <span class="q-text">Che tipo di concerti ospita il museo?</span>
-                <select class="select-box" onchange="checkAnswer(this, 'c')">
-                    <option value="">Cevabını seç...</option>
-                    <option value="a">Solo musica classica.</option>
-                    <option value="b">Rock e Pop.</option>
-                    <option value="c">Jazz, folk, blues e classica.</option>
-                </select>
-                <div class="feedback"></div>
-            </div>
-
-            <div class="question-item">
-                <span class="q-header">Soru 4</span>
-                <span class="q-text">Quando Manara è diventato primo violino?</span>
-                <select class="select-box" onchange="checkAnswer(this, 'b')">
-                    <option value="">Cevabını seç...</option>
-                    <option value="a">Ieri.</option>
-                    <option value="b">Alcuni anni fa.</option>
-                    <option value="c">L'anno prossimo.</option>
-                </select>
-                <div class="feedback"></div>
-            </div>
-
-            <div class="question-item">
-                <span class="q-header">Soru 5</span>
-                <span class="q-text">Chi è il primo ospite (misafir) di quest'anno?</span>
-                <select class="select-box" onchange="checkAnswer(this, 'a')">
-                    <option value="">Cevabını seç...</option>
-                    <option value="a">Francesco Manara.</option>
-                    <option value="b">Il direttore del museo.</option>
-                    <option value="c">Un cantante pop famoso.</option>
-                </select>
-                <div class="feedback"></div>
-            </div>
-
-            <div class="question-item">
-                <span class="q-header">Soru 6</span>
-                <span class="q-text">Cosa è diventato il progetto per il pubblico?</span>
-                <select class="select-box" onchange="checkAnswer(this, 'b')">
-                    <option value="">Cevabını seç...</option>
-                    <option value="a">Un problema noioso.</option>
-                    <option value="b">Un appuntamento fisso.</option>
-                    <option value="c">Un festival estivo.</option>
-                </select>
-                <div class="feedback"></div>
-            </div>
-
-        </div>
-    </div>
+<main class="wrap">
+<div class="hero">
+<div><div class="kick">Lettura · 6 domande</div><h2>Musica al Museo</h2>
+<p class="lead">Ascolta e leggi il testo. Tocca i verbi sottolineati per vedere il significato, poi rispondi alle domande.</p>
+<span class="tr l-tr">Metni dinle ve oku. Anlamını görmek için altı çizili fiillere dokun, sonra soruları cevapla.</span><span class="tr l-en">Listen to and read the text. Tap the underlined verbs to see their meaning, then answer the questions.</span></div>
+<div id="heroart"></div>
 </div>
 
+<h3 class="sec">Testo</h3>
+<div class="lis"><button class="btn" id="readall">🔊 Ascolta il testo</button></div>
+<div class="read" id="txt" lang="it">
+<h4>Sardegna: sette appuntamenti musicali</h4>
+<p>Il museo della città di Sassari <button class="pp" data-v="0">ha pubblicato</button> il programma di "Musica al Museo", il progetto che <button class="pp" data-v="1">è iniziato</button> solo due anni fa, ma che <button class="pp" data-v="2">è già diventato</button> un appuntamento fisso per il pubblico. Infatti, ogni anno, da gennaio a marzo, il Museo ospita artisti locali e internazionali e propone concerti jazz, folk, blues e di musica classica.</p>
+<p>Come l'anno scorso, il primo ospite è Francesco Manara, violinista che <button class="pp" data-v="3">ha vinto</button> molti premi internazionali e che alcuni anni fa <button class="pp" data-v="4">è diventato</button> primo violino del Quartetto d'Archi della Scala.</p>
+</div>
+<div class="ppgl" id="ppgl" aria-live="polite"><span class="l-tr">Bir fiile dokun.</span><span class="l-en">Tap a verb.</span></div>
+
+<h3 class="sec">Spiegazione</h3>
+<div class="theory">
+<div class="l-tr" lang="tr"><p>Altı çizili fiiller <b>passato prossimo</b>: <i>avere / essere</i> + participio. <i>ha pubblicato, ha vinto</i> avere alır. <i>è iniziato, è diventato</i> essere alır; bu fiillerde participio özneye uyar: <i>il progetto è iniziato</i>, <i>la mostra è iniziata</i>.</p></div>
+<div class="l-en" lang="en"><p>The underlined verbs are in the <b>passato prossimo</b>: <i>avere / essere</i> + past participle. <i>ha pubblicato, ha vinto</i> take avere. <i>è iniziato, è diventato</i> take essere, and the participle agrees with the subject: <i>il progetto è iniziato</i>, <i>la mostra è iniziata</i>.</p></div>
+</div>
+
+<h3 class="sec">Esercizi</h3>
+<div id="ex1"></div>
+</main>
+
+<footer class="site"><div class="wrap">Italiano · lettura e comprensione.</div></footer>
+
 <script>
-    const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
-    if (!isChrome && !('speechSynthesis' in window)) {
-        document.getElementById('browserWarning').style.display = 'block';
-    }
+{
+const O='#2a211c';
+const st=(w=2.5)=>`stroke="${O}" stroke-width="${w}"`;
+const shadow=(cx=60,cy=104,rx=40)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="5" fill="#000" opacity=".13"/>`;
+const ART={
+basket:()=>shadow(60,106,40)+`<g transform="rotate(-24 60 44)"><rect x="52" y="6" width="17" height="62" rx="8.5" fill="#e0a458" ${st(2)}/><path d="M56 19 l9 -4 M56 31 l9 -4 M56 43 l9 -4" stroke="#a86b2a" stroke-width="2.2" stroke-linecap="round"/></g>
+  <path d="M82 50 q4 -26 18 -32 q-3 16 -10 33z" fill="#2f8a57" ${st(2)} stroke-linejoin="round"/>
+  <circle cx="44" cy="47" r="11" fill="#d6402f" ${st(2)}/><path d="M44 36 l-4 -3 3 1 1 -4 1 4 3 -1 -4 3z" fill="#2f8a57" ${st(1.2)}/><path d="M38 43 q2 -3 5 -3" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>
+  <ellipse cx="70" cy="48" rx="12" ry="8.5" fill="#f2c230" ${st(2)}/><path d="M82 47 l4 1 -4 2" fill="#f2c230" ${st(1.5)}/>
+  <polygon points="26,52 94,52 100,106 20,106" fill="#c9a06b" ${st()} stroke-linejoin="round"/>
+  <polygon points="80,60 93,60 100,106 85,106" fill="#b78d58"/>
+  <polygon points="26,52 94,52 93,60 27,60" fill="#b78d58" ${st(2)} stroke-linejoin="round"/>
+  <polygon points="26,52 94,52 100,106 20,106" fill="none" ${st()} stroke-linejoin="round"/>
+  <text x="58" y="86" font-family="Figtree,sans-serif" font-weight="800" font-size="9" letter-spacing="1" text-anchor="middle" fill="#7a5530">MERCATO</text>`,
+violin:()=>shadow(60,110,30)+`<g transform="rotate(28 60 60)"><rect x="56" y="6" width="8" height="40" rx="3" fill="#3a2a1f" ${st(2)}/><circle cx="60" cy="8" r="5" fill="#8a4b25" ${st(2)}/>
+  <path d="M60 40 c-14 0 -20 8 -18 18 c1 5 5 7 5 10 c0 3 -7 6 -7 16 c0 12 10 18 20 18 s20 -6 20 -18 c0 -10 -7 -13 -7 -16 c0 -3 4 -5 5 -10 c2 -10 -4 -18 -18 -18z" fill="#c8763a" ${st()} stroke-linejoin="round"/>
+  <path d="M53 66 q-3 4 0 8 M67 66 q3 4 0 8" fill="none" ${st(2)}/><rect x="52" y="86" width="16" height="4" rx="2" fill="#3a2a1f"/>
+  <path d="M58 10 V88 M62 10 V88" stroke="#f3e3c3" stroke-width="1"/></g>
+  <path d="M18 92 L96 20" stroke="#6b4a2e" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#2a211c"><circle cx="22" cy="40" r="5"/><path d="M26 40 V22 l8 3" stroke="#2a211c" stroke-width="2.5" fill="none"/><circle cx="98" cy="78" r="5"/><path d="M102 78 V60 l8 3" stroke="#2a211c" stroke-width="2.5" fill="none"/></g>`,
+think:()=>shadow(60,108,34)+`<path d="M22 28 h76 a10 10 0 0 1 10 10 v36 a10 10 0 0 1 -10 10 h-46 l-16 14 v-14 h-14 a10 10 0 0 1 -10 -10 v-36 a10 10 0 0 1 10 -10z" fill="#fff8ec" ${st()} stroke-linejoin="round"/>
+  <text x="60" y="75" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="46" text-anchor="middle" fill="#d6402f">?</text>
+  <path d="M70 92 h30 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -6 6 h-30 a6 6 0 0 1 -6 -6 v-6 a6 6 0 0 1 6 -6z" fill="#2f8a57" ${st(2)}/>
+  <text x="85" y="105" font-family="Figtree,sans-serif" font-weight="800" font-size="10" text-anchor="middle" fill="#fff">boh</text>`,
+gelato:()=>shadow(60,110,22)+`<polygon points="40,62 80,62 60,108" fill="#e0a458" ${st()} stroke-linejoin="round"/>
+  <circle cx="51" cy="51" r="16" fill="#a8d08d" ${st()}/><circle cx="69" cy="45" r="17" fill="#f4a3b5" ${st()}/>
+  <path d="M38 58 H82 v5 q-3 6 -6 0 q-3 8 -6 0 q-3 6 -6 0 q-3 8 -6 0 q-3 6 -6 0 q-3 8 -6 0 q-3 6 -6 0 v-5z" fill="#fff8ec" ${st(2)} stroke-linejoin="round"/>
+  <circle cx="72" cy="28" r="6" fill="#d6402f" ${st(2)}/>`
+};
+const art=n=>`<svg class="art" viewBox="0 0 120 120" role="img" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--plate)"/><g stroke-linecap="round">${ART[n]()}</g></svg>`;
+const SPK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
-    let isSpeaking = false;
-    
-    function toggleSpeech() {
-        if (!('speechSynthesis' in window)) {
-            alert("Ses özelliği desteklenmiyor.");
-            return;
-        }
+/* [domanda, opzioni (giusta per prima), spiegazione] */
+const Q=[
+ ['Quando e dove è iniziato il progetto?','Due anni fa a Sassari.|L\'anno scorso a Roma.|Nel 2024 a Milano.','{Metinde: "il museo della città di Sassari… il progetto che è iniziato solo due anni fa".~The text says: "il museo della città di Sassari… il progetto che è iniziato solo due anni fa".}'],
+ ['Quanto tempo dura l\'evento?','Tre mesi, da gennaio a marzo.|Tutto l\'anno.|Solo una settimana.','{"Da gennaio a marzo" = ocaktan marta, yani üç ay.~"Da gennaio a marzo" = from January to March, so three months.}'],
+ ['Che tipo di concerti ospita il museo?','Jazz, folk, blues e classica.|Solo musica classica.|Rock e pop.','{Metinde: "propone concerti jazz, folk, blues e di musica classica".~The text says: "propone concerti jazz, folk, blues e di musica classica".}'],
+ ['Quando Manara è diventato primo violino?','Alcuni anni fa.|Ieri.|L\'anno prossimo.','{"Alcuni anni fa è diventato primo violino" = birkaç yıl önce birinci keman oldu.~"Alcuni anni fa è diventato primo violino" = a few years ago he became first violin.}'],
+ ['Chi è il primo ospite di quest\'anno?','Francesco Manara.|Il direttore del museo.|Un cantante pop famoso.','{Ospite = misafir, konuk. Metinde: "il primo ospite è Francesco Manara".~Ospite = guest. The text says: "il primo ospite è Francesco Manara".}'],
+ ['Che cosa è diventato il progetto per il pubblico?','Un appuntamento fisso.|Un problema noioso.|Un festival estivo.','{Appuntamento fisso = her yıl tekrarlanan, kaçırılmayan etkinlik.~Appuntamento fisso = a regular event that comes back every year.}']
+];
+const V=[
+ ['ha pubblicato','pubblicare','yayımladı','published'],
+ ['è iniziato','iniziare','başladı','started'],
+ ['è già diventato','diventare','çoktan … oldu, … haline geldi','has already become'],
+ ['ha vinto','vincere','kazandı','won'],
+ ['è diventato','diventare','oldu','became']
+];
+const C=['Leggi il testo e scegli la risposta giusta.','Metni oku ve doğru cevabı seç.','Read the text and choose the correct answer.'];
+const EXS=[{t:'Domande di comprensione',c:C,it:Q,off:0}];
+const full=(q,r)=>r;
+const fmtQ=q=>esc(q);
 
-        if (isSpeaking) {
-            window.speechSynthesis.cancel();
-            isSpeaking = false;
-            return;
-        }
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const two=(tr,en)=>`<span class="l-tr" lang="tr">${tr}</span><span class="l-en" lang="en">${en}</span>`;
+const X=s=>String(s).replace(/\{([^{}~]*)~([^{}]*)\}/g,(m,a,b)=>two(a,b));
+function setLang(l){document.documentElement.dataset.lang=l;['tr','en'].forEach(k=>$('#lg-'+k).setAttribute('aria-pressed',String(k===l)));try{localStorage.setItem('it-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+try{const l=localStorage.getItem('it-lang');if(l)setLang(l)}catch(e){}
 
-        // Sadece İtalyanca metni al (başlıkları okumasın diye)
-        const textContent = document.getElementById("italianText").innerText;
-        const utterance = new SpeechSynthesisUtterance(textContent);
-        
-        let voices = window.speechSynthesis.getVoices();
-        let itVoice = voices.find(voice => voice.lang.includes('it'));
-        if (itVoice) utterance.voice = itVoice;
-        
-        utterance.lang = 'it-IT';
-        utterance.rate = 0.9;
+/* Voce italiana */
+const TTS='speechSynthesis' in window;
+let VOICE=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/^it(-|_|$)/i.test(x.lang))||null}catch(e){}};
+if(TTS){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+const spk=t=>TTS?`<button class="spk" data-say="${esc(t)}" aria-label="Ascolta">${SPK}</button>`:'';
+function say(t,btn){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.9;if(VOICE)u.voice=VOICE;
+    document.querySelectorAll('.spk.on').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+    u.onend=u.onerror=()=>btn.classList.remove('on');speechSynthesis.speak(u)}catch(e){btn.classList.remove('on')}
+}
 
-        utterance.onend = function() { isSpeaking = false; };
-        window.speechSynthesis.speak(utterance);
-        isSpeaking = true;
-    }
+const SH={};
+function render(n){
+  const e=EXS[n],sid='s'+n,off=e.off;
+  SH[sid]={e,st:Array(e.it.length).fill(null)};
+  const items=e.it.map((d,k)=>{
+    const a=`data-s="${sid}" data-k="${k}"`;
+    return `<li class="it" id="${sid}-${k}"><p class="q">${fmtQ(d[0])}</p><div class="opts col">${shuf(d[1].split('|')).map(o=>`<button class="opt" ${a} data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fx" id="${sid}-${k}-f"></div></li>`;
+  }).join('');
+  $('#ex'+(n+1)).innerHTML=`<section class="sheet" id="${sid}"><header><div class="sh-top"><div><div class="sh-n">Esercizio ${n+1} · comprensione</div><h3 class="sh-t">${esc(e.t)}</h3></div><span class="score" id="${sid}-sc">0 / ${e.it.length}</span></div>
+  <p class="cons">${esc(e.c[0])} <button class="gl" data-gl aria-expanded="false" aria-label="Spiegazione">?</button></p><p class="gloss" hidden>${two(esc(e.c[1]),esc(e.c[2]))}</p></header>
+  <ol class="its" style="counter-reset:it ${off}">${items}</ol>
+  <footer><div class="row"><button class="btn ghost" data-redo="${n}">Ricomincia</button></div><div class="res" id="${sid}-res"></div></footer></section>`;
+}
+function mark(sid,k,ok,right,hint){
+  const S=SH[sid];if(S.st[k]!==null)return;S.st[k]=ok;
+  const f=$(`#${sid}-${k}-f`);f.className='fx '+(ok?'ok':'no');
+  f.innerHTML=`<b>${ok?'Esatto!':'Risposta giusta:'}</b>${ok?'':esc(right)} ${spk(full(S.e.it[k][0],right))}<span class="x">${X(esc(hint))}</span>`;
+  $(`#${sid}-sc`).textContent=`${S.st.filter(v=>v).length} / ${S.st.length}`;
+  if(S.st.every(v=>v!==null)){const n=S.st.filter(v=>v).length,tot=S.st.length,pct=Math.round(n/tot*100);
+    const msg=pct===100?'Perfetto!':pct>=80?'Bravissimo!':pct>=50?'Bene, ancora un po\'!':'Coraggio, riprova!';
+    $(`#${sid}-res`).innerHTML=`${pct===100?art('gelato'):''}${msg} ${n} / ${tot} (${pct}%)`}
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.say!=null){say(b.dataset.say,b);return}
+  if(b.hasAttribute('data-gl')){const g=b.closest('header').querySelector('.gloss');g.hidden=!g.hidden;b.setAttribute('aria-expanded',String(!g.hidden));return}
+  if(b.dataset.redo!=null){render(+b.dataset.redo);return}
+  const sid=b.dataset.s;if(!sid||b.dataset.o==null)return;
+  const S=SH[sid],k=+b.dataset.k;if(S.st[k]!==null)return;
+  const d=S.e.it[k],right=d[1].split('|')[0],ok=b.dataset.o===right;
+  document.querySelectorAll(`#${sid}-${k} .opt`).forEach(o=>{o.disabled=true;if(o.dataset.o===right)o.classList.add('ok-b')});
+  if(!ok)b.classList.add('no-b');
+  mark(sid,k,ok,right,d[2]);
+});
+$('#menu-btn').addEventListener('click',e=>e.preventDefault());
 
-    if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = function() {
-            window.speechSynthesis.getVoices();
-        };
-    }
-
-    function checkAnswer(select, answer) {
-        const feedback = select.parentElement.querySelector('.feedback');
-        if (select.value === answer) {
-            feedback.innerHTML = "✓ Bravo! (Doğru)";
-            feedback.className = "feedback correct";
-            select.style.borderColor = "#2e7d32";
-        } else if (select.value === "") {
-            feedback.textContent = "";
-            select.style.borderColor = "#ddd";
-        } else {
-            feedback.innerHTML = "✗ Sbagliato! (Yanlış)";
-            feedback.className = "feedback incorrect";
-            select.style.borderColor = "#c62828";
-        }
-    }
+$('#hdart').innerHTML=art('gelato');
+$('#heroart').innerHTML=art('violin');
+document.querySelectorAll('.pp').forEach(b=>b.addEventListener('click',()=>{
+  const v=V[+b.dataset.v];document.querySelectorAll('.pp.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  $('#ppgl').innerHTML=`<b lang="it">${esc(v[0])}</b> <span lang="it">(${esc(v[1])})</span> = ${two(esc(v[2]),esc(v[3]))} ${spk(v[0])}`;
+}));
+$('#readall').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on')){try{speechSynthesis.cancel()}catch(x){}b.classList.remove('on');return}
+  if(!TTS)return;say([...document.querySelectorAll('#txt h4,#txt p')].map(x=>x.textContent.trim()).join('. ').replace(/\.\. /g,'. '),b)});
+EXS.forEach((_,i)=>render(i));
+}
 </script>
-
-<script src="shared.js"></script>
 </body>
 </html>
