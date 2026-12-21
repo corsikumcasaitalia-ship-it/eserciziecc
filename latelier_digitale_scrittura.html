@@ -1,700 +1,553 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'Atelier Digitale di Scrittura</title>
-    <style>
-        :root { --it-green: #008C45; --it-red: #CD212A; --f: #2980b9; --n: #27ae60; --i: #f39c12; }
-        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; padding: 15px; }
-        .container { max-width: 1000px; margin: auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 8px solid var(--it-green); }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Atelier digitale di scrittura</title>
+<meta name="claude:search" content="İtalyanca yazma atölyesi: resmi ya da samimi e-posta yazma, WhatsApp sohbeti ve dijital görgü kuralları rehberi. Hitap ve kapanış seçilir, cümle bankasından ifade eklenir, uyum kontrol edilir; sohbet botu Giggetto cevap verir, günün kelimesi gösterilir. Açıklamalar TR ve EN arasında değişir; domates kırmızısı başlık, beyaz kartlar ve elle çizilmiş zarf ile telefon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1f1a17;--mut:#6b625b;--line:#ebe4dc;--card:#fff;--soft:#f7f3ee;--r:#c8382a;--rd:#a92e21;--g:#2d7a4f;--y:#f2c230;--plate:#fdeeb5;--ok:#2d7a4f;--no:#c8382a;--okbg:#e6f3ea;--nobg:#fbe7e4}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+:root[data-lang=en] .l-tr,:root:not([data-lang=en]) .l-en{display:none}
+.lang{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-top:6px}
+.lang button{border:1px solid #ffffff90;background:transparent;color:#fff;border-radius:999px;min-width:44px;min-height:36px;font-weight:700}
+.lang button[aria-pressed=true]{background:#fff;color:#a32d21}
+html,body{margin:0;background:#fff}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-        .main-header {
-            text-align: center;
-            background: white;
-            padding: 8px 14px;
-            margin: 0;
-        }
-        .lang-btns {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
+header.top{background:#c8382a;color:#fff}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:16px 12px}
+header.top h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+header.top p{margin:6px 0 4px;opacity:.92;font-size:15px}
+header.top .art{width:84px;height:84px}
+.flag{height:5px;background:linear-gradient(90deg,#2d7a4f 0 33.3%,#fff 33.3% 66.6%,#c8382a 66.6%)}
 
-        .header-line {
-            height: 2px;
-            width: 100%;
-            display: flex;
-        }
-        .line-green { background: var(--it-green); flex: 1; }
-        .line-white { background: #eee; flex: 1; }
-        .line-red { background: var(--it-red); flex: 1; }
+nav.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;gap:4px;padding-block:8px}
+nav.bar a{text-decoration:none;border-radius:999px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--r)}
+nav.bar a:hover{background:var(--soft)}
+main{padding-block:8px 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center;margin-top:18px;max-width:760px}
+.hero .art{width:112px;height:112px}
+.hero h2{font-size:clamp(30px,5.5vw,46px)}
+.kick{font-size:14px;color:var(--mut);margin-bottom:8px;font-weight:600}
+.lead{color:var(--mut);max-width:68ch;margin:10px 0 0}
+.sec{font-size:24px;margin:30px 0 4px}
+.star{color:var(--r);font-weight:700}
 
-        /* Language Toggle */
-        .lang-btn { padding: 4px 11px; border: 1px solid #ccc; border-radius: 20px; cursor: pointer; font-size: 0.78em; background: #fff; font-weight: bold; transition: 0.2s; }
-        .lang-btn.active { background: var(--it-green); color: white; border-color: var(--it-green); }
+.sheet{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-top:16px;max-width:760px;overflow:hidden}
+.sheet>header{background:var(--soft);padding:12px 16px}
+.sh-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sh-n{font-size:13px;font-weight:700;color:var(--r)}
+.sh-t{font-size:21px;margin-top:2px}
+.score{font-weight:700;font-size:15px;white-space:nowrap}
+.cons{margin:6px 0 0;font-size:16px;font-weight:600}
+.gl{border:1px solid var(--line);background:var(--card);border-radius:999px;min-width:32px;min-height:32px;font-size:14px;font-weight:700;margin-inline-start:6px;vertical-align:middle}
+.gloss{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.its{list-style:none;margin:0;padding:0;counter-reset:it}
+.it{padding:14px 16px;border-top:1px solid var(--line);counter-increment:it}
+.it:first-child{border-top:0}
+.q{font-size:clamp(18px,4vw,21px);line-height:1.45;margin:0 0 10px;font-family:"Bodoni Moda",Georgia,serif;font-weight:600}
+.q::before{content:counter(it) ". ";color:var(--mut);font-family:Figtree,system-ui,sans-serif;font-size:15px;font-weight:700}
+.q small{font-family:Figtree,system-ui,sans-serif;font-weight:400;font-size:14px;color:var(--mut)}
+.bl{display:inline-block;min-width:3em;border-bottom:3px solid var(--r);margin:0 3px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt,.mt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;min-height:44px;text-align:start;font-size:16px}
+.opt:hover:enabled,.mt:hover:enabled{border-color:var(--ink)}
+.opt:disabled,.mt:disabled{cursor:default;color:var(--ink)}
+.ok-b{border-color:var(--ok)!important;background:var(--okbg)!important}
+.no-b{border-color:var(--no)!important;background:var(--nobg)!important}
+.fi{font:inherit;font-size:19px;border:0;border-bottom:3px solid var(--r);background:transparent;color:var(--ink);width:9em;padding:2px 4px;margin:0 3px;border-radius:0}
+.fi.short{width:5em}
+.fi.ok-b,.fi.no-b{border-radius:6px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mt.sel{border-color:var(--y);background:#fff6d6}
+.mt.done{opacity:.6}
+.fx:empty{display:none}
+.fx{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:15px}
+.fx.ok{background:var(--okbg)}.fx.no{background:var(--nobg)}
+.fx b{margin-inline-end:6px}
+.fx .x{display:block;margin-top:4px;color:var(--mut)}
+.sheet>footer{border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:10px}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.acc button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--r);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.res{font-weight:700}
+.res .art{width:56px;height:56px;vertical-align:middle;margin-inline-end:8px}
 
-        /* Klavye Karakterleri */
-        .kb { background: #333; padding: 10px; display: flex; justify-content: center; gap: 8px; position: sticky; top: 0; z-index: 1000; }
-        .key { padding: 8px 12px; background: #555; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.box{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:22px;max-width:760px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.box .art{width:72px;height:72px}
+.box h3{font-size:22px;margin-bottom:6px}
+.box p{margin:8px 0}
+.box i{font-style:italic;color:var(--rd)}
+.tr{display:block;font-size:14px;color:var(--mut)}
 
-        /* Sekmeler */
-        .tabs { display: flex; background: #f8f9fa; border-bottom: 2px solid #ddd; }
-        .tab-btn { flex: 1; padding: 15px; border: none; cursor: pointer; font-weight: bold; background: #f8f9fa; transition: 0.3s; font-size: 1em; }
-        .tab-btn.active { background: white; color: var(--it-green); border-bottom: 4px solid var(--it-green); }
-
-        .content { display: none; padding: 25px; animation: fadeIn 0.4s; }
-        .content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        /* Form Elemanları */
-        label { font-weight: bold; display: block; margin-bottom: 5px; color: #444; }
-        select, input, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; margin-bottom: 15px; font-size: 1em; }
-
-        .email-grid, .sal-group { display: flex; gap: 10px; margin-bottom: 15px; }
-        .email-grid div { flex: 1; }
-        #esal-name::placeholder { font-style: italic; color: #999; opacity: 0.7; }
-
-        /* Cümle Bankası */
-        .phrase-bank { background: #f1f8ff; padding: 15px; border-radius: 12px; border: 1px solid #cce5ff; margin-bottom: 15px; }
-        .cat-title { font-size: 0.85em; font-weight: bold; color: var(--it-red); margin: 10px 0 5px 0; text-transform: uppercase; border-bottom: 1px solid #ddd; }
-        .phrase-btn { background: #fff; border: 1px solid #ccc; padding: 6px 12px; margin: 4px; border-radius: 20px; cursor: pointer; font-size: 0.85em; }
-        .phrase-btn:hover { border-color: var(--it-green); background: #eef7f3; }
-
-        /* WhatsApp */
-        .wa-box { background: #e5ddd5 url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); border-radius: 15px; padding: 15px; height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; border: 1px solid #ccc; }
-        .bubble { max-width: 75%; padding: 10px; border-radius: 12px; font-size: 0.9em; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
-        .bubble.mine { align-self: flex-end; background: #dcf8c6; border-bottom-right-radius: 0; }
-        .bubble.theirs { align-self: flex-start; background: white; border-bottom-left-radius: 0; }
-
-        /* Uyarı ve Önizleme */
-        .warning { background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; border: 1px solid #ffeeba; display: none; margin-bottom: 15px; text-align: center; font-weight: bold; }
-        .btn-red { width: 100%; padding: 15px; background: var(--it-red); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1.1em; }
-        .preview { white-space: pre-wrap; background: #fff; border: 2px dashed #ccc; padding: 20px; margin-top: 15px; display: none; }
-
-        /* Guida Table & Info */
-        .guide-box { background: #fff; border: 1px solid #eee; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
-        .guide-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .guide-table td, .guide-table th { border: 1px solid #eee; padding: 12px; font-size: 0.9em; }
-        .guide-table th { background: #f8f9fa; text-align: left; }
-        .nota-tr { color: #888; font-size: 0.8em; font-style: italic; }
-        .table-container {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin-bottom: 20px;
-            border: 1px solid #eee;
-            border-radius: 8px;
-        }
-        .email-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .email-grid div:nth-child(3) {
-            grid-column: span 2;
-        }
-
-        @media screen and (max-width: 600px) {
-            .main-header { font-size: 1.1em; padding: 10px; gap: 8px; }
-            .italy-small-logo { width: 18px; }
-            body { padding: 5px; }
-            .container { border-radius: 0; box-shadow: none; width: 100%; }
-            .tab-btn { padding: 10px 5px; font-size: 0.8em; }
-            .content { padding: 15px; }
-            .kb { gap: 4px; padding: 5px; flex-wrap: wrap; }
-            .key { padding: 6px 10px; font-size: 0.9em; flex: 1 1 auto; text-align: center; }
-            .guide-table { font-size: 0.75em; }
-            .guide-table td, .guide-table th { padding: 6px 4px; }
-            .phrase-btn { font-size: 0.75em; padding: 5px 10px; }
-            input, select, textarea { font-size: 0.9em; }
-            .wa-box { height: 300px; }
-            .email-grid, .sal-group {
-                flex-direction: column !important;
-                display: flex !important;
-                gap: 12px;
-            }
-            .email-grid input, .sal-group input, .sal-group select {
-                width: 100% !important;
-                box-sizing: border-box;
-                margin-bottom: 5px;
-            }
-        }
-    </style>
-    <script src="shared.js"></script>
+.total{max-width:760px;margin-top:26px;border-top:3px solid var(--ink);padding-top:14px}
+.total .big{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(30px,6vw,44px);font-weight:800;color:var(--r)}
+footer.site{background:var(--g);color:#fff}
+footer.site .wrap{padding-block:22px;font-size:14px}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr) 80px}.hero .art{width:80px;height:80px}.box{grid-template-columns:minmax(0,1fr)}.box .art{display:none}}
+.theory{border-top:3px solid var(--ink);margin-top:20px;padding-top:4px;max-width:760px}
+.theory p{margin:12px 0}
+.theory i{font-style:italic;color:var(--rd)}
+.tb{border-collapse:collapse;margin:12px 0;font-size:15px;width:100%}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:start;vertical-align:top}
+.tb th{font-size:13px;color:var(--mut);font-weight:600}
+.tb b{color:var(--r)}
+.spk{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:var(--card);border-radius:999px;width:36px;height:36px;padding:0;vertical-align:middle;margin-inline-start:6px}
+.spk svg{width:17px;height:17px}
+.spk.on{background:var(--y);border-color:var(--y)}
+.fx .spk{width:30px;height:30px;margin-inline-start:4px}
+.opts.col{flex-direction:column;align-items:stretch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px;max-width:760px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pane[hidden]{display:none}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fld{display:grid;gap:4px}
+.fld>span,.lbl{font-size:14px;font-weight:700}
+.lbl small,.fld small{font-weight:400;color:var(--mut)}
+.inp,select.inp,textarea.inp{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+textarea.inp{min-height:150px;resize:vertical}
+.inp:focus{border-color:var(--ink)}
+.blk{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.salrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+@media(max-width:560px){.salrow{grid-template-columns:minmax(0,1fr)}}
+.cat{font-size:13px;font-weight:700;color:var(--r);margin-top:6px}
+.pb{display:flex;flex-wrap:wrap;gap:8px}
+.ph{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-height:44px;text-align:start;font-size:15px;display:grid;gap:2px}
+.ph:hover{border-color:var(--ink)}
+.ph b{font-weight:700}
+.ph small{color:var(--mut);font-size:13px}
+.ph .tag{color:var(--r);font-weight:700;font-size:12px}
+.warn{background:var(--nobg);border-radius:12px;padding:10px 12px;font-size:15px}
+.warn small,.okmsg small{display:block;color:var(--mut)}
+.okmsg{background:var(--okbg);border-radius:12px;padding:10px 12px;font-size:15px}
+.mail{border:1px solid var(--line);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:16px;background:#fff}
+.mail .hd{color:var(--mut);font-size:14px}
+.chat{background:#f3e6c9 url(wa-bg3.webp) 30px 0/240px auto repeat;border-radius:14px;padding:12px;height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:80%;padding:8px 12px;border-radius:14px;font-size:16px;line-height:1.4;box-shadow:0 1px 1px #0001}
+.bub.them{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.bub.me{background:#d9f5c9;align-self:flex-end;border-top-right-radius:4px}
+.bub small{display:block;color:var(--mut);font-size:13px}
+.send{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+.send button{border:0;border-radius:50%;width:48px;height:48px;background:var(--g);color:#fff;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip:hover{border-color:var(--ink)}
+.note{font-size:14px;color:var(--mut);font-style:italic;margin:0}
+.gbox{border-top:1px solid var(--line);padding:14px 0 4px}
+.gbox h4{font-family:"Bodoni Moda",Georgia,serif;font-size:20px;margin:0 0 6px}
+.gbox ul{margin:8px 0;padding-inline-start:22px}.gbox li{margin:6px 0}
+.scroll{overflow-x:auto}
+.scroll .tb{min-width:560px}
+</style>
 </head>
 <body>
+<header class="top">
+<div class="wrap">
+<div>
+<h1>Italiano</h1>
+<p>Scrittura digitale · e-mail, messaggi e regole</p>
+<div class="lang" role="group" aria-label="Spiegazioni"><span>Spiegazioni:</span><button id="lg-tr" data-lang="tr" aria-pressed="true">TR</button><button id="lg-en" data-lang="en" aria-pressed="false">EN</button></div>
+</div>
+<div id="hdart"></div>
+</div>
+<div class="flag"></div>
+</header>
+<nav class="bar" aria-label="Navigazione"><div class="wrap"><a href="#" id="menu-btn">← Ana Menü</a></div></nav>
 
-<div class="main-header" style="background:#fff; border:3px solid red; padding:10px;">
-    <div class="lang-btns">
-        <span style="font-size:0.75em; font-weight:normal; color:#666; margin-right:3px;">Spiegazioni:</span>
-        <button id="btn-tr" class="lang-btn active" onclick="setLang('tr')">TR</button>
-        <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
-    </div>
+<main class="wrap">
+<div class="hero">
+<div><div class="kick">2 esercizi · guida delle regole</div><h2>L'Atelier digitale di scrittura</h2>
+<p class="lead">Scrivi un'e-mail formale o informale, chatta su WhatsApp e ripassa le regole della netiquette.</p>
+<span class="tr l-tr">Resmi ya da samimi bir e-posta yaz, WhatsApp'ta sohbet et ve dijital görgü kurallarını tekrar et.</span><span class="tr l-en">Write a formal or informal e-mail, chat on WhatsApp and review the rules of digital etiquette.</span></div>
+<div id="heroart"></div>
 </div>
 
-<div class="header-line">
-    <div class="line-green"></div>
-    <div class="line-white"></div>
-    <div class="line-red"></div>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-email" aria-selected="true" data-tab="p-email">Scrivi l'e-mail</button>
+<button role="tab" id="t-wa" aria-selected="false" data-tab="p-wa">WhatsApp</button>
+<button role="tab" id="t-rules" aria-selected="false" data-tab="p-rules">Guida delle regole</button>
 </div>
 
-<div class="kb">
-    <button class="key" onclick="insC('à')">à</button><button class="key" onclick="insC('è')">è</button>
-    <button class="key" onclick="insC('é')">é</button><button class="key" onclick="insC('ì')">ì</button>
-    <button class="key" onclick="insC('ò')">ò</button><button class="key" onclick="insC('ù')">ù</button>
+<!-- ESERCIZIO 1 -->
+<div class="pane" id="p-email" role="tabpanel">
+<section class="sheet">
+<header><div class="sh-top"><div><div class="sh-n">Esercizio 1 · scrittura</div><h3 class="sh-t">Scrivi l'e-mail</h3></div></div>
+<p class="cons">Compila i campi, scegli i saluti e controlla la coerenza. <button class="gl" data-gl aria-expanded="false" aria-label="Spiegazione">?</button></p>
+<p class="gloss" hidden><span class="l-tr">Alanları doldur, hitapları seç ve uyumu kontrol et.</span><span class="l-en">Fill in the fields, choose the greetings and check that they match.</span></p></header>
+
+<div class="blk">
+<div class="acc" aria-label="Lettere accentate"><button data-acc="à">à</button><button data-acc="è">è</button><button data-acc="é">é</button><button data-acc="ì">ì</button><button data-acc="ò">ò</button><button data-acc="ù">ù</button></div>
+<div class="fields">
+<label class="fld"><span>Mittente <small class="l-tr">(gönderen)</small><small class="l-en">(sender)</small></span><input class="inp" id="efrom" data-ph-tr="İsminiz" data-ph-en="Your name"></label>
+<label class="fld"><span>Destinatario <small class="l-tr">(alıcı)</small><small class="l-en">(recipient)</small></span><input class="inp" id="eto" data-ph-tr="Alıcının adı" data-ph-en="Recipient's name"></label>
+<label class="fld"><span>Oggetto <small class="l-tr">(konu)</small><small class="l-en">(subject)</small></span><input class="inp" id="eobj" data-ph-tr="Konu…" data-ph-en="Subject…"></label>
+</div>
 </div>
 
-<div class="tabs">
-    <button class="tab-btn active" onclick="tabNav(event, 'email-tab')">📧 Scrivi l'E-mail</button>
-    <button class="tab-btn" onclick="tabNav(event, 'wa-tab')">💬 WhatsApp</button>
-    <button class="tab-btn" onclick="tabNav(event, 'rules-tab')">📖 Guida delle Regole</button>
+<div class="blk">
+<span class="lbl">Saluto iniziale e nome <small class="l-tr">(hitap + alıcının adı)</small><small class="l-en">(greeting + recipient's name)</small></span>
+<div class="salrow"><select class="inp" id="esal" aria-label="Saluto iniziale"></select><input class="inp" id="esal-name" placeholder="Es: Rossi o Giulia…" aria-label="Nome"></div>
 </div>
 
-<div id="email-tab" class="content active">
-    <div class="email-grid">
-        <div><label>Mittente</label><input type="text" id="efrom" onfocus="curF(this)" placeholder="İsminiz"></div>
-        <div><label>Destinatario</label><input type="text" id="eto" onfocus="curF(this)" placeholder="Alıcı İsmi"></div>
-        <div><label>Oggetto <span class="i18n" data-tr="(Konu)" data-en="(Subject)">(Konu)</span></label><input type="text" id="eobj" onfocus="curF(this)" placeholder="Konu..."></div>
-    </div>
-
-    <label>Saluto Iniziale e Nome <span class="nota-tr i18n" data-tr="(Hitap + Alıcı İsmi)" data-en="(Greeting + Recipient Name)">(Hitap + Alıcı İsmi)</span></label>
-    <div class="sal-group">
-        <select id="esal" style="flex: 1.5; margin-bottom: 0;">
-        <optgroup label="Formalità Estrema (FE)">
-            <option value="Sua Santità" data-type="formal" data-tr="[FE] Sua Santità (Papa)" data-en="[FE] Sua Santità (Pope)">[FE] Sua Santità (Papa)</option>
-            <option value="Onorevole Presidente" data-type="formal" data-tr="[FE] Onorevole Presidente (Cumhurbaşkanı)" data-en="[FE] Onorevole Presidente (President)">[FE] Onorevole Presidente (Cumhurbaşkanı)</option>
-            <option value="Pregiatissimo Onorevole" data-type="formal" data-tr="[FE] Pregiatissimo Onorevole (Milletvekili)" data-en="[FE] Pregiatissimo Onorevole (Member of Parliament)">[FE] Pregiatissimo Onorevole (Milletvekili)</option>
-            <option value="Pregiatissimo Signor Ambasciatore" data-type="formal" data-tr="Signor Ambasciatore (Büyükelçi - Eril)" data-en="Signor Ambasciatore (Ambassador - Masc.)">Signor Ambasciatore (Büyükelçi - Eril)</option>
-            <option value="Gentilissima Signora Ambasciatrice" data-type="formal" data-tr="Signora Ambasciatrice (Büyükelçi - Dişil)" data-en="Signora Ambasciatrice (Ambassador - Fem.)">Signora Ambasciatrice (Büyükelçi - Dişil)</option>
-            <option value="Egregio Signor Console" data-type="formal" data-tr="Signor Console (Konsolos - Eril)" data-en="Signor Console (Consul - Masc.)">Signor Console (Konsolos - Eril)</option>
-            <option value="Egregia Signora Console" data-type="formal" data-tr="Signora Console (Konsolos - Dişil)" data-en="Signora Console (Consul - Fem.)">Signora Console (Konsolos - Dişil)</option>
-        </optgroup>
-        <optgroup label="Formale (F)">
-            <option value="Gentile Signore" data-type="formal" data-tr="Gentile Signore (Bay...)" data-en="Gentile Signore (Mr...)">Gentile Signore (Bay...)</option>
-            <option value="Gentile Signora" data-type="formal" data-tr="Gentile Signora (Bayan...)" data-en="Gentile Signora (Ms/Mrs...)">Gentile Signora (Bayan...)</option>
-            <option value="Egregio Dottore" data-type="formal" data-tr="Egregio Dottore (Eril Akademik)" data-en="Egregio Dottore (Masc. Academic)">Egregio Dottore (Eril Akademik)</option>
-            <option value="Egregia Dottoressa" data-type="formal" data-tr="Egregia Dottoressa (Dişil Akademik)" data-en="Egregia Dottoressa (Fem. Academic)">Egregia Dottoressa (Dişil Akademik)</option>
-            <option value="A chi di competenza" data-type="formal" data-tr="A chi di competenza (İlgili Makama)" data-en="A chi di competenza (To Whom It May Concern)">A chi di competenza (İlgili Makama)</option>
-        </optgroup>
-        <optgroup label="Formale (Ünvanlar / Titoli)" data-tr-label="Formale (Ünvanlar / Titoli)" data-en-label="Formale (Titles / Titoli)">
-            <option value="Gentile Dottore" data-type="formal">Gentile Dottore</option>
-            <option value="Gentile Dottoressa" data-type="formal">Gentile Dottoressa</option>
-            <option value="Gentile Professore" data-type="formal">Gentile Professore</option>
-            <option value="Gentile Professoressa" data-type="formal">Gentile Professoressa</option>
-            <option value="Gentile Avvocato" data-type="formal">Gentile Avvocato</option>
-            <option value="Gentile Ingegnere" data-type="formal">Gentile Ingegnere</option>
-            <option value="Gentile Architetto" data-type="formal">Gentile Architetto</option>
-        </optgroup>
-        <optgroup label="Informale (I)">
-            <option value="Caro" data-type="informal" data-tr="Caro (Erkek - Eril)" data-en="Caro (Male - Masc.)">Caro (Erkek - Eril)</option>
-            <option value="Cara" data-type="informal" data-tr="Cara (Kadın - Dişil)" data-en="Cara (Female - Fem.)">Cara (Kadın - Dişil)</option>
-            <option value="Carissimo" data-type="informal" data-tr="Carissimo (Erkek - Eril)" data-en="Carissimo (Male - Masc.)">Carissimo (Erkek - Eril)</option>
-            <option value="Carissima" data-type="informal" data-tr="Carissima (Kadın - Dişil)" data-en="Carissima (Female - Fem.)">Carissima (Kadın - Dişil)</option>
-            <option value="Ciao" data-type="informal">Ciao</option>
-            <option value="Ehilà" data-type="informal">Ehilà</option>
-            <option value="Buongiorno" data-type="informal">Buongiorno</option>
-        </optgroup>
-    </select>
-    <input type="text" id="esal-name" onfocus="curF(this)" placeholder="Es: Rossi o Giulia..." style="flex: 1; margin-bottom: 0;">
-    </div>
-    <div class="phrase-bank">
-    <label>Banca delle Frasi <span class="nota-tr i18n" data-tr="(Cümle Bankası - Tıkla ve Ekle)" data-en="(Phrase Bank – Click to Insert)">(Cümle Bankası - Tıkla ve Ekle)</span></label>
-
-    <div class="cat-title">Sociale &amp; Informale <span class="i18n" data-tr="(Sosyal ve Samimi)" data-en="(Social &amp; Casual)">(Sosyal ve Samimi)</span></div>
-    <button class="phrase-btn" onclick="p('Ti scrivo per chiederti un favore.')">Chiedere un favore <span class="i18n" data-tr="(Bir iyilik istemek için yazıyorum)" data-en="(I'm writing to ask you a favor)">(Bir iyilik istemek için yazıyorum)</span><b>[I]</b></button>
-    <button class="phrase-btn" onclick="p('Come va? Spero che tutto proceda per il meglio.')">Come va? <span class="i18n" data-tr="(Nasıl gidiyor? Umarım her şey yolundadır)" data-en="(How's it going? I hope everything is fine)">(Nasıl gidiyor? Umarım her şey yolundadır)</span><b>[I]</b></button>
-    <button class="phrase-btn" onclick="p('Spero che tu stia bene e che passerai una bella settimana.')">Spero tu stia bene <span class="i18n" data-tr="(Umarım iyisindir ve güzel bir hafta geçirirsin)" data-en="(I hope you're well and have a great week)">(Umarım iyisindir ve güzel bir hafta geçirirsin)</span><b>[I]</b></button>
-    <button class="phrase-btn" onclick="p('Volevo solo salutarti e sapere come stai.')">Salutare <span class="i18n" data-tr="(Sadece merhaba demek ve nasıl olduğunu bilmek istedim)" data-en="(I just wanted to say hello and see how you are)">(Sadece merhaba demek ve nasıl olduğunu bilmek istedim)</span><b>[I]</b></button>
-    <button class="phrase-btn" onclick="p('Ci sentiamo presto per organizzare qualcosa di bello.')">Ci sentiamo presto <span class="i18n" data-tr="(Yakında güzel bir şeyler ayarlamak için haberleşiriz)" data-en="(We'll be in touch soon to plan something nice)">(Yakında güzel bir şeyler ayarlamak için haberleşiriz)</span><b>[I]</b></button>
-
-    <div class="cat-title">Inizio &amp; Richieste <span class="i18n" data-tr="(Giriş ve Talepler)" data-en="(Opening &amp; Requests)">(Giriş ve Talepler)</span></div>
-    <button class="phrase-btn" onclick="p('Le scrivo per avere maggiori informazioni riguardo al corso.')">Richiesta info <span class="i18n" data-tr="(Kurs hakkında daha fazla bilgi almak için yazıyorum)" data-en="(I'm writing to get more information about the course)">(Kurs hakkında daha fazla bilgi almak için yazıyorum)</span><b>[F]</b></button>
-    <button class="phrase-btn" onclick="p('In allegato alla presente, Le invio il documento richiesto.')">In allegato <span class="i18n" data-tr="(Bu yazıya ek olarak, istenen belgeyi sunuyorum)" data-en="(Attached to this letter, I am sending the requested document)">(Bu yazıya ek olarak, istenen belgeyi sunuyorum)</span><b>[I/F]</b></button>
-    <button class="phrase-btn" onclick="p('Volevo chiederLe se fosse possibile spostare il nostro incontro.')">Spostare incontro <span class="i18n" data-tr="(Görüşmemizi ertelemenin mümkün olup olmadığını sormak istedim)" data-en="(I wanted to ask if it's possible to reschedule our meeting)">(Görüşmemizi ertelemenin mümkün olup olmadığını sormak istedim)</span><b>[F]</b></button>
-    <button class="phrase-btn" onclick="p('La contatto per confermare la mia partecipazione all\'evento.')">Conferma <span class="i18n" data-tr="(Etkinliğe katılımımı onaylamak için sizinle iletişime geçiyorum)" data-en="(I'm contacting you to confirm my attendance at the event)">(Etkinliğe katılımımı onaylamak için sizinle iletişime geçiyorum)</span><b>[F]</b></button>
-
-    <div class="cat-title">Chiusura <span class="i18n" data-tr="(Kapanış)" data-en="(Closing)">(Kapanış)</span></div>
-    <button class="phrase-btn" onclick="p('Resto in attesa di una Sua gentile risposta.')">In attesa di risposta <span class="i18n" data-tr="(Nazik cevabınızı bekliyorum)" data-en="(I await your kind reply)">(Nazik cevabınızı bekliyorum)</span><b>[F]</b></button>
-    <button class="phrase-btn" onclick="p('Ci sentiamo presto per definire meglio tutti i dettagli.')">Definire dettagli <span class="i18n" data-tr="(Tüm detayları netleştirmek için yakında haberleşiriz)" data-en="(We'll be in touch soon to clarify all the details)">(Tüm detayları netleştirmek için yakında haberleşiriz)</span><b>[I/F]</b></button>
-    <button class="phrase-btn" onclick="p('La ringrazio ancora per la Sua cortese disponibilità.')">Ringraziamento <span class="i18n" data-tr="(Nazik müsaitliğiniz için tekrar teşekkür ederim)" data-en="(I thank you again for your kind availability)">(Nazik müsaitliğiniz için tekrar teşekkür ederim)</span><b>[F]</b></button>
-    <button class="phrase-btn" onclick="p('Spero di risentirLa presto e Le auguro una buona giornata.')">Auguri finali <span class="i18n" data-tr="(Yakında tekrar görüşmek dileğiyle, iyi günler dilerim)" data-en="(Hoping to hear from you soon, I wish you a good day)">(Yakında tekrar görüşmek dileğiyle, iyi günler dilerim)</span><b>[F]</b></button>
-
-    <div class="cat-title">Appuntamenti &amp; Tecnica <span class="i18n" data-tr="(Randevu ve Teknik)" data-en="(Appointments &amp; Technical)">(Randevu ve Teknik)</span></div>
-    <button class="phrase-btn" onclick="p('Ricordate l\'appuntamento di domenica per la nostra gita, vero?')">Ricordate la gita? <span class="i18n" data-tr="(Pazar günkü gezi randevusunu hatırlıyorsunuz, değil mi?)" data-en="(You remember Sunday's trip appointment, right?)">(Pazar günkü gezi randevusunu hatırlıyorsunuz, değil mi?)</span><b>[I/F]</b></button>
-    <button class="phrase-btn" onclick="p('Vorrei fissare un appuntamento per discutere del nuovo progetto.')">Fissare appuntamento <span class="i18n" data-tr="(Yeni projeyi tartışmak için bir randevu ayarlamak isterim)" data-en="(I would like to schedule a meeting to discuss the new project)">(Yeni projeyi tartışmak için bir randevu ayarlamak isterim)</span><b>[I/F]</b></button>
-    <button class="phrase-btn" onclick="p('Non riesco a scaricare il file; potrebbe inviarmelo di nuovo?')">Errore download <span class="i18n" data-tr="(Dosyayı indiremiyorum; tekrar gönderebilir misiniz?)" data-en="(I can't download the file; could you send it again?)">(Dosyayı indiremiyorum; tekrar gönderebilir misiniz?)</span><b>[F]</b></button>
-    <button class="phrase-btn" onclick="p('Ho riscontrato un problema tecnico con il link che mi ha inviato.')">Problema link <span class="i18n" data-tr="(Gönderdiğiniz bağlantıda teknik bir sorunla karşılaştım)" data-en="(I encountered a technical problem with the link you sent)">(Gönderdiğiniz bağlantıda teknik bir sorunla karşılaştım)</span><b>[F]</b></button>
-</div>
-    <textarea id="ebody" rows="5" onfocus="curF(this)" placeholder="Il tuo messaggio...(Mesajınız...)"></textarea>
-
-    <label>Saluto finale</label>
-    <select id="esal-fin">
-        <option value="Voglia gradire i miei più devoti ossequi" data-type="formal">[FE] Più devoti ossequi</option>
-        <option value="In attesa di un Suo riscontro, porgo distinti saluti" data-type="formal">[F] In attesa di riscontro, porgo distinti saluti</option>
-        <option value="Distinti saluti" data-type="formal">[F] Distinti saluti</option>
-        <option value="Cordiali saluti" data-type="formal">[N] Cordiali saluti</option>
-        <option value="Un caro saluto" data-type="informal">[I] Un caro saluto / A presto</option>
-        <option value="Un abbraccio" data-type="informal">[I] Un abbraccio</option>
-        <option value="A presto" data-type="informal">[I] A presto</option>
-        <option value="Tanti baci / tvb" data-type="informal">[I] Tanti baci / tvb</option>
-    </select>
-
-    <button class="btn-red" onclick="genE()">Genera Email &amp; Controlla Coerenza</button>
-
-    <div id="w-box" class="warning">⚠️ Attenzione! Il saluto iniziale e quello finale non sono coerenti. <span class="i18n" data-tr="(Dikkat! Başlangıç ve bitiş hitapları birbiriyle uyumlu değil.)" data-en="(Caution! The opening and closing greetings are inconsistent.)">(Dikkat! Başlangıç ve bitiş hitapları birbiriyle uyumlu değil.)</span></div>
-    <div id="p-box" class="preview"></div>
+<div class="blk">
+<span class="lbl">Banca delle frasi <small class="l-tr">(cümle bankası: dokun, metne eklensin)</small><small class="l-en">(phrase bank: tap to add it to the text)</small></span>
+<div id="bank"></div>
+<label class="fld"><span>Messaggio <small class="l-tr">(mesajın)</small><small class="l-en">(your message)</small></span><textarea class="inp" id="ebody" data-ph-tr="Il tuo messaggio… (Mesajın…)" data-ph-en="Il tuo messaggio… (Your message…)"></textarea></label>
 </div>
 
-<div id="wa-tab" class="content">
-    <div class="wa-box" id="wa-dis">
-        <div class="bubble theirs">Ciao! Tutto bene? Ci vediamo stasera?</div>
-    </div>
-    <div style="display:flex; gap:10px; margin-top:15px;">
-        <input type="text" id="wa-in" onfocus="curF(this)" placeholder="Messaggio...">
-        <button onclick="sw()" style="background:var(--it-green); color:white; border:none; border-radius:50%; width:45px; height:45px;">➤</button>
-    </div>
-    <div style="margin-top:10px;">
-        <label class="nota-tr">Scorciatoie SMS <span class="i18n" data-tr="(Kısaltmalar)" data-en="(Abbreviations)">(Kısaltmalar)</span>:</label>
-        <button class="phrase-btn" onclick="pwa('cmq')">cmq (comunque)</button>
-        <button class="phrase-btn" onclick="pwa('grz')">grz (grazie)</button>
-        <button class="phrase-btn" onclick="pwa('xké')">xké (perché)</button>
-        <button class="phrase-btn" onclick="pwa('pfv')">pfv (per favore)</button>
-        <button class="phrase-btn" onclick="pwa('tat')">tat (ti amo tanto)</button>
-        <button class="phrase-btn" onclick="pwa('x')">x (per)</button>
-        <button class="phrase-btn" onclick="pwa('tvb')">tvb (ti voglio bene)</button>
-        <div style="margin-top:10px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="phrase-btn" style="background:#e6f9ff; border:1px solid #00aaff;" onclick="parolaGiorno_A1_B1()">💡 Parola del Giorno A1-B1 (Base)</button>
-            <button class="phrase-btn" style="background:#fff9e6; border:1px solid #ffd700;" onclick="parolaGiorno_B1_C1()">💡 Parola del Giorno B1-C1 (Avanzato)</button>
-        </div>
-        <div style="margin-top:8px;">
-            <small style="color: #666; font-style: italic; display: block;">
-            Nota: World Emoji Day è il 17 luglio
-            <span style="font-style: normal; display: inline-block;">📅</span>
-            perciò l'emoji non cambia, ma la parola sì!
-            </small>
-        </div>
-    </div>
+<div class="blk">
+<label class="fld"><span>Saluto finale <small class="l-tr">(kapanış)</small><small class="l-en">(closing)</small></span><select class="inp" id="esal-fin"></select></label>
 </div>
 
-<div id="rules-tab" class="content">
-    <h3 style="color:var(--it-red);">📖 Guida delle Regole (Digital Netiquette)</h3>
-
-    <div class="guide-box" style="border-left:5px solid var(--it-red);">
-        <h4>🎯 "Gentile" Nasıl Kullanılır?</h4>
-        <p><i>Gentile</i> İtalyancada en yaygın, nötr ve profesyonel hitaptır. Ancak arkasından mutlaka bir <b>isim</b> veya <b>ünvan</b> gelmelidir. Tek başına "Gentile," demek yanlıştır.</p>
-        <div class="table-container"> <table class="guide-table">
-            <tr style="background:#f8f9fa;"><th>Hitap</th><th>Örnek</th><th>Not</th></tr>
-            <tr><td><b>Gentile + Cognome (Soyadı)</b></td><td>Gentile Signor Rossi</td><td>Soyadı biliniyorsa en resmi olandır.</td></tr>
-            <tr><td><b>Gentile + Titolo (Ünvan)</b></td><td>Gentile Dottore/Dottoressa</td><td>Akademik mezuniyet varsa.</td></tr>
-            <tr><td><b>Gentile + Signore/a</b></td><td>Gentile Signore/Signora</td><td>İsim bilinmiyorsa kullanılır.</td></tr>
-        </table> </div>
-    </div>
-    <div class="guide-box" style="border-left:5px solid #ffa500;">
-        <h4>🎓 Titoli comuni e le loro abbreviazioni (Yaygın Ünvanlar ve Kısaltmaları)</h4>
-        <p>İtalyancada <b>titolo</b> kullanımı, yazışmanın resmiyetini belirler. Kısaltmalar genellikle nokta ile biter:</p>
-        <div class="table-container"> <table class="guide-table">
-            <tr style="background:#f8f9fa;"><th>Ünvan (Kısaltma)</th><th>Kullanım Alanı</th></tr>
-            <tr><td><b>Dottore (Dott.) / Dottoressa (Dott.ssa)</b></td><td>Üniversite mezunu herkes için kullanılan temel ünvandır.</td></tr>
-            <tr><td><b>Professore (Prof.) / Professoressa (Prof.ssa)</b></td><td>Akademisyenler veya öğretmenler için kullanılır.</td></tr>
-            <tr><td><b>Avvocato (Avv.)</b></td><td>Avukatlar için kullanılan mesleki bir ünvandır.</td></tr>
-            <tr><td><b>Ingegnere (Ing.)</b></td><td>Mühendisler için kullanılan mesleki bir ünvandır.</td></tr>
-            <tr><td><b>Architetto (Arch.)</b></td><td>Mimarlar için kullanılan mesleki bir ünvandır.</td></tr>
-        </table> </div>
-    </div>
-
-    <div class="guide-box" style="border-left:5px solid var(--f);">
-        <h4>📧 Regole di scrittura dell'e-mail-solo digitale (E-posta Yazım Kuralları-sadece dijital)</h4>
-                 <i><h4>anche...📧 Netiquette dell'e-mail-Regole di buona educazione (E-posta Netiquette-Görgü Kuralları)</h4></i>
-        <ul>
-            <li><b>Oggetto:</b> E-postanın konusu mutlaka kısa ve öz yazılmalıdır, asla boş bırakılmamalıdır. E-postanın "kimlik kartı" gibidir. (Es: Richiesta di informazioni).</li>
-            <li><b>Livello di formalità:</b> Tanımadığınız birine hitap ederken ve resmi yazışmalarda <b>"Lei"</b> (Siz) formu kullanılır ve genellikle büyük harfle başlar<i><b> (Dare del Lei...Suo, Le, La)</b></i>.</li>
-            <li><b>Allegati:</b> Bir dosya eklediğinizde "In allegato..." kalıbını mutlaka kullanın.</li>
-        </ul>
-    </div>
-    <div class="guide-box" style="border-left:5px solid var(--it-green); margin-top:20px;">
-        <h4 style="color:var(--it-green);">🖇️ Come gestire gli Allegati (Ek Dosyalar)</h4>
-        <p>İtalyanca resmi yazışmalarda dosya eklerini belirtirken kullanılan profesyonel kalıplar ve kelime farkları:</p>
-
-        <div class="table-container" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-            <table class="guide-table" style="min-width: 600px;">
-                <tr style="background:#f0f9f0;">
-                    <th>İngilizce</th>
-                    <th>İtalyanca (Resmi)</th>
-                    <th>Kullanım Notu</th>
-                </tr>
-                <tr>
-                    <td>Please find attached...</td>
-                    <td><b>In allegato Le/Vi invio...</b></td>
-                    <td>En yaygın ve güvenli kalıptır.</td>
-                </tr>
-                <tr>
-                    <td>Attached is...</td>
-                    <td><b>Si prega di trovare in allegato...</b></td>
-                    <td>İngilizceye birebir en yakın, resmi form.</td>
-                </tr>
-                <tr>
-                    <td>I am attaching...</td>
-                    <td><b>Allego alla presente (mail)...</b></td>
-                    <td>"Bu e-postaya ekliyorum" anlamında profesyoneldir.</td>
-                </tr>
-                <tr>
-                    <td>As requested, attached...</td>
-                    <td><b>Come richiesto, invio in allegato...</b></td>
-                    <td>"İsteğiniz üzerine ekte gönderiyorum..."</td>
-                </tr>
-            </table>
-        </div>
-
-        <div style="background:#fdfdfd; padding:15px; margin-top:15px; border:1px solid #eee; border-radius:8px; font-size:0.95em;">
-            <strong>📄 Kelime Seçimi (Nüanslar):</strong><br>
-            • <b>Il documento:</b> Genel belge/evrak (Kimlik, kontrat vb.).<br>
-            • <b>La relazione:</b> Analiz ve yorum içeren detaylı "rapor" (Relazione finale).<br>
-            • <b>Il rapporto:</b> Teknik veya istatistiksel rapor (Rapporto vendite).<br>
-            • <b>La pratica:</b> Bir işleme ait tüm evraklar (Dossier/İşlem dosyası).<br><br>
-
-            <strong>💡 Örnek Cümleler:</strong><br>
-            • <i>"In allegato Le invio il documento richiesto."</i> (İstediğiniz belgeyi ekte size gönderiyorum.)<br>
-            • <i>"Si prega di trovare in allegato la relazione finale."</i> (Ekli son raporu bulabilirsiniz.)
-        </div>
-    </div>
-
-    <div class="guide-box" style="border-left:5px solid var(--it-red); background:#fff9f9;">
-        <h4>🚫 Nelle e-mail che richiedono un linguaggio formale <i>(Resmi bir dille yazılması gereken e-maillerde) </i></h4>
-        <p><b>Parole ed espressioni da evitare (Kaçınılması Gerekenler):</b></p>
-        <p>Resmi bir e-postayı profesyonel göstermek için aşağıdaki ifadelerden kaçınmalı ve yerine daha uygun olanları tercih etmelisiniz:</p>
-        <table class="guide-table">
-            <tr style="background:#fff5f5;">
-                <th>❌ Kaçının (Evitare)</th>
-                <th>✅ Tercih Edin (Preferire)</th>
-                <th>Nota</th>
-            </tr>
-            <tr>
-                <td><b>Ciao / Ehilà</b></td>
-                <td><b>Gentile / Egregio</b></td>
-                <td>Resmi yazışmalar için giriş hitaplarıdır.</td>
-            </tr>
-            <tr>
-                <td><b>grz / pfv / cmq</b></td>
-                <td><b>Grazie / Per favore / Comunque</b></td>
-                <td>Resmi yazışmalarda asla dijital kısaltma kullanmayın.</td>
-            </tr>
-            <tr>
-                <td><b>Voglio...</b></td>
-                <td><b>Vorrei / Gradirei...</b></td>
-                <td>"Voglio" (İstiyorum) çok agresiftir; nezaket için <b><i>Condizionale</i></b> (şart kipi) tercih edilmelidir.</td>
-            </tr>
-            <tr>
-                <td><b>Fammi sapere</b></td>
-                <td><b>Resto in attesa di un Suo riscontro</b></td>
-                <td>"Haber ver" yerine resmi "Yanıtınızı bekliyorum" kalıbıdır.</td>
-            </tr>
-        </table>
-    </div>
-
-    <div class="guide-box" style="border-left:5px solid var(--it-green);">
-        <h4>📱 Messaggistica Digitale-SMS &amp; WhatsApp (Dijital Mesajlaşma)</h4>
-        <p>Resmiyetin en düşük olduğu alandır. Kısaltmalar (cmq, grz, xké) hız kazandırır ancak resmi makamlara yazarken asla kullanılmaz.</p>
-    </div>
-
-    <div class="guide-box" style="border-left:5px solid var(--it-green);">
-        <h4>📐 Accordo grammaticale e formule di saluto (Gramer ve Hitap Uyumu)</h4>
-        <p>Hitap ve kapanışın resmiyet seviyesi mutlaka aynı olmalıdır (Controllo di Coerenza):</p>
-        <ul>
-            <li><b>Caro/a:</b> Samimi (Arkadaş/Aile) -> Kapanış: <i>Un abbraccio</i>.</li>
-            <li><b>Egregio/Gentile:</b> Resmi (İş/Hoca) -> Kapanış: <i>Distinti saluti</i>.</li>
-        </ul>
-    </div>
+<footer>
+<div class="row"><button class="btn" id="gen">Genera l'e-mail e controlla la coerenza</button><button class="btn ghost" id="copy" hidden>Copia</button></div>
+<div id="check"></div>
+<div id="preview"></div>
+</footer>
+</section>
 </div>
+
+<!-- ESERCIZIO 2 -->
+<div class="pane" id="p-wa" role="tabpanel" hidden>
+<section class="sheet">
+<header><div class="sh-top"><div><div class="sh-n">Esercizio 2 · chat</div><h3 class="sh-t">Chatta su WhatsApp</h3></div></div>
+<p class="cons">Rispondi a Giggetto in italiano. Prova anche le abbreviazioni. <button class="gl" data-gl aria-expanded="false" aria-label="Spiegazione">?</button></p>
+<p class="gloss" hidden><span class="l-tr">Giggetto'ya İtalyanca cevap ver. Kısaltmaları da dene.</span><span class="l-en">Reply to Giggetto in Italian. Try the abbreviations too.</span></p></header>
+<div class="blk">
+<div class="chat" id="chat" aria-live="polite"><div class="bub them">Ciao! Tutto bene? Ci vediamo stasera?</div></div>
+<div class="send"><input class="inp" id="wa-in" placeholder="Messaggio…" aria-label="Messaggio"><button id="wa-send" aria-label="Invia">➤</button></div>
+<div class="acc" aria-label="Lettere accentate"><button data-acc="à">à</button><button data-acc="è">è</button><button data-acc="é">é</button><button data-acc="ì">ì</button><button data-acc="ò">ò</button><button data-acc="ù">ù</button></div>
+</div>
+<div class="blk">
+<span class="lbl">Scorciatoie SMS <small class="l-tr">(kısaltmalar)</small><small class="l-en">(abbreviations)</small></span>
+<div class="chips" id="abbr"></div>
+<span class="lbl">Parola del giorno <small class="l-tr">(günün kelimesi)</small><small class="l-en">(word of the day)</small></span>
+<div class="chips"><button class="chip" data-pdg="base">Parola del giorno A1–B1 (base)</button><button class="chip" data-pdg="adv">Parola del giorno B1–C1 (avanzato)</button></div>
+<p class="note">Nota: il World Emoji Day è il 17 luglio, perciò l'emoji non cambia, ma la parola sì!</p>
+</div>
+</section>
+</div>
+
+<!-- GUIDA -->
+<div class="pane" id="p-rules" role="tabpanel" hidden>
+<h3 class="sec">Guida delle regole <span style="font-size:18px;color:var(--mut)">(digital netiquette)</span></h3>
+<div class="theory">
+
+<div class="gbox"><h4>«Gentile»: come si usa?</h4>
+<p class="l-tr"><i>Gentile</i> İtalyancada en yaygın, nötr ve profesyonel hitaptır. Arkasından mutlaka bir <b>isim</b> ya da <b>ünvan</b> gelir. Tek başına "Gentile," demek yanlıştır.</p>
+<p class="l-en"><i>Gentile</i> is the most common, neutral and professional greeting in Italian. It must be followed by a <b>name</b> or a <b>title</b>. "Gentile," on its own is wrong.</p>
+<div class="scroll"><table class="tb">
+<tr><th>Saluto</th><th>Esempio</th><th><span class="l-tr">Not</span><span class="l-en">Note</span></th></tr>
+<tr><td><b>Gentile + cognome</b></td><td>Gentile Signor Rossi</td><td><span class="l-tr">Soyadı biliniyorsa en resmi olanı.</span><span class="l-en">The most formal choice if you know the surname.</span></td></tr>
+<tr><td><b>Gentile + titolo</b></td><td>Gentile Dottore / Dottoressa</td><td><span class="l-tr">Üniversite mezuniyeti varsa.</span><span class="l-en">If the person has a degree.</span></td></tr>
+<tr><td><b>Gentile + Signore / Signora</b></td><td>Gentile Signore / Signora</td><td><span class="l-tr">İsim bilinmiyorsa.</span><span class="l-en">If you don't know the name.</span></td></tr>
+</table></div></div>
+
+<div class="gbox"><h4>Titoli comuni e abbreviazioni</h4>
+<p class="l-tr">İtalyancada <b>titolo</b> (ünvan) kullanımı yazışmanın resmiyetini belirler. Kısaltmalar genellikle nokta ile biter:</p>
+<p class="l-en">In Italian the <b>titolo</b> (title) sets the formality of the message. Abbreviations usually end with a full stop:</p>
+<div class="scroll"><table class="tb">
+<tr><th>Titolo (abbreviazione)</th><th><span class="l-tr">Kullanım</span><span class="l-en">Use</span></th></tr>
+<tr><td><b>Dottore (Dott.) / Dottoressa (Dott.ssa)</b></td><td><span class="l-tr">Üniversite mezunu herkes için temel ünvan.</span><span class="l-en">The basic title for anyone with a university degree.</span></td></tr>
+<tr><td><b>Professore (Prof.) / Professoressa (Prof.ssa)</b></td><td><span class="l-tr">Akademisyenler ve öğretmenler için.</span><span class="l-en">For academics and teachers.</span></td></tr>
+<tr><td><b>Avvocato (Avv.)</b></td><td><span class="l-tr">Avukatlar için mesleki ünvan.</span><span class="l-en">Professional title for lawyers.</span></td></tr>
+<tr><td><b>Ingegnere (Ing.)</b></td><td><span class="l-tr">Mühendisler için mesleki ünvan.</span><span class="l-en">Professional title for engineers.</span></td></tr>
+<tr><td><b>Architetto (Arch.)</b></td><td><span class="l-tr">Mimarlar için mesleki ünvan.</span><span class="l-en">Professional title for architects.</span></td></tr>
+</table></div></div>
+
+<div class="gbox"><h4>Regole e netiquette dell'e-mail</h4>
+<ul class="l-tr">
+<li><b>Oggetto:</b> Konu kısa ve öz olmalı, asla boş bırakılmamalı. E-postanın "kimlik kartı" gibidir (örn. <i>Richiesta di informazioni</i>).</li>
+<li><b>Livello di formalità:</b> Tanımadığın birine ve resmi yazışmalarda <b>Lei</b> (siz) kullanılır, genellikle büyük harfle yazılır: <i>dare del Lei… Suo, Le, La</i>.</li>
+<li><b>Allegati:</b> Dosya eklediğinde mutlaka "In allegato…" kalıbını kullan.</li>
+</ul>
+<ul class="l-en">
+<li><b>Oggetto:</b> The subject line must be short and clear and never left empty. It is the e-mail's "ID card" (e.g. <i>Richiesta di informazioni</i>).</li>
+<li><b>Livello di formalità:</b> With people you don't know and in formal messages use <b>Lei</b> (formal "you"), usually with a capital letter: <i>dare del Lei… Suo, Le, La</i>.</li>
+<li><b>Allegati:</b> When you attach a file, always use the phrase "In allegato…".</li>
+</ul></div>
+
+<div class="gbox"><h4>Come gestire gli allegati</h4>
+<p class="l-tr">Resmi yazışmalarda ekleri belirtirken kullanılan profesyonel kalıplar:</p>
+<p class="l-en">Professional phrases for mentioning attachments in formal messages:</p>
+<div class="scroll"><table class="tb">
+<tr><th><span class="l-tr">İngilizce</span><span class="l-en">English</span></th><th>Italiano (formale)</th><th><span class="l-tr">Not</span><span class="l-en">Note</span></th></tr>
+<tr><td>Please find attached…</td><td><b>In allegato Le / Vi invio…</b></td><td><span class="l-tr">En yaygın ve güvenli kalıp.</span><span class="l-en">The most common and safest phrase.</span></td></tr>
+<tr><td>Attached is…</td><td><b>Si prega di trovare in allegato…</b></td><td><span class="l-tr">İngilizceye en yakın resmi biçim.</span><span class="l-en">The formal form closest to English.</span></td></tr>
+<tr><td>I am attaching…</td><td><b>Allego alla presente (mail)…</b></td><td><span class="l-tr">"Bu e-postaya ekliyorum" anlamında, profesyonel.</span><span class="l-en">Means "I attach to this e-mail"; professional.</span></td></tr>
+<tr><td>As requested, attached…</td><td><b>Come richiesto, invio in allegato…</b></td><td><span class="l-tr">"İsteğiniz üzerine ekte gönderiyorum."</span><span class="l-en">"As you asked, I am sending it attached."</span></td></tr>
+</table></div>
+<p><b class="l-tr">Kelime seçimi:</b><b class="l-en">Choosing the word:</b></p>
+<ul class="l-tr"><li><b>il documento:</b> genel belge, evrak (kimlik, sözleşme).</li><li><b>la relazione:</b> analiz ve yorum içeren ayrıntılı rapor (<i>relazione finale</i>).</li><li><b>il rapporto:</b> teknik ya da istatistiksel rapor (<i>rapporto vendite</i>).</li><li><b>la pratica:</b> bir işleme ait bütün evrak, dosya.</li></ul>
+<ul class="l-en"><li><b>il documento:</b> a general document (ID, contract).</li><li><b>la relazione:</b> a detailed report with analysis and comment (<i>relazione finale</i>).</li><li><b>il rapporto:</b> a technical or statistical report (<i>rapporto vendite</i>).</li><li><b>la pratica:</b> all the papers for one procedure, a case file.</li></ul>
+<p><i>In allegato Le invio il documento richiesto.</i> <span class="tr l-tr">İstediğiniz belgeyi ekte gönderiyorum.</span><span class="tr l-en">Please find attached the document you requested.</span></p>
+<p><i>Si prega di trovare in allegato la relazione finale.</i> <span class="tr l-tr">Son raporu ekte bulabilirsiniz.</span><span class="tr l-en">Please find attached the final report.</span></p>
+</div>
+
+<div class="gbox"><h4>Nelle e-mail formali: parole da evitare</h4>
+<p class="l-tr">Resmi bir e-postayı profesyonel göstermek için şu ifadelerden kaçın, yerine daha uygun olanları seç:</p>
+<p class="l-en">To keep a formal e-mail professional, avoid these expressions and choose better ones:</p>
+<div class="scroll"><table class="tb">
+<tr><th>Evitare</th><th>Preferire</th><th><span class="l-tr">Not</span><span class="l-en">Note</span></th></tr>
+<tr><td>Ciao / Ehilà</td><td><b>Gentile / Egregio</b></td><td><span class="l-tr">Resmi yazışma için giriş hitapları.</span><span class="l-en">Opening greetings for formal messages.</span></td></tr>
+<tr><td>grz / pfv / cmq</td><td><b>Grazie / Per favore / Comunque</b></td><td><span class="l-tr">Resmi yazışmada asla kısaltma kullanma.</span><span class="l-en">Never use abbreviations in formal messages.</span></td></tr>
+<tr><td>Voglio…</td><td><b>Vorrei / Gradirei…</b></td><td><span class="l-tr">"Voglio" (istiyorum) çok serttir; nezaket için <i>condizionale</i> (şart kipi) kullan.</span><span class="l-en">"Voglio" (I want) is too blunt; use the <i>condizionale</i> to be polite.</span></td></tr>
+<tr><td>Fammi sapere</td><td><b>Resto in attesa di un Suo riscontro</b></td><td><span class="l-tr">"Haber ver" yerine resmi "yanıtınızı bekliyorum".</span><span class="l-en">The formal "I await your reply" instead of "let me know".</span></td></tr>
+</table></div></div>
+
+<div class="gbox"><h4>Messaggistica digitale: SMS e WhatsApp</h4>
+<p class="l-tr">Resmiyetin en düşük olduğu alan. Kısaltmalar (cmq, grz, xké) hız kazandırır ama resmi makamlara yazarken asla kullanılmaz.</p>
+<p class="l-en">The least formal kind of writing. Abbreviations (cmq, grz, xké) save time but are never used when writing to officials.</p></div>
+
+<div class="gbox"><h4>Coerenza tra saluto iniziale e finale</h4>
+<p class="l-tr">Hitap ve kapanışın resmiyet düzeyi aynı olmalı:</p>
+<p class="l-en">The greeting and the closing must have the same level of formality:</p>
+<ul class="l-tr"><li><b>Caro / Cara:</b> samimi (arkadaş, aile) → kapanış: <i>Un abbraccio</i>.</li><li><b>Egregio / Gentile:</b> resmi (iş, hoca) → kapanış: <i>Distinti saluti</i>.</li></ul>
+<ul class="l-en"><li><b>Caro / Cara:</b> informal (friends, family) → closing: <i>Un abbraccio</i>.</li><li><b>Egregio / Gentile:</b> formal (work, teachers) → closing: <i>Distinti saluti</i>.</li></ul></div>
+</div>
+</div>
+</main>
+
+<footer class="site"><div class="wrap">Italiano · l'atelier digitale di scrittura.</div></footer>
 
 <script>
-    var cf = null;
-    var currentLang = 'tr';
+{
+const O='#2a211c';
+const st=(w=2.5)=>`stroke="${O}" stroke-width="${w}"`;
+const shadow=(cx=60,cy=104,rx=40)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="5" fill="#000" opacity=".13"/>`;
+const ART={
+envelope:()=>shadow(60,104,42)+`<rect x="20" y="52" width="80" height="48" rx="4" fill="#e9e0d2" ${st()}/>
+  <g transform="rotate(-4 60 46)"><rect x="30" y="22" width="60" height="50" rx="2" fill="#fff" ${st(2)}/>
+  <text x="38" y="38" font-family="Bodoni Moda,Georgia,serif" font-style="italic" font-weight="600" font-size="10" fill="${O}">Cara Anna,</text>
+  <path d="M38 46 H82 M38 53 H78 M38 60 H70" stroke="#cfc6b9" stroke-width="2" stroke-linecap="round"/></g>
+  <polygon points="20,62 60,84 100,62 100,100 20,100" fill="#f6f1e8" ${st()} stroke-linejoin="round"/>
+  <path d="M20 100 L52 78 M100 100 L68 78" stroke="${O}" stroke-width="1.6"/>
+  <path d="M60 92 c-9 -6 -11 -12 -6 -15 c3 -2 6 0 6 2 c0 -2 3 -4 6 -2 c5 3 3 9 -6 15z" fill="#d6402f" ${st(1.8)} stroke-linejoin="round"/>`,
+phone:()=>shadow(60,106,30)+`<rect x="36" y="14" width="48" height="88" rx="9" fill="#2a2a2a" ${st()}/>
+  <rect x="41" y="24" width="38" height="66" rx="3" fill="#cfe8f2"/>
+  <path d="M46 32 H70 a4 4 0 0 1 4 4 V44 a4 4 0 0 1 -4 4 H52 L47 52 L48 48 H46 a4 4 0 0 1 -4 -4 V36 a4 4 0 0 1 4 -4z" fill="#fff" ${st(1.6)}/>
+  <text x="58" y="43" font-family="Figtree,sans-serif" font-weight="800" font-size="9" text-anchor="middle" fill="#d6402f">Ciao!</text>
+  <path d="M52 58 H74 a4 4 0 0 1 4 4 V70 a4 4 0 0 1 -4 4 H72 L73 78 L68 74 H52 a4 4 0 0 1 -4 -4 V62 a4 4 0 0 1 4 -4z" fill="#2f8a57" ${st(1.6)}/>
+  <text x="63" y="69" font-family="Figtree,sans-serif" font-weight="800" font-size="9" text-anchor="middle" fill="#fff">grz</text>
+  <rect x="52" y="94" width="16" height="3" rx="1.5" fill="#6b747a"/>`
+};
+const art=n=>`<svg class="art" viewBox="0 0 120 120" role="img" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--plate)"/><g stroke-linecap="round">${ART[n]()}</g></svg>`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two=(tr,en)=>`<span class="l-tr" lang="tr">${tr}</span><span class="l-en" lang="en">${en}</span>`;
+let LANG='tr';
 
-    function curF(el) { cf = el; }
+/* Saluti iniziali: [valore, etichetta, tr, en, tipo] */
+const SAL=[
+ ["Formalità estrema (FE)","Formalità estrema (FE)",[
+  ["Sua Santità","[FE] Sua Santità","Papa","the Pope","formal"],
+  ["Onorevole Presidente","[FE] Onorevole Presidente","Cumhurbaşkanı","the President","formal"],
+  ["Pregiatissimo Onorevole","[FE] Pregiatissimo Onorevole","Milletvekili","Member of Parliament","formal"],
+  ["Pregiatissimo Signor Ambasciatore","[FE] Signor Ambasciatore","Büyükelçi, erkek","Ambassador, man","formal"],
+  ["Gentilissima Signora Ambasciatrice","[FE] Signora Ambasciatrice","Büyükelçi, kadın","Ambassador, woman","formal"],
+  ["Egregio Signor Console","[FE] Signor Console","Konsolos, erkek","Consul, man","formal"],
+  ["Egregia Signora Console","[FE] Signora Console","Konsolos, kadın","Consul, woman","formal"]]],
+ ["Formale (F)","Formale (F)",[
+  ["Gentile Signore","[F] Gentile Signore","Bay…","Mr…","formal"],
+  ["Gentile Signora","[F] Gentile Signora","Bayan…","Mrs / Ms…","formal"],
+  ["Egregio Dottore","[F] Egregio Dottore","akademik, erkek","academic, man","formal"],
+  ["Egregia Dottoressa","[F] Egregia Dottoressa","akademik, kadın","academic, woman","formal"],
+  ["A chi di competenza","[F] A chi di competenza","ilgili makama","to whom it may concern","formal"]]],
+ ["Formale (ünvanlar)","Formale (titles)",[
+  ["Gentile Dottore","Gentile Dottore","","","formal"],["Gentile Dottoressa","Gentile Dottoressa","","","formal"],
+  ["Gentile Professore","Gentile Professore","","","formal"],["Gentile Professoressa","Gentile Professoressa","","","formal"],
+  ["Gentile Avvocato","Gentile Avvocato","","","formal"],["Gentile Ingegnere","Gentile Ingegnere","","","formal"],
+  ["Gentile Architetto","Gentile Architetto","","","formal"]]],
+ ["Informale (I)","Informale (I)",[
+  ["Caro","[I] Caro","erkeğe","to a man","informal"],["Cara","[I] Cara","kadına","to a woman","informal"],
+  ["Carissimo","[I] Carissimo","erkeğe","to a man","informal"],["Carissima","[I] Carissima","kadına","to a woman","informal"],
+  ["Ciao","[I] Ciao","","","informal"],["Ehilà","[I] Ehilà","","","informal"],["Buongiorno","[I] Buongiorno","","","informal"]]]
+];
+const FIN=[
+ ["Voglia gradire i miei più devoti ossequi","[FE] Più devoti ossequi","formal"],
+ ["In attesa di un Suo riscontro, porgo distinti saluti","[F] In attesa di un Suo riscontro, porgo distinti saluti","formal"],
+ ["Distinti saluti","[F] Distinti saluti","formal"],
+ ["Cordiali saluti","[N] Cordiali saluti","formal"],
+ ["Un caro saluto","[I] Un caro saluto","informal"],
+ ["Un abbraccio","[I] Un abbraccio","informal"],
+ ["A presto","[I] A presto","informal"],
+ ["Tanti baci / tvb","[I] Tanti baci / tvb","informal"]
+];
+/* Banca delle frasi: [categoria it, tr, en, [[frase, etichetta, tr, en, livello]]] */
+const BANK=[
+ ["Sociale e informale","Sosyal ve samimi","Social and informal",[
+  ["Ti scrivo per chiederti un favore.","Chiedere un favore","Bir iyilik istemek için yazıyorum.","I'm writing to ask you a favour.","I"],
+  ["Come va? Spero che tutto proceda per il meglio.","Come va?","Nasıl gidiyor? Umarım her şey yolundadır.","How are things? I hope everything is going well.","I"],
+  ["Spero che tu stia bene e che tu passi una bella settimana.","Spero che tu stia bene","Umarım iyisindir ve güzel bir hafta geçirirsin.","I hope you're well and have a nice week.","I"],
+  ["Volevo solo salutarti e sapere come stai.","Salutare","Sadece merhaba demek ve nasıl olduğunu öğrenmek istedim.","I just wanted to say hi and find out how you are.","I"],
+  ["Ci sentiamo presto per organizzare qualcosa di bello.","Ci sentiamo presto","Yakında güzel bir şey ayarlamak için haberleşiriz.","Let's talk soon and plan something nice.","I"]]],
+ ["Inizio e richieste","Giriş ve talepler","Opening and requests",[
+  ["Le scrivo per avere maggiori informazioni riguardo al corso.","Richiesta di informazioni","Kurs hakkında daha fazla bilgi almak için yazıyorum.","I'm writing to ask for more information about the course.","F"],
+  ["In allegato alla presente, Le invio il documento richiesto.","In allegato","Bu yazıya ek olarak istenen belgeyi gönderiyorum.","Please find attached the requested document.","I/F"],
+  ["Volevo chiederLe se fosse possibile spostare il nostro incontro.","Spostare un incontro","Görüşmemizi ertelemenin mümkün olup olmadığını sormak istedim.","I wanted to ask whether we could move our meeting.","F"],
+  ["La contatto per confermare la mia partecipazione all'evento.","Conferma","Etkinliğe katılımımı onaylamak için size yazıyorum.","I'm writing to confirm my attendance at the event.","F"]]],
+ ["Chiusura","Kapanış","Closing",[
+  ["Resto in attesa di una Sua gentile risposta.","In attesa di risposta","Nazik cevabınızı bekliyorum.","I look forward to your kind reply.","F"],
+  ["Ci sentiamo presto per definire meglio tutti i dettagli.","Definire i dettagli","Tüm ayrıntıları netleştirmek için yakında haberleşiriz.","Let's talk soon to settle all the details.","I/F"],
+  ["La ringrazio ancora per la Sua cortese disponibilità.","Ringraziamento","Nazik ilginiz için tekrar teşekkür ederim.","Thank you again for your kind help.","F"],
+  ["Spero di risentirLa presto e Le auguro una buona giornata.","Auguri finali","Yakında tekrar görüşmek dileğiyle, iyi günler dilerim.","I hope to hear from you soon and wish you a good day.","F"]]],
+ ["Appuntamenti e tecnica","Randevu ve teknik sorunlar","Appointments and technical problems",[
+  ["Ricordate l'appuntamento di domenica per la nostra gita, vero?","Ricordate la gita?","Pazar günkü gezi randevusunu hatırlıyorsunuz, değil mi?","You remember Sunday's meeting for our trip, right?","I/F"],
+  ["Vorrei fissare un appuntamento per discutere del nuovo progetto.","Fissare un appuntamento","Yeni projeyi konuşmak için bir randevu ayarlamak isterim.","I'd like to set up a meeting to discuss the new project.","I/F"],
+  ["Non riesco a scaricare il file; potrebbe inviarmelo di nuovo?","Errore di download","Dosyayı indiremiyorum; tekrar gönderebilir misiniz?","I can't download the file; could you send it again?","F"],
+  ["Ho riscontrato un problema tecnico con il link che mi ha inviato.","Problema con il link","Gönderdiğiniz bağlantıda teknik bir sorunla karşılaştım.","I ran into a technical problem with the link you sent me.","F"]]]
+];
+const ABBR=[["cmq","comunque"],["grz","grazie"],["xké","perché"],["pfv","per favore"],["tat","ti amo tanto"],["x","per"],["tvb","ti voglio bene"]];
 
-    function insC(c) {
-        if (!cf) return;
-        var s = cf.selectionStart;
-        cf.value = cf.value.substring(0, s) + c + cf.value.substring(cf.selectionEnd);
-        cf.focus(); cf.selectionStart = cf.selectionEnd = s + 1;
-    }
+/* Parola del giorno: "parola (plurale)|tr|en|emoji" */
+const BASE=["L'aula (le aule)|Derslik|Classroom|🏫","Il banco (i banchi)|Sıra|School desk|🪑","La matita (le matite)|Kurşun kalem|Pencil|✏️","Lo zaino (gli zaini)|Sırt çantası|Backpack|🎒","L'astuccio (gli astucci)|Kalemlik|Pencil case|✒️","La gomma (le gomme)|Silgi|Eraser|🧼","Il quaderno (i quaderni)|Defter|Notebook|📒","Lo scaffale (gli scaffali)|Raf|Shelf|📚","La scrivania (le scrivanie)|Çalışma masası|Desk|✍️","L'appartamento (gli appartamenti)|Daire|Flat|🏢",
+"Il corridoio (i corridoi)|Koridor|Corridor|🚪","Il cassetto (i cassetti)|Çekmece|Drawer|🗄️","Lo specchio (gli specchi)|Ayna|Mirror|🪞","Il tappeto (i tappeti)|Halı|Rug|🧶","L'armadio (gli armadi)|Gardırop|Wardrobe|👗","La sveglia (le sveglie)|Çalar saat|Alarm clock|⏰","Il lenzuolo (le lenzuola)|Çarşaf|Sheet|🛏️","Il cuscino (i cuscini)|Yastık|Pillow|🛌","La spugna (le spugne)|Sünger|Sponge|🧽","L'asciugamano (gli asciugamani)|Havlu|Towel|🛁",
+"La saponetta (le saponette)|El sabunu|Bar of soap|🫧","Il pettine (i pettini)|Tarak|Comb|🪮","Lo spazzolino (gli spazzolini)|Diş fırçası|Toothbrush|🦷","La padella (le padelle)|Tava|Frying pan|🍳","Il cucchiaio (i cucchiai)|Kaşık|Spoon|🥄","La forchetta (le forchette)|Çatal|Fork|🍴","Il coltello (i coltelli)|Bıçak|Knife|🔪","Il piatto (i piatti)|Tabak|Plate|🍽️","Il bicchiere (i bicchieri)|Bardak|Glass|🍷","La tovaglia (le tovaglie)|Masa örtüsü|Tablecloth|🍽️",
+"Lo strofinaccio (gli strofinacci)|Kurulama bezi|Tea towel|🧼","La sedia (le sedie)|Sandalye|Chair|🪑","Il tavolo (i tavoli)|Masa|Table|🛋️","La finestra (le finestre)|Pencere|Window|🪟","La porta (le porte)|Kapı|Door|🚪","Il balcone (i balconi)|Balkon|Balcony|🪴","La scala (le scale)|Merdiven|Stairs|🪜","Il tetto (i tetti)|Çatı|Roof|🏠","Il muro (i muri)|Duvar|Wall|🧱","Il pavimento (i pavimenti)|Zemin|Floor|🪵",
+"Il soffitto (i soffitti)|Tavan|Ceiling|🏠","Il garage (i garage)|Garaj|Garage|🚗","Il cancello (i cancelli)|Bahçe kapısı|Gate|⛩️","Il giardino (i giardini)|Bahçe|Garden|🏡","L'ombrello (gli ombrelli)|Şemsiye|Umbrella|☂️","La chiave (le chiavi)|Anahtar|Key|🔑","Il portafoglio (i portafogli)|Cüzdan|Wallet|👛","La borsa (le borse)|Çanta|Bag|👜","L'indirizzo (gli indirizzi)|Adres|Address|📍","Il numero (i numeri)|Numara|Number|🔢",
+"Il marciapiede (i marciapiedi)|Kaldırım|Pavement|🚶","L'incrocio (gli incroci)|Kavşak|Crossroads|🚦","Il semaforo (i semafori)|Trafik lambası|Traffic light|🚥","La fermata (le fermate)|Durak|Stop|🚏","La stazione (le stazioni)|İstasyon|Station|🚉","Il binario (i binari)|Peron|Platform|🛤️","Il biglietto (i biglietti)|Bilet|Ticket|🎟️","Lo scontrino (gli scontrini)|Fiş|Receipt|🧾","La prenotazione (le prenotazioni)|Rezervasyon|Booking|📅","L'ascensore (gli ascensori)|Asansör|Lift|🛗",
+"Il negozio (i negozi)|Mağaza|Shop|🛍️","Il mercato (i mercati)|Pazar|Market|🛒","Il supermercato (i supermercati)|Süpermarket|Supermarket|🛒","La bacheca (le bacheche)|Duyuru panosu|Notice board|📌","L'ufficio (gli uffici)|Ofis|Office|💼","L'ospedale (gli ospedali)|Hastane|Hospital|🏥","La farmacia (le farmacie)|Eczane|Chemist's|⚕️","La chiesa (le chiese)|Kilise|Church|⛪","Il ponte (i ponti)|Köprü|Bridge|🌉","La piazza (le piazze)|Meydan|Square|🏙️",
+"Il palazzo (i palazzi)|Saray, bina|Palace, building|🏰","La strada (le strade)|Yol|Road|🛣️","Il vicolo (i vicoli)|Dar sokak|Alley|🏘️","La periferia (le periferie)|Kenar mahalle|Outskirts|🏢","Il centro (i centri)|Merkez|Centre|📍","Il monumento (i monumenti)|Anıt|Monument|🏛️","Il museo (i musei)|Müze|Museum|🖼️","Il teatro (i teatri)|Tiyatro|Theatre|🎭","Il cinema (i cinema)|Sinema|Cinema|🎬","La spiaggia (le spiagge)|Plaj|Beach|🏖️",
+"Il porto (i porti)|Liman|Port|🚢","L'aeroporto (gli aeroporti)|Havalimanı|Airport|✈️","Il traghetto (i traghetti)|Feribot|Ferry|⛴️","L'autobus (gli autobus)|Otobüs|Bus|🚌","Il treno (i treni)|Tren|Train|🚄","La metropolitana (le metropolitane)|Metro|Underground|🚇","Il taxi (i taxi)|Taksi|Taxi|🚕","La bicicletta (le biciclette)|Bisiklet|Bicycle|🚲","La macchina (le macchine)|Araba|Car|🚗","Il motorino (i motorini)|Scooter|Scooter|🛵",
+"Il traffico (i traffici)|Trafik|Traffic|🚗","Il viaggio (i viaggi)|Yolculuk|Journey|🧳","La vacanza (le vacanze)|Tatil|Holiday|🏖️","La valigia (le valigie)|Valiz|Suitcase|🧳","Il passeggero (i passeggeri)|Yolcu|Passenger|👥","L'autista (gli autisti)|Şoför|Driver|👨‍✈️","Il pilota (i piloti)|Pilot|Pilot|👨‍✈️","La mappa (le mappe)|Harita|Map|🗺️","La città (le città)|Şehir|City|🏙️","Il paese (i paesi)|Ülke, köy|Country, village|🌍",
+"La colazione (le colazioni)|Kahvaltı|Breakfast|🥐","Il pranzo (i pranzi)|Öğle yemeği|Lunch|🍝","La cena (le cene)|Akşam yemeği|Dinner|🍕","La merenda (le merende)|Atıştırmalık|Snack|🍎","L'ingrediente (gli ingredienti)|Malzeme|Ingredient|🍅","La ricetta (le ricette)|Yemek tarifi|Recipe|📖","Il pane (i pani)|Ekmek|Bread|🥖","Il burro (i burri)|Tereyağı|Butter|🧈","Lo zucchero (gli zuccheri)|Şeker|Sugar|🍬","Il sale (i sali)|Tuz|Salt|🧂",
+"L'olio (gli oli)|Yağ|Oil|🫗","L'aceto (gli aceti)|Sirke|Vinegar|🍶","Il latte|Süt|Milk|🥛","L'acqua (le acque)|Su|Water|💧","Il succo (i succhi)|Meyve suyu|Juice|🧃","Il caffè (i caffè)|Kahve|Coffee|☕","Il tè (i tè)|Çay|Tea|🍵","La birra (le birre)|Bira|Beer|🍺","Il vino (i vini)|Şarap|Wine|🍷","La bevanda (le bevande)|İçecek|Drink|🥤",
+"Il formaggio (i formaggi)|Peynir|Cheese|🧀","L'uovo (le uova)|Yumurta|Egg|🥚","La carne (le carni)|Et|Meat|🥩","Il pesce (i pesci)|Balık|Fish|🐟","Il pollo (i polli)|Tavuk|Chicken|🍗","La pasta (le paste)|Makarna|Pasta|🍝","Il riso (i risi)|Pirinç|Rice|🍚","La minestra (le minestre)|Çorba|Soup|🥣","L'insalata (le insalate)|Salata|Salad|🥗","La mela (le mele)|Elma|Apple|🍎",
+"La banana (le banane)|Muz|Banana|🍌","L'arancia (le arance)|Portakal|Orange|🍊","La fragola (le fragole)|Çilek|Strawberry|🍓","Il limone (i limoni)|Limon|Lemon|🍋","La pesca (le pesche)|Şeftali|Peach|🍑","L'uva (le uve)|Üzüm|Grapes|🍇","La patata (le patate)|Patates|Potato|🥔","Il pomodoro (i pomodori)|Domates|Tomato|🍅","La carota (le carote)|Havuç|Carrot|🥕","La cipolla (le cipolle)|Soğan|Onion|🧅",
+"L'aglio (gli agli)|Sarımsak|Garlic|🧄","La melanzana (le melanzane)|Patlıcan|Aubergine|🍆","Lo zucchino (gli zucchini)|Kabak|Courgette|🥒","Il peperone (i peperoni)|Biber|Pepper|🫑","Il fungo (i funghi)|Mantar|Mushroom|🍄","Il dolce (i dolci)|Tatlı|Dessert|🍰","Il gelato (i gelati)|Dondurma|Ice cream|🍦","La torta (le torte)|Kek, pasta|Cake|🎂","Il biscotto (i biscotti)|Bisküvi|Biscuit|🍪","Il cioccolato (i cioccolati)|Çikolata|Chocolate|🍫"];
+const ADV=["L'equivoco (gli equivoci)|Yanlış anlaşılma|Misunderstanding|🤨","La sfumatura (le sfumature)|Nüans|Nuance|🎨","Il rammarico (i rammarichi)|Pişmanlık|Regret|😔","La consapevolezza (le consapevolezze)|Farkındalık|Awareness|🧠","L'ostacolo (gli ostacoli)|Engel|Obstacle|🚧","La sfida (le sfide)|Meydan okuma|Challenge|🏔️","Il patrimonio (i patrimoni)|Miras, varlık|Heritage|🏛️","Il provvedimento (i provvedimenti)|Önlem|Measure|🛡️","L'esigenza (le esigenze)|Gereksinim|Need|💡","Il traguardo (i traguardi)|Hedef|Goal|🏁",
+"L'atteggiamento (gli atteggiamenti)|Tavır|Attitude|🙍‍♂️","La polemica (le polemiche)|Tartışma|Controversy|🗣️","Il benessere|Refah|Well-being|✨","L'ambiente (gli ambienti)|Çevre|Environment|🌍","Il paradosso (i paradossi)|Çelişki|Paradox|🔄","Lo sviluppo (gli sviluppi)|Gelişim|Development|🌱","L'approccio (gli approcci)|Yaklaşım|Approach|🤝","Il legame (i legami)|Bağ|Bond|🔗","La competenza (le competenze)|Yetkinlik|Skill|🎓","Il quotidiano (i quotidiani)|Günlük gazete; gündelik hayat|Daily newspaper; everyday life|📰",
+"Il brivido (i brividi)|Ürperti|Shiver|🥶","Lo stupore|Şaşkınlık|Amazement|😲","L'incanto (gli incanti)|Büyü|Enchantment|✨","La nostalgia (le nostalgie)|Özlem|Nostalgia|🕰️","Il coraggio|Cesaret|Courage|💪","La saggezza|Bilgelik|Wisdom|🦉","L'ingegno (gli ingegni)|Zekâ, deha|Ingenuity|💡","La fatica (le fatiche)|Emek, yorgunluk|Effort, tiredness|😫","La speranza (le speranze)|Umut|Hope|🌟","Il destino (i destini)|Kader|Destiny|🎡",
+"L'incubo (gli incubi)|Kâbus|Nightmare|🌑","Il sogno (i sogni)|Rüya|Dream|💭","La realtà (le realtà)|Gerçeklik|Reality|🌍","La fortuna (le fortune)|Şans|Luck|🍀","L'eredità (le eredità)|Miras|Inheritance|💰","Il pregiudizio (i pregiudizi)|Önyargı|Prejudice|🚫","La vicenda (le vicende)|Olay, hadise|Affair, event|📖","L'incentivo (gli incentivi)|Teşvik|Incentive|🚀","La testimonianza (le testimonianze)|Tanıklık|Testimony|📜","L'indagine (le indagini)|Soruşturma, araştırma|Investigation|🔍",
+"Il verdetto (i verdetti)|Hüküm|Verdict|⚖️","La sentenza (le sentenze)|Yargı kararı|Sentence, ruling|👩‍⚖️","Il reato (i reati)|Suç|Crime|👮","Lo spreco (gli sprechi)|İsraf|Waste|🗑️","L'esito (gli esiti)|Sonuç|Outcome|🏁","L'ipotesi (le ipotesi)|Varsayım|Hypothesis|🧪","La tesi (le tesi)|Tez|Thesis|📚","L'analisi (le analisi)|Analiz|Analysis|📊","La sintesi (le sintesi)|Sentez, özet|Synthesis, summary|🧬","Il metodo (i metodi)|Yöntem|Method|📐",
+"Lo scopo (gli scopi)|Amaç|Aim|🎯","Il valore (i valori)|Değer|Value|💎","La norma (le norme)|Kural|Rule|⚖️","Il cittadino (i cittadini)|Vatandaş|Citizen|👥","Il compromesso (i compromessi)|Uzlaşma|Compromise|🤝","La gestione (le gestioni)|Yönetim|Management|💼","L'obbligo (gli obblighi)|Zorunluluk|Obligation|📝","Il diritto (i diritti)|Hak|Right|⚖️","Il dovere (i doveri)|Görev, ödev|Duty|📋","La giustizia|Adalet|Justice|🏛️",
+"Il sospetto (i sospetti)|Şüphe|Suspicion|🧐","La certezza (le certezze)|Kesinlik|Certainty|✅","Il dubbio (i dubbi)|Kuşku|Doubt|❓","L'ecosistema (gli ecosistemi)|Ekosistem|Ecosystem|🌱","L'inquinamento|Kirlilik|Pollution|🏭","La siccità (le siccità)|Kuraklık|Drought|🏜️","L'energia (le energie)|Enerji|Energy|⚡","La scoperta (le scoperte)|Keşif|Discovery|🔬","L'esperimento (gli esperimenti)|Deney|Experiment|🧪","La ricerca (le ricerche)|Araştırma|Research|📚",
+"La prova (le prove)|Kanıt; sınav|Proof; test|📝","Il fenomeno (i fenomeni)|Olgu|Phenomenon|🌪️","La catastrofe (le catastrofi)|Felaket|Disaster|🌋","Il terremoto (i terremoti)|Deprem|Earthquake|🏚️","L'alluvione (le alluvioni)|Sel|Flood|🌊","Il clima (i climi)|İklim|Climate|🌦️","Il ghiacciaio (i ghiacciai)|Buzul|Glacier|🏔️","L'atmosfera (le atmosfere)|Atmosfer|Atmosphere|☁️","Il capolavoro (i capolavori)|Başyapıt|Masterpiece|🎨","La mostra (le mostre)|Sergi|Exhibition|🖼️",
+"Il palcoscenico (i palcoscenici)|Sahne|Stage|🎭","L'opera (le opere)|Eser; opera|Work; opera|🎼","La scultura (le sculture)|Heykel|Sculpture|🗿","L'affresco (gli affreschi)|Fresk|Fresco|🏰","Il romanzo (i romanzi)|Roman|Novel|📖","Il saggio (i saggi)|Deneme, makale|Essay|✍️","La poesia (le poesie)|Şiir|Poem|📜","Il verso (i versi)|Mısra|Line of verse|🖋️","La rima (le rime)|Kafiye|Rhyme|🎶","Lo spartito (gli spartiti)|Nota kâğıdı|Sheet music|🎵",
+"L'antidoto (gli antidoti)|Panzehir|Antidote|🧪","Il dilemma (i dilemmi)|İkilem|Dilemma|🤔","L'entusiasmo (gli entusiasmi)|Coşku|Enthusiasm|✨","La delusione (le delusioni)|Hayal kırıklığı|Disappointment|😞","L'orgoglio|Gurur|Pride|🦁","La modestia|Alçakgönüllülük|Modesty|🌱","L'arroganza|Kibir|Arrogance|🤨","La pazienza|Sabır|Patience|⏳","La fretta|Acele|Hurry|🏃","L'inganno (gli inganni)|Aldatma|Deception|🐍",
+"La lealtà|Sadakat|Loyalty|🐕","Il tradimento (i tradimenti)|İhanet|Betrayal|🗡️","La vendetta (le vendette)|İntikam|Revenge|🔥","Il perdono|Affetme|Forgiveness|🕊️","La stupidità|Aptallık|Stupidity|🤡","Il genio (i geni)|Deha, dâhi|Genius|🧞","La follia (le follie)|Çılgınlık|Madness|🌀","La viltà|Korkaklık|Cowardice|🐁","La ricchezza (le ricchezze)|Zenginlik|Wealth|💰","La povertà|Yoksulluk|Poverty|📉",
+"La fame|Açlık|Hunger|🍽️","La sete|Susuzluk|Thirst|💧","La malattia (le malattie)|Hastalık|Illness|🤒","La cura (le cure)|Tedavi; özen|Treatment; care|💊","Il dolore (i dolori)|Acı|Pain|😢","La gioia (le gioie)|Sevinç|Joy|😄","La sorpresa (le sorprese)|Sürpriz|Surprise|🎁","L'odio|Nefret|Hatred|🖤","La paura (le paure)|Korku|Fear|😨","L'ansia (le ansie)|Kaygı|Anxiety|😰",
+"La fiducia|Güven|Trust|🤝","La libertà (le libertà)|Özgürlük|Freedom|🕊️","La prigionia|Tutsaklık|Captivity|⛓️","La pace|Barış|Peace|🏳️","La guerra (le guerre)|Savaş|War|🔫","L'accordo (gli accordi)|Anlaşma|Agreement|🤝","Il conflitto (i conflitti)|Çatışma|Conflict|💥","Il progresso (i progressi)|İlerleme|Progress|📈","Il declino|Gerileme|Decline|📉","L'origine (le origini)|Köken|Origin|🌱",
+"La fine|Son|End|🏁","L'eternità|Sonsuzluk|Eternity|♾️","L'istante (gli istanti)|An|Instant|⏱️","Il passato|Geçmiş|Past|🕰️","Il presente|Şimdi, şimdiki zaman|Present|📍","Il futuro|Gelecek|Future|⏭️","L'inizio (gli inizi)|Başlangıç|Beginning|🎬","La conclusione (le conclusioni)|Sonuç|Conclusion|🏁","L'apparenza (le apparenze)|Görünüş|Appearance|🎭","La sostanza (le sostanze)|Öz; madde|Substance|💎",
+"L'essenza (le essenze)|Öz|Essence|✨","Il parere (i pareri)|Görüş|Opinion|🗣️","Il consiglio (i consigli)|Tavsiye|Advice|💡","La scelta (le scelte)|Seçim|Choice|🗳️","L'occasione (le occasioni)|Fırsat|Opportunity|🌟","Il rischio (i rischi)|Risk|Risk|🎲","Il pericolo (i pericoli)|Tehlike|Danger|⚠️","La salvezza|Kurtuluş|Salvation|⛵","Il caso (i casi)|Tesadüf; durum|Chance; case|🎲","La sfortuna|Şanssızlık|Bad luck|📉",
+"Il successo (i successi)|Başarı|Success|🏆","Il fallimento (i fallimenti)|Başarısızlık; iflas|Failure; bankruptcy|❌","Il potere (i poteri)|Güç|Power|👑","La debolezza (le debolezze)|Zayıflık|Weakness|🍃","L'autorità (le autorità)|Otorite|Authority|👮","La ribellione (le ribellioni)|İsyan|Rebellion|🔥","La legge (le leggi)|Kanun|Law|⚖️","L'ingiustizia (le ingiustizie)|Adaletsizlik|Injustice|⛓️","La corruzione|Yolsuzluk|Corruption|💸","La trasparenza|Şeffaflık|Transparency|🧊",
+"L'onestà|Dürüstlük|Honesty|✨","L'ipocrisia (le ipocrisie)|İkiyüzlülük|Hypocrisy|🎭","Il segreto (i segreti)|Sır|Secret|🤫","La verità (le verità)|Gerçek|Truth|✔️","La bugia (le bugie)|Yalan|Lie|🤥","La promessa (le promesse)|Söz|Promise|🤝","L'impegno (gli impegni)|Sorumluluk, taahhüt|Commitment|📅","Il compito (i compiti)|Görev; ödev|Task; homework|📝","L'obiettivo (gli obiettivi)|Hedef|Objective|🎯","La meta (le mete)|Varış noktası|Destination|🏁",
+"L'itinerario (gli itinerari)|Güzergâh|Route|🗺️","La guida (le guide)|Rehber|Guide|🗺️","Il confine (i confini)|Sınır|Border|🚧","L'orizzonte (gli orizzonti)|Ufuk|Horizon|🌅","L'infinito|Sonsuzluk|Infinity|🌌","L'universo (gli universi)|Evren|Universe|🌌","Il pianeta (i pianeti)|Gezegen|Planet|🪐","La stella (le stelle)|Yıldız|Star|⭐","La galassia (le galassie)|Galaksi|Galaxy|🌀","Lo spazio (gli spazi)|Uzay; alan|Space|🚀",
+"Il vuoto (i vuoti)|Boşluk|Void|🕳️","La materia (le materie)|Madde; ders|Matter; school subject|⚛️","La forza (le forze)|Kuvvet|Strength, force|💪","Il movimento (i movimenti)|Hareket|Movement|🏃","La stasi|Durgunluk|Stagnation|🛑","Il cambiamento (i cambiamenti)|Değişim|Change|🔄","L'evoluzione (le evoluzioni)|Evrim|Evolution|🧬","La tradizione (le tradizioni)|Gelenek|Tradition|🏺","La cultura (le culture)|Kültür|Culture|🎭","L'identità (le identità)|Kimlik|Identity|🆔",
+"La diversità (le diversità)|Çeşitlilik|Diversity|🌈","L'unità (le unità)|Birlik|Unity|🤝","La solidarietà|Dayanışma|Solidarity|🤝","L'altruismo|Özgecilik|Altruism|🤲","L'egoismo|Bencillik|Selfishness|👤","L'ambizione (le ambizioni)|Hırs|Ambition|🚀","L'invidia|Kıskançlık, haset|Envy|🐍","La gelosia|Kıskançlık|Jealousy|🤨","La rabbia|Öfke|Anger|😡","La calma|Sakinlik|Calm|🧘",
+"La serenità|Huzur|Serenity|✨","L'equilibrio (gli equilibri)|Denge|Balance|⚖️","Il caos|Kaos|Chaos|🌪️","L'ordine (gli ordini)|Düzen; emir|Order|📋","La logica (le logiche)|Mantık|Logic|🧠","L'emozione (le emozioni)|Duygu|Emotion|❤️","Il sentimento (i sentimenti)|His|Feeling|❤️","L'intuizione (le intuizioni)|Sezgi|Intuition|🔮","La ragione (le ragioni)|Akıl; neden|Reason|🧠","La fede (le fedi)|İnanç|Faith|🙏",
+"La religione (le religioni)|Din|Religion|⛪","La filosofia (le filosofie)|Felsefe|Philosophy|🤔","La scienza (le scienze)|Bilim|Science|🔬","L'arte (le arti)|Sanat|Art|🎨","La letteratura (le letterature)|Edebiyat|Literature|📚","La musica (le musiche)|Müzik|Music|🎵","Il cinema (i cinema)|Sinema|Cinema|🎬","Il teatro (i teatri)|Tiyatro|Theatre|🎭","La pittura (le pitture)|Resim|Painting|🖌️","L'architettura (le architetture)|Mimari|Architecture|🏛️",
+"La danza (le danze)|Dans|Dance|💃","Lo sport (gli sport)|Spor|Sport|⚽","Il gioco (i giochi)|Oyun|Game|🎲","La vittoria (le vittorie)|Zafer|Victory|🏆","La sconfitta (le sconfitte)|Yenilgi|Defeat|❌","Il premio (i premi)|Ödül|Prize|🏅","L'applauso (gli applausi)|Alkış|Applause|👏","Il fischio (i fischi)|Islık|Whistle|😙","Il silenzio (i silenzi)|Sessizlik|Silence|🤫","Il rumore (i rumori)|Gürültü|Noise|📢",
+"La voce (le voci)|Ses|Voice|🗣️","Il canto (i canti)|Şarkı söyleme|Singing|🎤","Il grido (le grida)|Çığlık|Shout|😱","Il sussurro (i sussurri)|Fısıltı|Whisper|🤫","La parola (le parole)|Kelime|Word|🗣️","Il discorso (i discorsi)|Konuşma, nutuk|Speech|🗣️","L'alfabeto (gli alfabeti)|Alfabe|Alphabet|🔤","La scrittura (le scritture)|Yazı|Writing|✍️","La lettura (le letture)|Okuma|Reading|📖","L'ascolto|Dinleme|Listening|👂",
+"Il dialogo (i dialoghi)|Diyalog|Dialogue|🤝","Il monologo (i monologhi)|Monolog|Monologue|👤","La conversazione (le conversazioni)|Sohbet|Conversation|🗣️","La discussione (le discussioni)|Tartışma|Discussion|🗣️","L'argomento (gli argomenti)|Konu|Topic|📝","L'evidenza (le evidenze)|Açıklık, kanıt|Evidence|🕵️","Il fatto (i fatti)|Olgu|Fact|✅","L'evento (gli eventi)|Olay, etkinlik|Event|🎆","La situazione (le situazioni)|Durum|Situation|📍","Il contesto (i contesti)|Bağlam|Context|📖",
+"La causa (le cause)|Neden; dava|Cause; lawsuit|🔍","L'effetto (gli effetti)|Etki|Effect|✨","La conseguenza (le conseguenze)|Sonuç|Consequence|🏁","L'azione (le azioni)|Eylem|Action|🎬","La reazione (le reazioni)|Tepki|Reaction|💥","Lo stimolo (gli stimoli)|Uyarıcı|Stimulus|⚡","La risposta (le risposte)|Cevap|Answer|💬","Il feedback (i feedback)|Geri bildirim|Feedback|🔄","L'errore (gli errori)|Hata|Mistake|❌","Il rimedio (i rimedi)|Çare|Remedy|💊",
+"La soluzione (le soluzioni)|Çözüm|Solution|✅","Il problema (i problemi)|Sorun|Problem|❓","La domanda (le domande)|Soru|Question|❓","La curiosità (le curiosità)|Merak|Curiosity|🤔","L'interesse (gli interessi)|İlgi|Interest|✨","La noia|Sıkıntı|Boredom|😴","Lo stress|Stres|Stress|😰","Il relax|Gevşeme|Relaxation|🧖","Il comfort|Konfor|Comfort|🛋️","L'eleganza|Şıklık|Elegance|✨",
+"La bellezza (le bellezze)|Güzellik|Beauty|✨","Lo stile (gli stili)|Stil|Style|👗","La moda (le mode)|Moda|Fashion|👗","Il gusto (i gusti)|Zevk; tat|Taste|👅","Il sapore (i sapori)|Tat|Flavour|👅","L'odore (gli odori)|Koku|Smell|👃","Il profumo (i profumi)|Parfüm; güzel koku|Perfume; scent|🌸","Il tatto|Dokunma duyusu; incelik|Touch; tact|✋","La vista (le viste)|Görme; manzara|Sight; view|👀","L'udito|İşitme|Hearing|👂",
+"L'olfatto|Koku alma|Sense of smell|👃","I sensi|Duyular|The senses|🧠","La percezione (le percezioni)|Algı|Perception|🧠","L'immaginazione|Hayal gücü|Imagination|💭","La creatività|Yaratıcılık|Creativity|🎨","L'ispirazione (le ispirazioni)|İlham|Inspiration|✨","La memoria (le memorie)|Hafıza|Memory|🧠","L'attenzione|Dikkat|Attention|🧐","La concentrazione|Odaklanma|Concentration|🧘","L'apprendimento|Öğrenme|Learning|🎓",
+"L'insegnamento (gli insegnamenti)|Öğretme|Teaching|🏫","L'educazione|Eğitim; terbiye|Upbringing, education|🎓","La conoscenza (le conoscenze)|Bilgi|Knowledge|📚","L'intelligenza (le intelligenze)|Zekâ|Intelligence|🧠","Il senso (i sensi)|Anlam; duyu|Meaning; sense|📍","Lo spirito (gli spiriti)|Ruh|Spirit|✨","L'anima (le anime)|Can, ruh|Soul|✨","Il corpo (i corpi)|Beden|Body|🚶","La mente (le menti)|Zihin|Mind|🧠","L'individuo (gli individui)|Birey|Individual|👤",
+"La persona (le persone)|Kişi|Person|👤","La società (le società)|Toplum; şirket|Society; company|🏘️","L'umanità|İnsanlık|Humanity|🌍","La natura|Doğa|Nature|🌱","Il mondo (i mondi)|Dünya|World|🌍"];
 
-    function p(t) { var b = document.getElementById('ebody'); b.value += t + " "; b.focus(); }
-    function pwa(t) { var i = document.getElementById('wa-in'); i.value += " " + t + " "; i.focus(); }
+/* Lingua */
+function setLang(l){
+  LANG=l;document.documentElement.dataset.lang=l;
+  ['tr','en'].forEach(k=>$('#lg-'+k).setAttribute('aria-pressed',String(k===l)));
+  document.querySelectorAll('[data-ph-tr]').forEach(e=>e.placeholder=e.dataset['ph'+(l==='en'?'En':'Tr')]);
+  fillSal();
+  try{localStorage.setItem('it-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
-    function setLang(lang) {
-        currentLang = lang;
-        document.querySelectorAll('.i18n').forEach(function(el) {
-            el.textContent = el.getAttribute('data-' + lang);
-        });
-        document.querySelectorAll('select option[data-tr]').forEach(function(opt) {
-            opt.textContent = opt.getAttribute('data-' + lang);
-        });
-        document.querySelectorAll('optgroup[data-tr-label]').forEach(function(og) {
-            og.label = og.getAttribute('data-' + lang + '-label');
-        });
-        document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
-        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-    }
+/* Select */
+function fillSal(){
+  const s=$('#esal'),v=s.value;
+  s.innerHTML=SAL.map(g=>`<optgroup label="${esc(LANG==='en'?g[1]:g[0])}">${g[2].map(o=>{const gl=LANG==='en'?o[3]:o[2];return `<option value="${esc(o[0])}" data-type="${o[4]}">${esc(o[1])}${gl?' ('+esc(gl)+')':''}</option>`}).join('')}</optgroup>`).join('');
+  if(v)s.value=v;
+}
+$('#esal-fin').innerHTML=FIN.map(o=>`<option value="${esc(o[0])}" data-type="${o[2]}">${esc(o[1])}</option>`).join('');
+$('#bank').innerHTML=BANK.map(c=>`<div class="cat">${esc(c[0])} · ${two(esc(c[1]),esc(c[2]))}</div><div class="pb">${c[3].map(p=>`<button class="ph" data-ins="${esc(p[0])}"><b>${esc(p[1])} <span class="tag">[${p[4]}]</span></b><small>${two(esc(p[2]),esc(p[3]))}</small></button>`).join('')}</div>`).join('');
+$('#abbr').innerHTML=ABBR.map(a=>`<button class="chip" data-ab="${esc(a[0])}"><b>${esc(a[0])}</b> · ${esc(a[1])}</button>`).join('');
 
-    function tabNav(evt, tabName) {
-        var i, content, btns;
-        content = document.getElementsByClassName("content");
-        for (i = 0; i < content.length; i++) { content[i].style.display = "none"; }
-        btns = document.getElementsByClassName("tab-btn");
-        for (i = 0; i < btns.length; i++) { btns[i].classList.remove("active"); }
-        document.getElementById(tabName).style.display = "block";
-        evt.currentTarget.classList.add("active");
-    }
+/* Tabs */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==b.dataset.tab);
+}));
 
-    function genE() {
-        var pre = document.getElementById('p-box');
-        var warn = document.getElementById('w-box');
-        var si = document.getElementById('esal');
-        var sf = document.getElementById('esal-fin');
+/* Campo attivo e accenti */
+let LAST=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input.inp,textarea.inp'))LAST=e.target});
+function insert(el,t){const s=el.selectionStart??el.value.length,e2=el.selectionEnd??s;el.value=el.value.slice(0,s)+t+el.value.slice(e2);el.focus();el.setSelectionRange(s+t.length,s+t.length);el.dispatchEvent(new Event('input',{bubbles:true}))}
 
-        var salName = document.getElementById('esal-name').value;
-        var finalGreeting = si.value + (salName ? " " + salName : "");
+/* Chat */
+let ultima='';
+const RND=["Scusa, sono in ritardo come un treno regionale! Arrivo tra 2 ore... forse. 🚄🐢","Il mio motorino è stanco e ha deciso di andare a piedi oggi. 🛵👟","Cosa?! È già mezzogiorno? La mia pasta mi sta chiamando! 🕛🍝","Vengo con l'autobus, ma l'autista ha deciso di fare il giro panoramico... 🚌🇮🇹","Non posso parlare ora, sto avendo una discussione seria con un carciofo. 🥦🧐","Oggi mi sento come un pomodoro in un'insalata: schiacciato ma felice! 🍅🥗","Zucchine o melanzane? Questo è il dilemma... aiutami tu! 🍆🤔","Ho provato a cucinare i broccoli, ma ora la mia cucina sembra una foresta incantata. 🥦✨","Ma sono le tre di notte! Persino i cornetti stanno ancora dormendo! 🥐😴","Aspetta, mancano 10 minuti alle sette: è l'ora dell'aperitivo! 🍹🇮🇹","Il mio orologio va all'indietro... oggi per me è ancora ieri! 🕒🔙","Mamma mia! Ho dimenticato le chiavi dentro la scatola della pizza! 🍕🔑","Bravissimo! Ti meriti un monumento fatto di parmigiano! 🧀🏛️","Mamma mia! Che bella notizia! 🍕","Aspetta, devo prima finire il mio espresso... ☕","Bravissimo! Ti meriti un tiramisù gigante! 🍰","Scusa, il mio gatto ha camminato sulla tastiera... 🐈‍⬛","Certo! Ma solo se porti tu la pizza! 🍕","D'accordo, ma non dirlo alla nonna! 🤫","Il mio Wi-Fi è più lento di una lumaca stanca... 🐌","Perfetto! Sto già preparando la pasta! 🍝","Santo cielo! Hai proprio ragione! 🙌","Ok, ma prima fammi fare un riposino... 😴","Geniale! Nemmeno Leonardo da Vinci ci avrebbe pensato! 🎨"];
+function bubble(html,who){const c=$('#chat');c.insertAdjacentHTML('beforeend',`<div class="bub ${who}">${html}</div>`);c.scrollTop=c.scrollHeight}
+function send(){
+  const i=$('#wa-in'),raw=i.value.trim();if(!raw)return;const v=raw.toLowerCase();
+  bubble(esc(raw),'me');i.value='';
+  let r;
+  if(v.includes('ciao')||v.includes('buongiorno'))r="Ciao! Che bello sentirti! Come va la vita? 😊";
+  else if(v.includes('come stai')||v.includes('tutto bene'))r="Tutto bene, grazie! Sto mangiando un panino al salame... vuoi un morso? 🥪😋";
+  else if(/\b(ora|ore|tempo)\b/.test(v))r="È quasi ora di cena! La mia pancia brontola come un vulcano! 🌋🍝";
+  else if(v.includes('grazie')||v.includes('grz'))r="Prego! Figurati! Per te farei di tutto (tranne rinunciare alla pizza). 🍕😇";
+  else if(v.includes('chi sei')||v.includes('nome'))r="Sono Giggetto, il tuo assistente italiano super pigro! 🦥";
+  else{do{r=RND[Math.floor(Math.random()*RND.length)]}while(r===ultima);ultima=r}
+  setTimeout(()=>bubble(esc(r),'them'),1000);
+}
+$('#wa-send').addEventListener('click',send);
+$('#wa-in').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function dayOfYear(){const n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.floor((n-s)/864e5)}
+function pdg(list,label){const [w,tr,en,em]=list[dayOfYear()%list.length].split('|');bubble(`<b>📅 Parola del giorno (${label}):</b><br>${esc(w)} ${em}<small>${two(esc(tr),esc(en))}</small>`,'them')}
 
-        var t1 = si.options[si.selectedIndex].getAttribute('data-type');
-        var t2 = sf.options[sf.selectedIndex].getAttribute('data-type');
+/* E-mail */
+let MAIL='';
+function gen(){
+  const si=$('#esal'),sf=$('#esal-fin'),t1=si.selectedOptions[0].dataset.type,t2=sf.selectedOptions[0].dataset.type;
+  const name=$('#esal-name').value.trim(),from=$('#efrom').value.trim();
+  const greet=si.value+(name?' '+name:'');
+  MAIL=`Mittente: ${from}\nDestinatario: ${$('#eto').value.trim()}\nOggetto: ${$('#eobj').value.trim()}\n\n${greet},\n\n${$('#ebody').value.trim()}\n\n${sf.value},\n${from}`;
+  const bad=t1!==t2,noObj=!$('#eobj').value.trim();
+  $('#check').innerHTML=(bad?`<div class="warn"><b>Attenzione!</b> Il saluto iniziale e quello finale non sono coerenti.<small>${two('Başlangıç ve bitiş hitapları birbiriyle uyumlu değil.','The opening greeting and the closing do not match.')}</small></div>`
+    :`<div class="okmsg"><b>Esatto!</b> I saluti sono coerenti.<small>${two('Hitaplar birbiriyle uyumlu.','The greetings match.')}</small></div>`)
+    +(noObj?`<div class="warn" style="margin-top:8px"><b>Manca l'oggetto.</b><small>${two('Konu satırı boş: e-postanın kimlik kartıdır, doldur.','The subject line is empty: it is the e-mail\'s ID card, fill it in.')}</small></div>`:'');
+  $('#preview').innerHTML=`<div class="mail">${esc(MAIL)}</div>`;
+  $('#copy').hidden=false;$('#copy').textContent='Copia';
+  $('#check').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#gen').addEventListener('click',gen);
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);$('#copy').textContent='Copiato!'}catch(e){$('#copy').textContent='Non copiato'}});
 
-        warn.style.display = (t1 !== t2) ? "block" : "none";
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-gl')){const g=b.closest('header').querySelector('.gloss');g.hidden=!g.hidden;b.setAttribute('aria-expanded',String(!g.hidden));return}
+  if(b.dataset.acc){if(LAST)insert(LAST,b.dataset.acc);return}
+  if(b.dataset.ins!=null){const t=$('#ebody');const sep=t.value&&!/\s$/.test(t.value)?' ':'';t.value+=sep+b.dataset.ins+' ';t.focus();t.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(b.dataset.ab){const i=$('#wa-in');i.value+=(i.value&&!/\s$/.test(i.value)?' ':'')+b.dataset.ab+' ';i.focus();return}
+  if(b.dataset.pdg){b.dataset.pdg==='base'?pdg(BASE,'A1–B1'):pdg(ADV,'B1–C1');return}
+});
+$('#menu-btn').addEventListener('click',e=>e.preventDefault());
 
-        pre.style.display = "block";
-        pre.innerHTML = "<b>Mittente:</b> " + document.getElementById('efrom').value +
-                        "\n<b>Destinatario:</b> " + document.getElementById('eto').value +
-                        "\n<b>Oggetto:</b> " + document.getElementById('eobj').value +
-                        "\n\n" + finalGreeting + ",\n\n" +
-                        document.getElementById('ebody').value + "\n\n" +
-                        sf.value + ",\n" +
-                        document.getElementById('efrom').value;
-
-        pre.scrollIntoView({behavior: "smooth"});
-    }
-
-    var ultimaRisposta = "";
-    function sw() {
-        var i = document.getElementById('wa-in');
-        var inputVal = i.value.trim().toLowerCase();
-        if(!inputVal) return;
-
-        var d = document.getElementById('wa-dis');
-        d.innerHTML += '<div class="bubble mine">' + i.value + '</div>';
-        i.value = "";
-        d.scrollTop = d.scrollHeight;
-
-        var risposta = "";
-
-        if (inputVal.includes("ciao") || inputVal.includes("buongiorno")) {
-            risposta = "Ciao! Che bello sentirti! Come va la vita? 😊";
-        }
-        else if (inputVal.includes("come stai") || inputVal.includes("tutto bene")) {
-            risposta = "Tutto bene, grazie! Sto mangiando un panino al salame... vuoi un morso? 🥪😋";
-        }
-        else if (inputVal.includes("ora") || inputVal.includes("ore") || inputVal.includes("tempo")) {
-            risposta = "È quasi ora di cena! La mia pancia brontola come un vulcano! 🌋🍝";
-        }
-        else if (inputVal.includes("grazie") || inputVal.includes("grz")) {
-            risposta = "Prego! Figurati! Per te farei di tutto (tranne rinunciare alla pizza). 🍕😇";
-        }
-        else if (inputVal.includes("chi sei") || inputVal.includes("nome")) {
-            risposta = "Sono Giggetto, il tuo assistente italiano super pigro! 🦥";
-        }
-        else {
-            var randomRisposte = [
-                "Scusa, sono in ritardo come un treno regionale! Arrivo tra 2 ore... forse. 🚄🐢",
-                "Il mio motorino è stanco e ha deciso di andare a piedi oggi. 🛵👟",
-                "Cosa?! È già mezzogiorno? La mia pasta mi sta chiamando! 🕛🍝",
-                "Vengo con l'autobus, ma l'autista ha deciso di fare il giro panoramico... 🚌🇮🇹",
-                "Non posso parlare ora, sto avendo una discussione seria con un carciofo. 🥦🧐",
-                "Oggi mi sento come un pomodoro in un'insalata: schiacciato ma felice! 🍅🥗",
-                "Zucchine o melanzane? Questo è il dilemma... aiutami tu! 🍆🤔",
-                "Ho provato a cucinare i broccoli, ma ora la mia cucina sembra una foresta incantata. 🥦✨",
-                "Ma sono le tre di notte! Persino i cornetti stanno ancora dormendo! 🥐😴",
-                "Aspetta, mancano 10 minuti alle sette: è l'ora dell'aperitivo! 🍹🇮🇹",
-                "Il mio orologio va all'indietro... oggi per me è ancora ieri! 🕒🔙",
-                "Mamma mia! Ho dimenticato le chiavi dentro la scatola della pizza! 🍕🔑",
-                "Bravissimo! Ti meriti un monumento fatto di parmigiano! 🧀🏛️",
-                "Mamma mia! Che bella notizia! 🍕",
-                "Aspetta, devo prima finire il mio espresso... ☕",
-                "Bravissimo! Ti meriti un tiramisù gigante! 🍰",
-                "Scusa, il mio gatto ha camminato sulla tastiera... 🐈‍⬛",
-                "Certo! Ma solo se porti tu la pizza! 🍕",
-                "D'accordo, ma non dirlo alla nonna! 🤫",
-                "Il mio Wi-Fi è più lento di una lumaca stanca... 🐌",
-                "Perfetto! Sto già preparando la pasta! 🍝",
-                "Santo cielo! Hai proprio ragione! 🙌",
-                "Ok, ma prima fammi fare un riposino... 😴",
-                "Geniale! Nemmeno Leonardo da Vinci ci avrebbe pensato! 🎨"
-            ];
-            var nuovaRisposta = "";
-            do {
-                nuovaRisposta = randomRisposte[Math.floor(Math.random() * randomRisposte.length)];
-            } while (nuovaRisposta === ultimaRisposta);
-
-            risposta = nuovaRisposta;
-            ultimaRisposta = risposta;
-        }
-
-        setTimeout(function(){
-            d.innerHTML += '<div class="bubble theirs">' + risposta + '</div>';
-            d.scrollTop = d.scrollHeight;
-        }, 1000);
-    }
-
-    function parolaGiorno_B1_C1() {
-        var parole = [
-"L'equivoco (gli equivoci): Yanlış anlaşılma 🤨", "La sfumatura (le sfumature): Nüans 🎨", "Il rammarico (i rammarichi): Pişmanlık 😔",
-        "La consapevolezza (le consapevolezze): Farkındalık 🧠", "L'ostacolo (gli ostacoli): Engel 🚧", "La sfida (le sfide): Meydan okuma 🏔️",
-        "Il patrimonio (i patrimoni): Miras 🏛️", "Il provvedimento (i provvedimenti): Önlem 🛡️", "L'esigenza (le esigenze): Gereksinim 💡",
-        "Il traguardo (i traguardi): Hedef 🏁", "L'atteggiamento (gli atteggiamenti): Tavır 🙍‍♂️", "La polemica (le polemiche): Tartışma 🗣️",
-        "Il benessere (i benesseri): Refah ✨", "L'ambiente (gli ambienti): Çevre 🌍", "Il paradosso (i paradossi): Çelişki 🔄",
-        "Lo sviluppo (gli sviluppi): Gelişim 🌱", "L'approccio (gli approcci): Yaklaşım 🤝", "Il legame (i legami): Bağ 🔗",
-        "La competenza (le competenze): Yetkinlik 🎓", "Il quotidiano (i quotidiani): Günlük yaşam 📰", "Il brivido (i brividi): Ürperti 🥶",
-        "Lo stupore (gli stupori): Şaşkınlık 😲", "L'incanto (gli incanti): Büyü ✨", "La nostalgia (le nostalgie): Özlem 🕰️",
-        "Il coraggio (i coraggi): Cesaret 💪", "La saggezza (le saggezze): Bilgelik 🦉", "L'ingegno (gli ingegni): Deha 💡",
-        "La fatica (le fatiche): Emek 😫", "La speranza (le speranze): Umut 🌟", "Il destino (i destini): Kader 🎡",
-        "L'incubo (gli incubi): Kabus 🌑", "Il sogno (i sogni): Rüya 💭", "La realtà (le realtà): Gerçeklik 🌍",
-        "La fortuna (le fortune): Şans 🍀", "L'eredità (le eredità): Miras 💰", "Il pregiudizio (i pregiudizi): Önyargı 🚫",
-        "La vicenda (le vicende): Hadise 📖", "L'incentivo (gli incentiv): Teşvik 🚀", "La testimonianza (le testimonianze): Tanıklık 📜",
-        "L'indagine (le indagini): Araştırma 🔍", "Il verdetto (i verdetti): Hüküm ⚖️", "La sentenza (le sentenze): Yargı 👩‍⚖️",
-        "Il reato (i reati): Suç 👮", "Lo spreco (gli sprechi): İsraf 🗑️", "L'esito (gli esiti): Sonuç 🏁",
-        "L'ipotesi (le ipotesi): Varsayım 🧪", "La tesi (le tesi): Tez 📚", "L'analisi (le analisi): Analiz 📊",
-        "Sintesi (le sintesi): Sentez 🧬", "Il metodo (i metodi): Yöntem 📐", "Lo scopo (gli scopi): Amaç 🎯",
-        "Il valore (i valori): Değer 💎", "La norma (le norme): Kural ⚖️", "Il cittadino (i cittadini): Vatandaş 👥",
-        "Il compromesso (i compromessi): Uzlaşma 🤝", "La gestione (le gestioni): Yönetim 💼", "L'obbligo (gli obblighi): Zorunluluk 📝",
-        "Il diritto (i diritti): Hak ⚖️", "Il dovere (i doveri): Ödev 📋", "La giustizia (le giustizie): Adalet 🏛️",
-        "Il sospetto (i sospetti): Şüphe 🧐", "La certezza (le certezze): Kesinlik ✅", "Il dubbio (i dubbi): Kuşku ❓",
-        "L'ecosistema (gli ecosistemi): Ekosistem 🌱", "L'inquinamento (gli inquinamenti): Kirlilik 🏭", "La siccità (le siccità): Kuraklık 🏜️",
-        "L'energia (le energie): Enerji ⚡", "La scoperta (le scoperte): Keşif 🔬", "L'esperimento (gli esperimenti): Deney 🧪",
-        "La ricerca (le ricerche): Araştırma 📚", "La prova (le prove): Kanıt 📝", "Il fenomeno (i fenomeni): Olgu 🌪️",
-        "La catastrofe (le catastrofi): Felaket 🌋", "Il terremoto (i terremoti): Deprem 🏚️", "L'alluvione (le alluvioni): Sel 🌊",
-        "Il clima (i climi): İklim 🌦️", "Il ghiacciaio (i ghiacciai): Buzul 🏔️", "L'atmosfera (le atmosfere): Atmosfer ☁️",
-        "Il capolavoro (i capolavori): Başyapıt 🎨", "La mostra (le mostre): Sergi 🖼️", "Il palcoscenico (i palcoscenici): Sahne 🎭",
-        "L'opera (le opere): Eser 🎼", "La scultura (le sculture): Heykel 🗿", "L'affresco (gli affreschi): Fresk 🏰",
-        "Il romanzo (i romanzi): Roman 📖", "Il saggio (i saggi): Makale ✍️", "La poesia (le poesie): Şiir 📜",
-        "Il verso (i versi): Mısra 🖋️", "La rima (le rime): Kafiye 🎶", "Lo spartito (gli spartiti): Nota kağıdı 🎵",
-        "L'antidoto (gli antidoti): Panzehir 🧪", "Il dilemma (i dilemmi): İkilem 🤔", "L'entusiasmo (gli entusiasmi): Coşku ✨",
-        "La delusione (le delusioni): Hayal kırıklığı 😞", "L'orgoglio (gli orgogli): Gurur 🦁", "La modestia (le modestie): Alçakgönüllülük 🌱",
-        "L'arroganza (le arroganze): Kibir 🤨", "La pazienza (le pazienze): Sabır ⏳", "La fretta (le frette): Acele 🏃",
-        "L'inganno (gli inganni): Aldatma 🐍", "La lealtà (le lealtà): Sadakat 🐕", "Il tradimento (i tradimenti): İhanet 🗡️",
-        "La vendetta (le vendette): İntikam 🔥", "Il perdono (i perdoni): Affetme 🕊️", "La stupidità (le stupidità): Aptallık 🤡",
-        "Il genio (i geni): Deha 🧞", "La follia (le follie): Çılgınlık 🌀", "La viltà (le viltà): Korkaklık 🐁",
-        "La ricchezza (le ricchezze): Zenginlik 💰", "La povertà (le povertà): Fakirlik 📉", "La fame (le fami): Açlık 🍽️",
-        "La sete (le seti): Susuzluk 💧", "La malattia (le malattie): Hastalık 🤒", "La cura (le cure): Tedavi 💊",
-        "Il dolore (i dolori): Acı 😢", "La gioia (le gioie): Sevinç 😄", "La sorpresa (le sorprese): Sürpriz 🎁",
-        "L'odio (gli odi): Nefret 🖤", "La paura (le paure): Korku 😨", "L'ansia (le ansie): Kaygı 😰",
-        "La fiducia (le fiducie): Güven 🤝", "La libertà (le libertà): Özgürlük 🕊️", "La prigionia (le prigioni): Tutsaklık ⛓️",
-        "La pace (le paci): Barış 🏳️", "La guerra (le guerre): Savaş 🔫", "L'accordo (gli accordi): Anlaşma 🤝",
-        "Il conflitto (i conflitti): Çatışma 💥", "Il progresso (i progressi): İlerleme 📈", "Il declino (i declini): Gerileme 📉",
-        "L'origine (le origini): Köken 🌱", "La fine (le fini): Son 🏁", "L'eterno (gli eterni): Sonsuz ♾️",
-        "L'istante (gli istanti): An ⏱️", "Il passato (i passati): Geçmiş 🕰️", "Il presente (i presenti): Şimdiki zaman 📍",
-        "Il futuro (i futuri): Gelecek ⏭️", "L'inizio (gli inizi): Başlangıç 🎬", "La conclusione (le conclusioni): Sonuç 🏁",
-        "L'apparenza (le apparenze): Görünüş 🎭", "La sostanza (le sostanze): Cevher 💎", "L'essenza (le essenze): Öz ✨",
-        "Il parere (i pareri): Görüş 🗣️", "Il consiglio (i consigli): Tavsiye 💡", "La scelta (le scelte): Seçim 🗳️",
-        "L'occasione (le occasioni): Fırsat 🌟", "Il rischio (i rischi): Risk 🎲", "Il pericolo (i pericoli): Tehlike ⚠️",
-        "La salvezza (le salvezze): Kurtuluş ⛵", "Il caso (i casi): Tesadüf 🎲", "Lo sfortuna (le sfortune): Şanssızlık 📉",
-        "Il successo (i successi): Başarı 🏆", "Il fallimento (i fallimenti): Başarısızlık ❌", "Il potere (i poteri): Güç 👑",
-        "La debolezza (le debolezze): Zayıflık 🍃", "L'autorità (le autorità): Otorite 👮", "La ribellione (le ribellioni): İsyan 🔥",
-        "La legge (le leggi): Kanun ⚖️", "L'ingiustizia (le ingiustizie): Adaletsizlik ⛓️", "La corruzione (le corruzioni): Yolsuzluk 💸",
-        "La trasparenza (le trasparenze): Şeffaflık 🧊", "L'onestà (le onestà): Dürüstlük ✨", "L'ipocrisia (le ipocrisie): İkiyüzlülük 🎭",
-        "Il segreto (i segreti): Sır 🤫", "La verità (le verità): Gerçek ✔️", "La bugia (le bugie): Yalan 🤥",
-        "La promessa (le promesse): Söz 🤝", "L'impegno (gli impegni): Sorumluluk 📅", "Il compito (i compiti): Görev 📝",
-        "L'obbiettivo (gli obbiettivi): Hedef 🎯", "La meta (le mete): Varış noktası 🏁", "L'itinerario (gli itinerari): Güzergah 🗺️",
-        "La guida (le guide): Rehber 🗺️", "Il confine (i confini): Sınır 🚧", "L'orizzonte (gli orizzonti): Ufuk 🌅",
-        "L'infinito (gli infiniti): Sonsuzluk 🌌", "L'universo (gli universi): Evren 🌌", "Il pianeta (i pianeti): Gezegen 🪐",
-        "La stella (le stelle): Yıldız ⭐", "La galassia (le galassie): Galaksi 🌀", "Lo spazio (gli spazi): Uzay 🚀",
-        "Il vuoto (i vuoti): Boşluk 🕳️", "La materia (le materie): Madde ⚛️", "La forza (le forze): Kuvvet 💪",
-        "Il movimento (i movimenti): Hareket 🏃", "La stasi (le stasi): Durgunluk 🛑", "Il cambiamento (i cambiamenti): Değişim 🔄",
-        "L'evoluzion (le evoluzioni): Evrim 🧬", "La tradizione (le tradizioni): Gelenek 🏺", "La cultura (le culture): Kültür 🎭",
-        "L'identità (le identità): Kimlik 🆔", "La diversità (le diversità): Çeşitlilik 🌈", "L'unità (le unità): Birlik 🤝",
-        "La solidarietà (le solidarietà): Dayanışma 🤝", "L'altruismo (gli altruismi): Özgecilik 🤲", "L'egoismo (gli egoismi): Bencillik 👤",
-        "L'ambizione (le ambizioni): Hırs 🚀", "L'invidia (le invidie): Kıskançlık 🐍", "La gelosia (le gelosie): Gıpta 🤨",
-        "La rabbia (le rabbie): Öfke 😡", "La calma (le calme): Sakinlik 🧘", "La serenità (le serenità): Huzur ✨",
-        "L'equilibrio (gli equilibri): Denge ⚖️", "Il caos (i caosi): Kaos 🌪️", "L'ordine (gli ordini): Düzen 📋",
-        "La logica (le logiche): Mantık 🧠", "L'emozione (le emozioni): Duygu ❤️", "Il sentimento (i sentimenti): His ❤️",
-        "L'intuizione (le intuizioni): Sezgi 🔮", "La ragione (le ragioni): Akıl 🧠", "La fede (le fedi): İnanç 🙏",
-        "La religione (le religioni): Din ⛪", "La filosofia (le filosofie): Felsefe 🤔", "La scienza (le scienze): Bilim 🔬",
-        "L'arte (le arti): Sanat 🎨", "La letteratura (le letterature): Edebiyat 📚", "La musica (le musiche): Müzik 🎵",
-        "Il cinema (i cinema): Sinema 🎬", "Il teatro (i teatri): Tiyatro 🎭", "La pittura (le pitture): Resim 🖌️",
-        "L'architettura (le architetture): Mimari 🏛️", "La danza (le danze): Dans 💃", "Lo sport (gli sport): Spor ⚽",
-        "Il gioco (i giochi): Oyun 🎲", "La vittoria (le vittorie): Zafer 🏆", "La sconfitta (le sconfitte): Yenilgi ❌",
-        "Il premio (i premi): Ödül 🏅", "L'applauso (gli applausi): Alkış 👏", "Il fischio (i fischi): Islık 😙",
-        "Il silenzio (i silenzi): Sessizlik 🤫", "Il rumore (i rumori): Gürültü 📢", "La voce (le voci): Ses 🗣️",
-        "Il canto (i canti): Şarkı 🎤", "Il grido (le grida): Çığlık 😱", "Il sussurro (i sussurri): Fısıltı 🤫",
-        "La parola (le parole): Kelime 🗣️", "Il discorso (i discorsi): Nutuk 🗣️", "L'alfabeto (gli alfabeti): Alfabe 🔤",
-        "La scrittura (le scritture): Yazı ✍️", "La lettura (le letture): Okuma 📖", "L'ascolto (gli ascolti): Dinleme 👂",
-        "Il dialogo (i dialoghi): Diyalog 🤝", "Il monologo (i monologhi): Monolog 👤", "La conversazione (le conversazioni): Sohbet 🗣️",
-        "La discussione (le discussioni): Tartışma 🗣️", "L'argomento (gli argomenti): Konu 📝", "L'evidenza (le evidenze): Delil 🕵️",
-        "Il fatto (i fatti): Olgu ✅", "L'evento (gli eventi): Olay 🎆", "La situazione (le situazioni): Durum 📍",
-        "Il contesto (i contesti): Bağlam 📖", "La causa (le cause): Neden 🔍", "L'effetto (gli effetti): Etki ✨",
-        "La conseguenza (le conseguenze): Sonuç 🏁", "L'azione (le azioni): Eylem 🎬", "La reazione (le reazioni): Tepki 💥",
-        "Lo stimolo (gli stimoli): Uyarıcı ⚡", "La risposta (le risposte): Cevap 💬", "Il feedback (i feedback): Geri bildirim 🔄",
-        "L'errore (gli errori): Hata ❌", "Il rimedio (i rimedi): Çare 💊", "La soluzione (le soluzioni): Çözüm ✅",
-        "Il problema (i problemi): Sorun ❓", "La domanda (le domande): Soru ❓", "La curiosità (le curiosità): Merak 🤔",
-        "L'interesse (gli interessi): İlgi ✨", "La noia (le noie): Sıkıntı 😴", "Lo stress (gli stress): Stres 😰",
-        "Il relax (i relax): Gevşeme 🧖", "Il comfort (i comfort): Konfor 🛋️", "L'eleganza (le eleganze): Şıklık ✨",
-        "La bellezza (le bellezze): Güzellik ✨", "Lo stile (gli stili): Stil 👗", "La moda (le mode): Moda 👗",
-        "Il gusto (i gusti): Beğeni 👅", "Il sapore (i sapori): Tat 👅", "L'odore (gli odori): Koku 👃",
-        "Il profumo (i profumi): Parfüm 🌸", "Il tatto (i tatti): Dokunma ✋", "La vista (le viste): Görme 👀",
-        "L'udito (gli uditi): İşitme 👂", "L'olfatto (gli olfatti): Koklama 👃", "I sensi (i sensi): Duyular 🧠",
-        "La percezione (le percezioni): Algı 🧠", "L'immaginazione (le immaginazioni): Hayal gücü 💭", "La creatività (le creatività): Yaratıcılık 🎨",
-        "L'ispirazione (le ispirazioni): İlham ✨", "La memoria (le memorie): Hafıza 🧠", "L'attenzione (le attenzioni): Dikkat 🧐",
-        "La concentrazione (le concentrazioni): Odaklanma 🧘", "L'apprendimento (gli apprendimenti): Öğrenme 🎓", "L'insegnamento (gli insegnamenti): Öğretme 🏫",
-        "L'educazione (le educazioni): Eğitim 🎓", "La conoscenza (le conoscenze): Bilgi 📚", "L'intelligenza (le intelligenze): Zeka 🧠",
-        "Il senso (i sensi): Anlam 📍", "Lo spirito (gli spiriti): Ruh ✨", "L'anima (le anime): Can ✨",
-        "Il corpo (i corpi): Beden 🚶", "La mente (le menti): Zihin 🧠", "L'individuo (gli individui): Birey 👤",
-        "La persona (le persone): Kişi 👤", "La società (le società): Toplum 🏘️", "L'umanità (le umanità): İnsanlık 🌍",
-        "La natura (le nature): Doğa 🌱", "Il mondo (i mondi): Dünya 🌍"
-        ];
-
-        var now = new Date();
-        var start = new Date(now.getFullYear(), 0, 0);
-        var diff = now - start;
-        var oneDay = 1000 * 60 * 60 * 24;
-        var dayOfYear = Math.floor(diff / oneDay);
-
-        var p = parole[dayOfYear % parole.length];
-
-        var d = document.getElementById('wa-dis');
-        d.innerHTML += '<div class="bubble theirs"><b>📅 Parola del Giorno (B1-C1):</b><br>' + p + '</div>';
-        d.scrollTop = d.scrollHeight;
-    }
-
-    function parolaGiorno_A1_B1() {
-        var parole = [
-            "L'aula (le aule): Derslik 🏫", "Il banco (i banchi): Sıra 🪑", "La matita (le matite): Kurşun kalem ✏️", "Lo zaino (gli zaini): Sırt çantası 🎒", "L'astuccio (gli astucci): Kalemlik ✒️", "La gomma (le gomme): Silgi 🧼", "Il quaderno (i quaderni): Defter 📒", "Lo scaffale (gli scaffali): Raf 📚", "La scrivania (le scrivanie): Çalışma masası ✍️", "L'appartamento (gli appartamenti): Daire 🏢",
-            "Il corridoio (i corridoi): Koridor 🚪", "Il cassetto (i cassetti): Çekmece 🗄️", "Lo specchio (gli specchi): Ayna 🪞", "Il tappeto (i tappeti): Halı 🧶", "L'armadio (gli armadi): Gardırop 👗", "La sveglia (le sveglie): Çalar saat ⏰", "Il lenzuolo (le lenzuola): Çarşaf 🛏️", "Il cuscino (i cuscini): Yastık 🛌", "La spugna (le spugne): Sünger 🧽", "L'asciugamano (gli asciugamani): Havlu 🛁",
-            "La saponetta (le saponette): El sabunu 🫧", "Il pettine (i pettini): Tarak 🪮", "Lo spazzolino (gli spazzolini): Diş fırçası 🦷", "La padella (le padelle): Tava 🍳", "Il cucchiaio (i cucchiai): Kaşık 🥄", "La forchetta (le forchette): Çatal 🍴", "Il coltello (i coltelli): Bıçak 🔪", "Il piatto (i piatti): Tabak 🍽️", "Il bicchiere (i bicchieri): Bardak 🍷", "La tovaglia (le tovaglie): Masa örtüsü 🍽️",
-            "Lo strofinaccio (gli strofinacci): Kurulama bezi 🧼", "La sedia (le sedie): Sandalye 🪑", "Il tavolo (i tavoli): Masa 🛋️", "La finestra (le finestre): Pencere 🪟", "La porta (le porte): Kapı 🚪", "Il balcone (i balconi): Balkon 🪴", "La scala (le scale): Merdiven 🪜", "Il tetto (i tetti): Çatı 🏠", "Il muro (i muri): Duvar 🧱", "Il pavimento (i pavimenti): Yer/Zemin 🪵",
-            "Il soffitto (i soffitti): Tavan 🏠", "Il garage (i garage): Garaj 🚗", "Il cancello (i cancelli): Bahçe kapısı ⛩️", "Il giardino (i giardini): Bahçe 🏡", "L'ombrello (gli ombrelli): Şemsiye ☂️", "La chiave (le chiavi): Anahtar 🔑", "Il portafoglio (i portafogli): Cüzdan 👛", "La borsa (le borse): Çanta 👜", "L'indirizzo (gli indirizzi): Adres 📍", "Il numero (i numeri): Numara 🔢",
-            "Il marciapiede (i marciapiedi): Kaldırım 🚶", "L'incrocio (gli incroci): Kavşak 🚦", "Il semaforo (i semafori): Trafik lambası 🚥", "La fermata (le fermate): Durak 🚏", "La stazione (le stazioni): İstasyon 🚉", "Il binario (i binari): Peron 🛤️", "Il biglietto (i biglietti): Bilet 🎟️", "Lo scontrino (gli scontrini): Fiş 🧾", "La prenotazione (le prenotazioni): Rezervasyon 📅", "L'ascensore (gli ascensori): Asansör 🛗",
-            "Il negozio (i negozi): Mağaza 🛍️", "Il mercato (i mercati): Pazar 🛒", "Il supermercato (i supermercati): Süpermarket 🛒", "La bacheca (le bacheche): Duyuru panosu 📌", "L'ufficio (gli uffici): Ofis 💼", "L'ospedale (gli ospedali): Hastane 🏥", "La farmacia (le farmacie): Eczane ⚕️", "La chiesa (le chiese): Kilise ⛪", "Il ponte (i ponti): Köprü 🌉", "La piazza (le piazze): Meydan 🏙️",
-            "Il palazzo (i palazzi): Saray/Bina 🏰", "La strada (le strade): Yol 🛣️", "Il vicolo (i vicoli): Dar sokak 🏘️", "La periferia (le periferie): Varoş 🏢", "Il centro (i centri): Merkez 📍", "Il monumento (i monumenti): Anıt 🏛️", "Il museo (i musei): Müze 🖼️", "Il teatro (i teatri): Tiyatro 🎭", "Il cinema (i cinema): Sinema 🎬", "La spiaggia (le spiagge): Plaj 🏖️",
-            "Il porto (i porti): Liman 🚢", "L'aeroporto (gli aeroporti): Havalimanı ✈️", "Il traghetto (i traghetti): Feribot ⛴️", "L'autobus (gli autobus): Otobüs 🚌", "Il treno (i treni): Tren 🚄", "La metropolitana (le metropolitane): Metro 🚇", "Il taxi (i taxi): Taksi 🚕", "La bicicletta (le biciclette): Bisiklet 🚲", "La macchina (le macchine): Araba 🚗", "Il motorino (i motorini): Scooter 🛵",
-            "Il traffico (i traffici): Trafik 🚗🚕", "Il viaggio (i viaggi): Yolculuk 🧳", "La vacanza (le vacanze): Tatil 🏖️", "La valigia (le valigie): Valiz 🧳", "Il passeggero (i passeggeri): Yolcu 👥", "L'autista (gli autisti): Şoför 👨‍✈️", "Il pilota (i piloti): Pilot 👨‍✈️", "La mappa (le mappe): Harita 🗺️", "La città (le città): Şehir 🏙️", "Il paese (i paesi): Ülke/Köy 🌍",
-            "La colazione (le colazioni): Kahvaltı 🥐", "Il pranzo (i pranzi): Öğle yemeği 🍝", "La cena (le cene): Akşam yemeği 🍕", "La merenda (le merende): Atıştırmalık 🍎", "L'ingrediente (gli ingredienti): Malzeme 🍅", "La ricetta (le ricette): Yemek tarifi 📖", "Il pane (i pani): Ekmek 🥖", "Il burro (i burri): Tereyağı 🧈", "Lo zucchero (gli zuccheri): Şeker 🍬", "Il sale (i sali): Tuz 🧂",
-            "L'olio (gli oli): Yağ 🫗", "L'aceto (gli aceti): Sirke 🍶", "Il latte (i latte): Süt 🥛", "L'acqua (le acque): Su 💧", "Il succo (i succhi): Meyve suyu 🧃", "Il caffè (i caffè): Kahve ☕", "Il tè (i tè): Çay 🍵", "La birra (le birre): Bira 🍺", "Il vino (i vini): Şarap 🍷", "La bevanda (le bevande): İçecek 🥤",
-            "Il formaggio (i formaggi): Peynir 🧀", "L'uovo (le uova): Yumurta 🥚", "La carne (le carni): Et 🥩", "Il pesce (i pesci): Balık 🐟", "Il pollo (i polli): Tavuk 🍗", "La pasta (le paste): Makarna 🍝", "Il riso (i risi): Pirinç 🍚", "La minestra (le minestre): Çorba 🥣", "L'insalata (le insalate): Salata 🥗", "La mela (le mele): Elma 🍎",
-            "La banana (le banane): Muz 🍌", "L'arancia (le arance): Portakal 🍊", "La fragola (le fragole): Çilek 🍓", "Il limone (i limoni): Limon 🍋", "La pesca (le pesche): Şeftali 🍑", "L'uva (le uve): Üzüm 🍇", "La patata (le patate): Patates 🥔", "Il pomodoro (i pomodori): Domates 🍅", "La carota (le carote): Havuç 🥕", "La cipolla (le cipolle): Soğan 🧅",
-            "L'aglio (gli agli): Sarımsak 🧄", "La melanzana (le melanzane): Patlıcan 🍆", "Lo zucchino (gli zucchini): Kabak 🥒", "Il peperone (i peperoni): Biber 🫑", "Il fungo (i funghi): Mantar 🍄", "Il dolce (i dolci): Tatlı 🍰", "Il gelato (i gelati): Dondurma 🍦", "La torta (le torte): Kek 🎂", "Il biscotto (i biscotti): Bisküvi 🍪", "Il cioccolato (i cioccolati): Çikolata 🍫"
-        ];
-
-        var now = new Date();
-        var start = new Date(now.getFullYear(), 0, 0);
-        var diff = now - start;
-        var oneDay = 1000 * 60 * 60 * 24;
-        var dayOfYear = Math.floor(diff / oneDay);
-
-        var p = parole[dayOfYear % parole.length];
-
-        var d = document.getElementById('wa-dis');
-        d.innerHTML += '<div class="bubble theirs"><b>📅 Parola del Giorno (Base A1-B1):</b><br>' + p + '</div>';
-        d.scrollTop = d.scrollHeight;
-    }
+$('#hdart').innerHTML=art('envelope');
+$('#heroart').innerHTML=art('phone');
+fillSal();
+let saved='tr';try{saved=localStorage.getItem('it-lang')||'tr'}catch(e){}
+setLang(saved);
+}
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
