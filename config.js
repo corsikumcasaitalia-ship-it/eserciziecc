@@ -9,7 +9,7 @@
  */
 
 const SITE_CONFIG = {
-    SITE_PASSWORD: "italiano2025",   // ← Şifreyi buradan değiştir
+    SITE_PASSWORD: "nuovo2027",   // ← Şifreyi buradan değiştir
     SITE_TITLE:    "İtalyanca Alıştırmalar",
     SESSION_HOURS: 8
 };
