@@ -33,7 +33,7 @@
         .line-red { background: var(--it-red); flex: 1; }
 
         /* Language Toggle */
-        .lang-btns { position: absolute; right: 14px; display: flex; gap: 5px; }
+        .lang-btns { display: flex; gap: 5px; margin-left: auto; }
         .lang-btn { padding: 4px 11px; border: 1px solid #ccc; border-radius: 20px; cursor: pointer; font-size: 0.78em; background: #fff; font-weight: bold; transition: 0.2s; }
         .lang-btn.active { background: var(--it-green); color: white; border-color: var(--it-green); }
 
@@ -129,7 +129,8 @@
 <body>
 
 <div class="main-header">
-    🇮🇹 L'Atelier Digitale di Scrittura ✍️
+    <div style="width:80px"></div>
+    <div style="flex:1;text-align:center;">🇮🇹 L'Atelier Digitale di Scrittura ✍️</div>
     <div class="lang-btns">
         <button id="btn-tr" class="lang-btn active" onclick="setLang('tr')">🇹🇷 TR</button>
         <button id="btn-en" class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
