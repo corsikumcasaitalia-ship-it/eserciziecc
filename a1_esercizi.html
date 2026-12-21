@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Interactive Italian exercise site for level A1. Instructions and interface are in Italian; grammar explanations switch between Turkish and English. Three layers: grammar topics in order, CEFR levels A1.1 and A1.2 with can-do goals and level tests, and task-based units. Each topic page shows the explanation with its exercises right below: multiple choice, gap fill, sentence building, matching, find the mistake and listening, plus a growing review pool. White pages, a tomato-red header and small hand-drawn Italian illustrations.">
 <script src="config.js"></script>
 <script>
-(function(){var t=sessionStorage.getItem('auth_token'),e=parseInt(sessionStorage.getItem('auth_expires')||'0',10);if(!(t==='ok'&&Date.now()<e))window.location.replace('login.html');})();
+(function(){var t=localStorage.getItem('auth_token'),e=parseInt(localStorage.getItem('auth_expires')||'0',10);if(!(t==='ok'&&Date.now()<e))window.location.replace('login.html');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap">

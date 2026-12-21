@@ -245,8 +245,8 @@
             // Oturumu kaydet
             var hours   = (typeof SITE_CONFIG !== 'undefined') ? SITE_CONFIG.SESSION_HOURS : 8;
             var expires = Date.now() + hours * 60 * 60 * 1000;
-            sessionStorage.setItem('auth_token', 'ok');
-            sessionStorage.setItem('auth_expires', expires);
+            localStorage.setItem('auth_token', 'ok');
+            localStorage.setItem('auth_expires', expires);
 
             // Başarı animasyonu → yönlendir
             overlay.setAttribute('aria-hidden', 'false');
@@ -273,8 +273,8 @@
     });
 
     function isAuthenticated() {
-        var token   = sessionStorage.getItem('auth_token');
-        var expires = parseInt(sessionStorage.getItem('auth_expires') || '0', 10);
+        var token   = localStorage.getItem('auth_token');
+        var expires = parseInt(localStorage.getItem('auth_expires') || '0', 10);
         return token === 'ok' && Date.now() < expires;
     }
 })();

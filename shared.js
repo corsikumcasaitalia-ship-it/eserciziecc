@@ -13,8 +13,8 @@
     if (path.endsWith('login.html') || path.endsWith('index.html') ||
         path === '/' || path.endsWith('/')) return;
 
-    var token   = sessionStorage.getItem('auth_token');
-    var expires = parseInt(sessionStorage.getItem('auth_expires') || '0', 10);
+    var token   = localStorage.getItem('auth_token');
+    var expires = parseInt(localStorage.getItem('auth_expires') || '0', 10);
     var ok      = token === 'ok' && Date.now() < expires;
 
     if (!ok) {
