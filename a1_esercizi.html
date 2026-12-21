@@ -1381,6 +1381,19 @@ function route(){
   badge();window.scrollTo(0,0);
 }
 
+/* ---------- DOCENTE ŞİFRE KORUMASI ---------- */
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('a[href]');
+  if(!a)return;
+  const href=a.getAttribute('href');
+  if(!href||!href.endsWith('-docente'))return;
+  ev.preventDefault();
+  const pw=window.prompt('🔐 Şifre / Password:','');
+  if(pw===null)return;
+  if(pw==='chiave'){location.hash=href.slice(1);}
+  else{alert('Şifre yanlış. / Password errata.');}
+});
+
 /* ---------- EVENTI ---------- */
 let lastFi=null;
 document.addEventListener('focusin',ev=>{if(ev.target.classList?.contains('fi'))lastFi=ev.target});
