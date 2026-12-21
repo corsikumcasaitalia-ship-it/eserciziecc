@@ -166,7 +166,7 @@ textarea.inp{min-height:150px;resize:vertical}
 </div>
 <div class="flag"></div>
 </header>
-<nav class="bar" aria-label="Navigazione"><div class="wrap"><a href="#" id="menu-btn">← Ana Menü</a></div></nav>
+<nav class="bar" aria-label="Navigazione"><div class="wrap"><a href="index.html" id="menu-btn">← Ana Menü</a></div></nav>
 
 <main class="wrap">
 <div class="hero">
@@ -539,7 +539,7 @@ document.addEventListener('click',ev=>{
   if(b.dataset.ab){const i=$('#wa-in');i.value+=(i.value&&!/\s$/.test(i.value)?' ':'')+b.dataset.ab+' ';i.focus();return}
   if(b.dataset.pdg){b.dataset.pdg==='base'?pdg(BASE,'A1–B1'):pdg(ADV,'B1–C1');return}
 });
-$('#menu-btn').addEventListener('click',e=>e.preventDefault());
+
 
 $('#hdart').innerHTML=art('envelope');
 $('#heroart').innerHTML=art('phone');

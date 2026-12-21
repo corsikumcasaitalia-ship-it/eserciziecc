@@ -127,7 +127,7 @@ footer.site .wrap{padding-block:22px;font-size:14px}
 </div>
 <div class="flag"></div>
 </header>
-<nav class="bar" aria-label="Navigazione"><div class="wrap"><a href="#" id="menu-btn">← Ana Menü</a></div></nav>
+<nav class="bar" aria-label="Navigazione"><div class="wrap"><a href="index.html" id="menu-btn">← Ana Menü</a></div></nav>
 
 <main class="wrap">
 <div class="hero">
@@ -295,7 +295,6 @@ document.addEventListener('click',ev=>{
   if(!ok)b.classList.add('no-b');
   mark(sid,k,ok,right,d[2]);
 });
-$('#menu-btn').addEventListener('click',e=>e.preventDefault());
 $('#tot-btn').addEventListener('click',()=>{
   let n=0,tot=0,open=0;
   EXS.forEach((e,i)=>{const S=SH['s'+i];tot+=S.st.length;n+=S.st.filter(v=>v).length;open+=S.st.filter(v=>v===null).length});
