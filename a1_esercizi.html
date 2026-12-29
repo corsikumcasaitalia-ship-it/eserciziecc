@@ -248,6 +248,13 @@ function cat(x,body,belly,bow){
    :`<path d="M${x} 71 l-7 -4 v8z M${x} 71 l7 -4 v8z" fill="#2f8a57" ${st(1.8)} stroke-linejoin="round"/>`}`;
 }
 const ART={
+articoli(){
+  return `<ellipse cx="60" cy="99" rx="42" ry="5" fill="#000" opacity=".13"/><g transform="translate(6 5) scale(.9)"><path d="M22 66 V34 M98 66 V34" stroke="#2a211c" stroke-width="10" stroke-linecap="round"/><path d="M22 66 V34 M98 66 V34" stroke="#b9793f" stroke-width="5" stroke-linecap="round"/>
+  <rect x="16" y="24" width="88" height="9" rx="4.500" fill="#7a4a2b" stroke="#2a211c" stroke-width="2.5"/><path d="M24 27.500 H70" stroke="#fff" stroke-width="2" opacity=".4" stroke-linecap="round"/>
+  <g transform="rotate(-7 38 74)"><rect x="27" y="40" width="22" height="46" rx="4" fill="#2f8a57" stroke="#2a211c" stroke-width="2"/><text x="38" y="60" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="18" text-anchor="middle" fill="#fff">il</text></g><g transform="rotate(0 60 74)"><rect x="49" y="37" width="22" height="46" rx="4" fill="#f2c230" stroke="#2a211c" stroke-width="2"/><text x="60" y="57" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="18" text-anchor="middle" fill="#2a211c">lo</text></g><g transform="rotate(7 82 74)"><rect x="71" y="40" width="22" height="46" rx="4" fill="#fff" stroke="#2a211c" stroke-width="2"/><text x="82" y="60" font-family="Bodoni Moda,Georgia,serif" font-weight="800" font-size="18" text-anchor="middle" fill="#d6402f">la</text></g>
+  <path d="M14 66 H106 L101 101 H19 Z" fill="#d6402f" stroke="#2a211c" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 66 H106 L105 74 H15 Z" fill="#a92e21" stroke="#2a211c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M24 81 L26 94" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/><circle cx="60" cy="87" r="5" fill="#f2c230" stroke="#2a211c" stroke-width="2"/></g>`;
+},
 abc(){
   const b=(x,y,s,c,ct,cs,t,tc)=>`<polygon points="${x},${y} ${x+9},${y-9} ${x+s+9},${y-9} ${x+s},${y}" fill="${ct}" ${st(2)}/>
   <polygon points="${x+s},${y} ${x+s+9},${y-9} ${x+s+9},${y+s-9} ${x+s},${y+s}" fill="${cs}" ${st(2)}/>
@@ -525,7 +532,8 @@ ex:[
 {type:"fill",t:"L'articolo plurale",c:["Scrivi l'articolo plurale.","Çoğul tanımlığı yaz.","Write the plural article."],it:[
 ["il libro → ___ libri","i"],["lo zaino → ___ zaini","gli"],["l'amico → ___ amici","gli"],["la casa → ___ case","le"],["l'amica → ___ amiche","le"],["lo studente → ___ studenti","gli"],["il caffè → ___ caffè","i"]]},
 {type:"err",t:"Trova l'errore",c:"errore",it:[
-["*il* studente italiano","lo"],["*lo* libro rosso","il"],["*la* amica di Marco","l'"],["*i* amici simpatici","gli"],["*gli* case grandi","le"],["*le* zaini nuovi","gli"]]}]},
+["*il* studente italiano","lo"],["*lo* libro rosso","il"],["*la* amica di Marco","l'"],["*i* amici simpatici","gli"],["*gli* case grandi","le"],["*le* zaini nuovi","gli"]]}],
+ext:[{icon:"articoli",l:"Gli articoli italiani",h:"gli_articoli.html"}]},
 
 {id:"g6",n:6,grp:"B",lvl:"A1.1",u:"u3",star:1,t:"Articolo indeterminativo",s:{tr:"Belirsiz tanımlık",en:"The indefinite article"},
 th:{tr:`<div class="scroll"><table class="tb"><tr><th></th><th>Tanımlık</th><th>Örnek</th></tr><tr><td>Eril, çoğu</td><td>un</td><td>un libro, un amico</td></tr><tr><td>Eril s+ünsüz, z, gn, ps</td><td>uno</td><td>uno studente, uno zaino</td></tr><tr><td>Dişil, ünsüz</td><td>una</td><td>una casa</td></tr><tr><td>Dişil, sesli</td><td>un'</td><td>un'amica</td></tr></table></div>
@@ -541,7 +549,8 @@ ex:[
 {type:"err",t:"Trova l'errore",c:"errore",it:[
 ["*un'* amico simpatico","un","{Eril isimde apostrof yok.~No apostrophe with a masculine noun.}"],["*una* zaino nuovo","uno"],["*uno* casa grande","una"],["*un* isola bella","un'","{Dişil + sesli: un'.~Feminine + vowel: un'.}"],["*un* studente bravo","uno"]]},
 {type:"fill",t:"L'articolo giusto",c:["Scrivi l'articolo: un, uno, una o un'.","Tanımlığı yaz: un, uno, una ya da un'.","Write the article: un, uno, una or un'."],it:[
-["___ psicologo","uno"],["___ idea","un'"],["___ ufficio","un"],["___ zio","uno"],["___ università","un'"],["___ sport","uno"],["___ bambina","una"],["___ orologio","un"]]}]},
+["___ psicologo","uno"],["___ idea","un'"],["___ ufficio","un"],["___ zio","uno"],["___ università","un'"],["___ sport","uno"],["___ bambina","una"],["___ orologio","un"]]}],
+ext:[{icon:"articoli",l:"Gli articoli italiani",h:"gli_articoli.html"}]},
 
 {id:"g7",n:7,grp:"C",lvl:"A1.1",u:"u1",t:"Pronomi soggetto",s:{tr:"Özne zamirleri ve Lei",en:"Subject pronouns and Lei"},
 th:{tr:`<table class="tb"><tr><th>Tekil</th><th></th><th>Çoğul</th><th></th></tr><tr><td>io</td><td>ben</td><td>noi</td><td>biz</td></tr><tr><td>tu</td><td>sen</td><td>voi</td><td>siz</td></tr><tr><td>lui / lei</td><td>o (erkek / kadın)</td><td>loro</td><td>onlar</td></tr></table>
